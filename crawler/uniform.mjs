@@ -163,6 +163,12 @@ export function wrongFace(face, font, foundry, fonts) {
   if (named) return null;
   const fdw = [...new Set([...keyWords(foundry.name), ...keyWords(foundry.id)])];
   if (fdw.some(x => fwords.some(fw => hit(fw, x)))) return "named after the foundry (its site font)";
+  // a face that IS a font of another foundry or library (Manrope, Inter… from Google Fonts) is the shop's interface font
+  const flat = s => wordsOf(s).join("");
+  const fflat = fwords.join(""), self = [font.name, font.name.replace(/^[A-Z]{2,4}\s+(?=\S)/, ""), font.id.split("--").slice(1).join("-")].map(flat);
+  const other = fflat.length >= 3 && !self.some(s => s.startsWith(fflat) || fflat.startsWith(s)) &&
+    fonts.find(o => o.foundryId !== font.foundryId && flat(o.name) === fflat);
+  if (other) return `another foundry's font (${other.name}), the site's own font`;
   for (const o of fonts) {
     if (o.foundryId !== font.foundryId || o.id === font.id) continue;
     const x = keyWords(o.id.split("--").slice(1).join("-")).find(x => !fdw.includes(x) && !own.includes(x));

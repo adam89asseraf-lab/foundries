@@ -1075,7 +1075,7 @@ select.ctl{height:38px}
     const byId = new Map(items.map(i => [i.id, i]));
     const s = $("#stats"); s.replaceChildren();
     const tf = tfIds();
-    const done = fonts.filter(f => listedFont(f, tf)), queued = fonts.filter(f => !f.shotId && f.scan !== "failed");
+    const done = fonts.filter(f => listedFont(f, tf)), queued = fonts.filter(f => !f.shotId && f.scan !== "failed" && f.scan !== "excluded"); // excluded = not a font (kits, templates), never captured
     const foundriesWithFonts = new Set(done.filter(f => !tf.has(f.foundryId)).map(f => f.foundryId)).size;
     [["Fonts", done.length], ["Foundries", foundriesWithFonts], ["New", done.filter(fIsNew).length], ["Queued", queued.length]]
       .forEach(([l,n]) => { const d = el("div"); d.append(el("b", null, String(n)), document.createTextNode(l)); s.append(d); });
