@@ -156,6 +156,7 @@ main{padding:24px 0 80px}
 .heart .vn{font:500 12px/1 var(--mono)}
 .heart:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tlactions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tltop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:40px}.tltop .tlhead{margin-bottom:0}.tltop .tlactions{justify-content:flex-end}
 .fsel{height:46px;border:1px solid var(--ink);padding:0 12px;font:500 15px/1 var(--body);min-width:241px;background:transparent;color:var(--ink)}
 /* ranking */
 .tlbar{display:flex;align-items:baseline;gap:16px;padding-top:8px;margin-bottom:10px}
@@ -200,7 +201,7 @@ main{padding:24px 0 80px}
 @media (max-width:640px){
   .wrap{padding:0 16px}.top{padding-top:20px}.brand{font-size:24px}.sitenav a{padding:8px 10px;font-size:13px}
   .games{gap:14px;overflow-x:auto}
-  .tlhead h1{font-size:44px}.tlhead{margin-bottom:24px}
+  .tlhead h1{font-size:44px}.tlhead{margin-bottom:24px}.tltop{margin-bottom:24px}.tltop .tlactions{justify-content:flex-start;width:100%}
   .fgridl{grid-template-columns:1fr}.fcard2{padding:20px 20px 8px}
   .tlbar{flex-wrap:wrap}.tlbar h2{font-size:36px;flex-basis:100%}.tlbar .acts{flex:1 1 100%}.tlbar .acts .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:14px;justify-content:center}
   .trow{grid-template-columns:44px minmax(0,1fr);min-height:90px}.tlab{font-size:24px}
@@ -488,18 +489,18 @@ main{padding:24px 0 80px}
   function tlLobby() {
     tl = null; app.replaceChildren();
     const head = el("div", "tlhead"); head.append(el("h1", "", "Tier List"), el("p", "", "Pick a foundry and rank its fonts from S to D. Every tier list counts towards the popularity order on the Fonts tab."));
-    app.append(head);
+    const top = el("div", "tltop"); top.append(head); app.append(top);
     const all = tierFoundries(), mine = myTiers();
     const doneF = new Set(TIER_FONTS.filter(f => mine[f.id]).map(f => f.foundryId));
     const fresh = all.filter(x => !doneF.has(x.id));
     const pick = shuffle(fresh.length >= 9 ? fresh : all).slice(0, 9);
-    const grid = el("div", "fgridl"); pick.forEach(x => grid.append(foundryCard(x))); app.append(grid);
+    const grid = el("div", "fgridl"); pick.forEach(x => grid.append(foundryCard(x)));
     const row = el("div", "tlactions"); const sel = el("select", "fsel"); sel.setAttribute("aria-label", "Choose a foundry");
     sel.append(Object.assign(el("option", "", "Or choose any foundry…"), { value: "" }));
     for (const x of all) sel.append(Object.assign(el("option", "", `${x.name} (${x.n})${doneF.has(x.id) ? " ✓" : ""}`), { value: x.id }));
     sel.onchange = () => sel.value && tlStart(sel.value);
     row.append(sel, btn("Surprise me", false, () => tlStart((fresh.length ? fresh : all)[Math.floor(Math.random() * (fresh.length || all.length))].id)));
-    app.append(row);
+    top.append(row); app.append(grid); // the picker sits right of the title, above the grid
   }
   function tlStart(foundryId) {
     const mine = myTiers();
