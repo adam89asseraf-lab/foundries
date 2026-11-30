@@ -413,16 +413,16 @@ foundries:
     price: 35 USD
     fonts:
       bn-finland: { category: Serif }
-      harrold: { category: Serif }
+      harrold: { category: Serif, testerName: BN Harrold }
       hellmade: { category: Display }
-      hillsidegrotesk: { category: Display }
+      hillsidegrotesk: { category: Display, testerName: BN Hillside Grotesk }
       keystone: { category: Serif }
-      mrmiesha: { category: Serif }
+      mrmiesha: { category: Serif, testerName: BN Mr Miesha }
       rigidly: { category: Serif }
       andies: { category: Display }
       blacklettra: { category: Display }
       decos: { category: Display }
-      fatporn: { category: Sans }
+      fatporn: { category: Sans, testerName: BN Fat Porn }
       gallant: { category: Sans }
       hillman: { category: Sans }
       kendall: { category: Sans }
@@ -436,8 +436,52 @@ foundries:
       rumble: { category: Sans }
       sonic: { category: Sans }
       trainwreck: { category: Sans }
-      ventura: { category: Sans }
-      cathedral: { uniform: false }
+      ventura: { category: Sans, testerName: BN Ventura Bold }
+      giantsans: { testerName: BN Giant Sans }
+      supersized: { testerName: BN Super Sized }
+      bn-bergen: { testerName: BN Bergen St }
+      dime: { testerName: BN Dime Display }
+      cringeserif: { testerName: BN Cringe Serif }
+      cringescript: { testerName: BN Cringe Script }
+      numapro: { testerName: BN Numa Clean }
+      rigidlyalt: { testerName: BN Rigidly AltRounded }
+      nokyovariable: { testerName: BN Nokyo VF }
+      zipline: { testerName: BN Zipline Bold }
+      pooly: { testerName: BN Pooly Rounded }
+      bobbie: { testerName: BN Bobbie Sans }
+      rambunk: { testerName: BN Rambunk Bold }
+      smash: { testerName: BN Smash Black }
+      brickhousealt: { testerName: BN Brick House Heavy Alt }
+      reebox: { testerName: BN Reebox Rounded }
+      coco: { testerName: BN Coco Rounded }
+      moneybag: { testerName: BN Moneybag Rounded }
+      buns: { testerName: BN Buns Bold }
+      branchcutoff: { testerName: BN Branch Cutoff }
+      meero: { testerName: BN Meero Rounded }
+      nautic-grotesk: { testerName: BN Nautic Grotesk Bold }
+      bnhelix: { testerName: BN Helix }
+      dalliah: { testerName: BN Dalliah Rounded }
+      roam: { testerName: BN Roam Clean }
+      eludingcutoff: { testerName: BN Eluding Cutoff }
+      bnboop: { testerName: BN Boop }
+      kinfolk: { testerName: BN Kinfolk Rounded }
+      sleepyhollow: { testerName: BN Sleepy Hollow }
+      brick: { testerName: BN Brick Rounded }
+      brickhouse: { testerName: BN Brick House }
+      branch-curved-g86rj: { testerName: BN Branch Curved }
+      romainelight: { testerName: BN Romaine Light }
+      bn-carrol-st: { testerName: BN Carrol St }
+      wolfstar: { testerName: BN Wolfstar Rounded }
+      bn-kragen: { testerName: BN Kragen Bold }
+      bn-pen-amp-gram: { testerName: BN Pen And Gram }
+      bn-monoscript: { testerName: BN Mono Script }
+      rockhill-sans: { testerName: Rockhill Sans }
+      axel: { testerName: BN Axel Grotesk Bold }
+      bn-canteen: { testerName: BN Canteen Medium }
+      ripper: { testerName: BN Ripper Bold }
+      grano: { testerUrl: false }
+      cinder-rick: { testerUrl: false }
+    testerUrl: https://www.bnicks.com/type-tester?font={name}
   - id: mango-grotesque
     name: Mango Grotesque
     by: Rajesh Rajput

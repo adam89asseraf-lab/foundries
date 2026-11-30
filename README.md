@@ -50,7 +50,12 @@ All overrides are optional and go on the foundry entry:
       diatype: { category: Sans, styles: 46 }
       some-bundle: { skip: true }
       odd-slug: { name: "Proper Name", variable: true, free: false }
+      zipline: { testerName: BN Zipline Bold }
+      grano: { testerUrl: false }
+    testerUrl: https://www.bnicks.com/type-tester?font={name}
 ```
+
+`testerUrl` points at a type tester that loads the real webfont, for foundries whose font pages show their fonts only in pictures. The uniform specimen is drawn from it. On the foundry it is a template where `{name}` is the font's name; `testerName` on a font gives its name in the tester when ours differs; `testerUrl: false` on a font leaves it out, and a full URL on a font replaces the template. On a tester page only a face named like the font is accepted. `uniform: false` keeps the page screenshot instead.
 
 A manual `category` always wins over the crawler's guess. Categories are Sans, Serif, Slab, Mono, Display and Script.
 

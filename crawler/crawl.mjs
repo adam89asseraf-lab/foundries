@@ -429,20 +429,33 @@ async function capture() {
 /* ---------- uniform specimens: every font on the same background, in the same ink, showing the same words ---------- */
 const UNIFORM_COLORS = { bg: "#ffffff", ink: "#121214" };
 const UNIFORM_RETRY_DAYS = 30;
+/** A type tester to draw the specimen from, when the font's own page shows it only in pictures (foundries.yaml):
+ *  `testerUrl` on the foundry is a template ("…/type-tester?font={name}") or on a font a full URL; `testerName` on a font
+ *  is its name in the tester when ours differs; `testerUrl: false` on a font leaves it out. */
+function testerFor(font, f) {
+  const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
+  const tpl = ov.testerUrl ?? f.cfg?.testerUrl;
+  if (!tpl) return null;
+  const name = ov.testerName || font.name;
+  return { url: tpl.replace("{name}", encodeURIComponent(name)), name };
+}
 async function uniformOne(ctx, page, cdp, font, f) {
+  const tester = font.gf ? null : testerFor(font, f);
   if (font.gf) {
     await page.setContent(specimenHtml(font.gf), { waitUntil: "load", timeout: 45000 });
     await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 20000 }).catch(() => {});
   } else {
-    if (wantsCover(font, f)) return "image-only font";
-    await open(page, font.url); await prepare(page);
+    if (!tester && wantsCover(font, f)) return "image-only font";
+    await open(page, tester?.url || font.url); await prepare(page);
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   }
-  const found = await page.evaluate(detectFace, font.name);
+  const found = await page.evaluate(detectFace, tester?.name || font.name);
   if (!found.length) return "no webfont for this font on its page";
-  // never draw with a face that is plainly another design or font (a mono sibling, the site's font, another family)
-  const cands = found.filter(c => !wrongFace(c.fam, font, f, data.fonts));
+  // never draw with a face that is plainly another design or font (a mono sibling, the site's font, another family);
+  // on a type tester only a face named like the font counts (an unknown name shows some other font)
+  const cands = found.filter(c => !wrongFace(c.fam, font, f, data.fonts) && (!tester || c.named));
+  if (tester && !cands.length) return `the type tester didn't load ${tester.name}`;
   if (!cands.length) return "only wrong faces on its page: " + wrongFace(found[0].fam, font, f, data.fonts);
   // the first candidate that draws a whole sample by itself (Hebrew fonts show Hebrew; Cyrillic only when Latin is missing)
   // a face not named like the font that another font of this foundry already uses is the site's own font, not this one
