@@ -776,6 +776,33 @@ foundries:
     order: 67
     addedAt: 2026-11-22T08:00:00Z
     price: 70 CHF
+    catalogUrl: https://extraset.ch/page-typefaces/
+    # The typefaces page nests sub-families (Rebond Volato, Rebond Revista, Klarheit Kurrent…) one level
+    # deeper, which discovery can't group, so the 22 font pages are listed by hand. Existing fonts keep
+    # the URLs they were first captured from, so nothing is added twice.
+    fontUrls:
+      - { url: "https://extraset.ch/typefaces/es-park-mono", name: "Es Park Mono" }
+      - { url: "https://extraset.ch/typefaces/allianz", name: "Allianz" }
+      - { url: "https://extraset.ch/typefaces/build", name: "Build" }
+      - { url: "https://extraset.ch/typefaces/dokument", name: "Dokument" }
+      - { url: "https://extraset.ch/typefaces/face", name: "Face" }
+      - { url: "https://extraset.ch/typefaces/klarheit-grotesk", name: "Klarheit Grotesk" }
+      - { url: "https://extraset.ch/typefaces/klarheit-kurrent", name: "Klarheit Kurrent" }
+      - { url: "https://extraset.ch/typefaces/klarheit-grotesk-mono", name: "Klarheit Grotesk Mono" }
+      - { url: "https://extraset.ch/typefaces/klarheit-kurrent-mono", name: "Klarheit Kurrent Mono" }
+      - { url: "https://extraset.ch/typefaces/es-klarheit-plakat", name: "Es Klarheit Plakat" }
+      - { url: "https://extraset.ch/typefaces/es-klarheit-grotesk-paneuro", name: "Es Klarheit Grotesk Paneuro" }
+      - { url: "https://extraset.ch/typefaces/nein", name: "Nein" }
+      - { url: "https://extraset.ch/typefaces/es-park", name: "Es Park" }
+      - { url: "https://extraset.ch/typefaces/peak", name: "Peak" }
+      - { url: "https://extraset.ch/typefaces/peak-rounded", name: "Peak Rounded" }
+      - { url: "https://extraset.ch/typefaces/quarz", name: "Quarz" }
+      - { url: "https://extraset.ch/typefaces/rebond-grotesque", name: "Rebond Grotesque" }
+      - { url: "https://extraset.ch/typefaces/rebond-alte", name: "Rebond Alte" }
+      - { url: "https://extraset.ch/typefaces/rebond-grotesque/rebond-volato", name: "Rebond Volato" }
+      - { url: "https://extraset.ch/typefaces/rebond-grotesque/rebond-revista", name: "Rebond Revista" }
+      - { url: "https://extraset.ch/typefaces/es-replan-variform", name: "Es Replan Variform" }
+      - { url: "https://extraset.ch/typefaces/es-schwarzweiss", name: "Es Schwarzweiss" }
   - id: studio-feixen
     name: Studio Feixen Fonts
     url: https://fonts.studiofeixen.ch/
