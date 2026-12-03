@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "../crawler/lib/store.mjs";
+import { buildPages } from "./seo-pages.mjs";
 
 const SITE = "https://foundrizz.com";
 const out = path.join(ROOT, "_site");
@@ -16,8 +17,11 @@ fs.cpSync(path.join(ROOT, "seo"), out, { recursive: true });
 // results by its own noindex tag, which crawlers only see if they are allowed to fetch the page.
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-// sitemap.xml: only real pages (hash views like #foundries are the same page to a crawler)
-const urls = [["/", "daily", "1.0"], ["/play.html", "weekly", "0.6"]];
+// static foundry and topic pages
+const built = buildPages(data, out);
+
+// sitemap.xml: only real pages (hash views like #foundries are the same page to a crawler); thin pages are left out
+const urls = [["/", "daily", "1.0"], ["/play.html", "weekly", "0.6"], ...built.pages.filter(p => p.indexable).map(p => [p.url, "daily", p.url.split("/").length > 3 ? "0.7" : "0.8"])];
 fs.writeFileSync(path.join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${day}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join("\n") +
@@ -33,8 +37,9 @@ const foundries = byKind("Foundry"), libraries = byKind("Library");
 const fmt = n => n.toLocaleString("en-US");
 const line = f => {
   const n = perFoundry.get(f.id);
+  const page = f.kind === "Foundry" ? ` (on Foundrizz: ${SITE}/foundries/${f.id}/)` : "";
   const bits = [n ? `${fmt(n)} font${n === 1 ? "" : "s"} indexed` : null, f.by && f.by !== f.name ? `by ${f.by}` : null, (f.tags || []).length ? `tags: ${f.tags.join(", ")}` : null].filter(Boolean);
-  return `- [${f.name}](${f.url})${bits.length ? ": " + bits.join("; ") : ""}`;
+  return `- [${f.name}](${f.url})${bits.length ? ": " + bits.join("; ") : ""}${page}`;
 };
 const llms = `# Foundrizz
 
@@ -47,7 +52,9 @@ The index is refreshed by a nightly crawl of each foundry's website. Last update
 - Browse and search fonts by name or foundry: ${SITE}/
 - Filter fonts by category (${cats}), number of styles, price per weight, free fonts, variable fonts, italics and supported languages (Latin, Cyrillic, Hebrew, Arabic, Greek and more).
 - Compare several fonts side by side.
-- Browse foundries: ${SITE}/#foundries
+- Browse foundries: ${SITE}/foundries/ (one page per foundry with its fonts, prices and languages)
+- Topic pages with counts and median prices: ${SITE}/fonts/
+${built.topics.filter(t => t.n).map(t => `  - ${t.h1}: ${SITE}/fonts/${t.slug}/`).join("\n")}
 - Browse free font libraries and type resources: ${SITE}/#libraries
 - Play font games (tier lists, blind tests) that feed crowd rankings: ${SITE}/play.html
 
@@ -61,4 +68,4 @@ ${libraries.map(line).join("\n")}
 `;
 fs.writeFileSync(path.join(out, "llms.txt"), llms);
 
-console.log(`seo: robots.txt, sitemap.xml (${urls.length} urls), llms.txt (${foundries.length} foundries)`);
+console.log(`seo: ${built.pages.length} static pages, robots.txt, sitemap.xml (${urls.length} urls), llms.txt (${foundries.length} foundries)`);
