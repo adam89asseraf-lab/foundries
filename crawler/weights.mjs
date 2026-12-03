@@ -56,8 +56,9 @@ export function weightFaces({ fam, stack }) {
     if (isIt) italics.push(fr); else add(upright, w, fr);
   }
   let how = upright.size > 1 ? "faces" : "";
-  // a variable font whose weights the CSS doesn't spell out: draw 100…900 and let identical frames drop out later
-  if (upright.size <= 1 && !me.ital) { // (never draw the "upright" weights with an italic face)
+  // a variable font whose weights the CSS doesn't spell out: draw 100…900 and let identical frames drop out later.
+  // Also when a few static faces sit beside it (some sites load both): whichever gives more weights wins.
+  if (upright.size < 9 && !me.ital) { // (never draw the "upright" weights with an italic face)
     let range = vfRange;
     if (!range) {
       try {
@@ -69,9 +70,10 @@ export function weightFaces({ fam, stack }) {
         if (Math.abs(a - b) > 1) range = [100, 900];
       } catch {}
     }
-    if (range) {
+    const vfw = range ? [100, 200, 300, 400, 500, 600, 700, 800, 900].filter(w => w >= range[0] && w <= range[1]) : [];
+    if (vfw.length > upright.size) {
       upright.clear();
-      for (let w = 100; w <= 900; w += 100) if (w >= range[0] && w <= range[1]) upright.set(w, { w, fam, css: String(w), style: "normal", vf: true });
+      for (const w of vfw) upright.set(w, { w, fam, css: String(w), style: "normal", vf: true });
       how = "variable";
     }
   }
