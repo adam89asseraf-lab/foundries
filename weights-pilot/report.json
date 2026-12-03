@@ -20,7 +20,7 @@
    "700=SpaceGrotesk-Bold"
   ],
   "bytes": 29880,
-  "ms": 6873
+  "ms": 6920
  },
  {
   "id": "dinamo--grow",
@@ -63,7 +63,7 @@
    "900=AvanttVFTRIAL"
   ],
   "bytes": 58834,
-  "ms": 14613
+  "ms": 9596
  },
  {
   "id": "klim--national",
@@ -96,7 +96,7 @@
    "i400=National-RegularItalic"
   ],
   "bytes": 57702,
-  "ms": 15771
+  "ms": 12685
  },
  {
   "id": "mckl--trust",
@@ -131,37 +131,7 @@
    "i400=TrustVFItalic-1ABoldItalic"
   ],
   "bytes": 58438,
-  "ms": 14948
- },
- {
-  "id": "oh-no--montreuil",
-  "name": "Montreuil",
-  "foundry": "oh-no",
-  "face": "Montreuil Regular",
-  "how": "faces",
-  "frames": [
-   200,
-   300,
-   400,
-   500,
-   600,
-   700,
-   800
-  ],
-  "dropped": [],
-  "italic": 400,
-  "faces": [
-   "200=Montreuil-Thin",
-   "300=Montreuil-Light",
-   "400=Montreuil-Regular",
-   "500=Montreuil-Medium",
-   "600=Montreuil-Semibold",
-   "700=Montreuil-Bold",
-   "800=Montreuil-Black",
-   "i400=Montreuil-Italic"
-  ],
-  "bytes": 56158,
-  "ms": 10545
+  "ms": 11665
  },
  {
   "id": "newglyph--atacama",
@@ -194,7 +164,37 @@
    "i400=AtacamaItalicVAR-Italic"
   ],
   "bytes": 65456,
-  "ms": 19699
+  "ms": 13201
+ },
+ {
+  "id": "oh-no--montreuil",
+  "name": "Montreuil",
+  "foundry": "oh-no",
+  "face": "Montreuil Regular",
+  "how": "faces",
+  "frames": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "dropped": [],
+  "italic": 400,
+  "faces": [
+   "200=Montreuil-Thin",
+   "300=Montreuil-Light",
+   "400=Montreuil-Regular",
+   "500=Montreuil-Medium",
+   "600=Montreuil-Semibold",
+   "700=Montreuil-Bold",
+   "800=Montreuil-Black",
+   "i400=Montreuil-Italic"
+  ],
+  "bytes": 56158,
+  "ms": 10104
  },
  {
   "id": "w-type-foundry--hattrick",
@@ -243,69 +243,7 @@
    "700=Ace-Bold"
   ],
   "bytes": 20854,
-  "ms": 12574
- },
- {
-  "id": "nouvelle-noire--alena",
-  "name": "Alena",
-  "foundry": "nouvelle-noire",
-  "face": "alena-light",
-  "how": "faces",
-  "frames": [
-   300,
-   400,
-   500,
-   600,
-   700,
-   800,
-   900
-  ],
-  "dropped": [],
-  "italic": 400,
-  "faces": [
-   "300=NNAlenaSTD-Light",
-   "400=NNAlenaSTD-Regular",
-   "500=NNAlenaSTD-Medium",
-   "600=NNAlenaSTD-Semibold",
-   "700=NNAlenaSTD-Bold",
-   "800=NNAlenaSTD-Extrabold",
-   "900=NNAlenaSTD-Black",
-   "i400=NNAlenaSTD-RegularItalic"
-  ],
-  "bytes": 54366,
-  "ms": 14276
- },
- {
-  "id": "dirtyline-studio--neue-metana-font-family",
-  "name": "Neue Metana Font Family",
-  "foundry": "dirtyline-studio",
-  "face": "vf-font-8577968472237",
-  "how": "variable",
-  "frames": [
-   100,
-   200,
-   300,
-   400,
-   500,
-   600,
-   700,
-   900
-  ],
-  "dropped": [],
-  "italic": null,
-  "faces": [
-   "100=NeueMetana-Thin",
-   "200=NeueMetana-Thin",
-   "300=NeueMetana-Thin",
-   "400=NeueMetana-Thin",
-   "500=NeueMetana-Thin",
-   "600=NeueMetana-Thin",
-   "700=NeueMetana-Thin",
-   "800=NeueMetana-Thin",
-   "900=NeueMetana-Thin"
-  ],
-  "bytes": 50248,
-  "ms": 17178
+  "ms": 11796
  },
  {
   "id": "the-designers--cards",
@@ -337,7 +275,39 @@
    "900=CardsVariable-Variable"
   ],
   "bytes": 72758,
-  "ms": 15050
+  "ms": 12195
+ },
+ {
+  "id": "dirtyline-studio--neue-metana-font-family",
+  "name": "Neue Metana Font Family",
+  "foundry": "dirtyline-studio",
+  "face": "vf-font-8577968472237",
+  "how": "variable",
+  "frames": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "dropped": [],
+  "italic": null,
+  "faces": [
+   "100=NeueMetana-Thin",
+   "200=NeueMetana-Thin",
+   "300=NeueMetana-Thin",
+   "400=NeueMetana-Thin",
+   "500=NeueMetana-Thin",
+   "600=NeueMetana-Thin",
+   "700=NeueMetana-Thin",
+   "800=NeueMetana-Thin",
+   "900=NeueMetana-Thin"
+  ],
+  "bytes": 50248,
+  "ms": 14807
  },
  {
   "id": "groteskly-yours--arlen",
@@ -368,40 +338,38 @@
    "800=Arlen-TightBlack",
    "900=Arlen-TightBlack"
   ],
-  "ms": 12217,
+  "ms": 9077,
   "why": "no second weight drew (100: looks the same as 200; 200: looks the same as 300; 300: looks the same as 400)"
  },
  {
-  "id": "booton--buy",
-  "name": "Booton",
-  "foundry": "booton",
-  "face": "font-a76405d7-bcff-4f51-a584-5467714ac9c2",
-  "how": "variable",
+  "id": "nouvelle-noire--alena",
+  "name": "Alena",
+  "foundry": "nouvelle-noire",
+  "face": "alena-light",
+  "how": "faces",
   "frames": [
-   100,
-   200,
    300,
    400,
    500,
    600,
    700,
+   800,
    900
   ],
   "dropped": [],
-  "italic": null,
+  "italic": 400,
   "faces": [
-   "100=BootonVFTRIAL",
-   "200=BootonVFTRIAL",
-   "300=BootonVFTRIAL",
-   "400=BootonVFTRIAL",
-   "500=BootonVFTRIAL",
-   "600=BootonVFTRIAL",
-   "700=BootonVFTRIAL",
-   "800=BootonVFTRIAL",
-   "900=BootonVFTRIAL"
+   "300=NNAlenaSTD-Light",
+   "400=NNAlenaSTD-Regular",
+   "500=NNAlenaSTD-Medium",
+   "600=NNAlenaSTD-Semibold",
+   "700=NNAlenaSTD-Bold",
+   "800=NNAlenaSTD-Extrabold",
+   "900=NNAlenaSTD-Black",
+   "i400=NNAlenaSTD-RegularItalic"
   ],
-  "bytes": 60962,
-  "ms": 12282
+  "bytes": 54366,
+  "ms": 20185
  },
  {
   "id": "grilli--gt-flexa",
@@ -434,7 +402,39 @@
    "i400=GTFlexaVF"
   ],
   "bytes": 55688,
-  "ms": 14973
+  "ms": 11519
+ },
+ {
+  "id": "booton--buy",
+  "name": "Booton",
+  "foundry": "booton",
+  "face": "font-a76405d7-bcff-4f51-a584-5467714ac9c2",
+  "how": "variable",
+  "frames": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "dropped": [],
+  "italic": null,
+  "faces": [
+   "100=BootonVFTRIAL",
+   "200=BootonVFTRIAL",
+   "300=BootonVFTRIAL",
+   "400=BootonVFTRIAL",
+   "500=BootonVFTRIAL",
+   "600=BootonVFTRIAL",
+   "700=BootonVFTRIAL",
+   "800=BootonVFTRIAL",
+   "900=BootonVFTRIAL"
+  ],
+  "bytes": 60962,
+  "ms": 11887
  },
  {
   "id": "cotype--aeonik-soft",
@@ -467,7 +467,7 @@
    "i400=AeonikSoftProVF-RegularItalic"
   ],
   "bytes": 58130,
-  "ms": 13296
+  "ms": 11260
  },
  {
   "id": "frost--scenik",
@@ -482,7 +482,7 @@
    "400=FTScenik-Extrablack",
    "i400=FTScenik-ExtrablackItalic"
   ],
-  "ms": 6677
+  "ms": 6072
  },
  {
   "id": "formerly-known--echo",
@@ -516,7 +516,7 @@
    "900=FKTEchoVF-ExtraCondensedRegular"
   ],
   "bytes": 41610,
-  "ms": 9152
+  "ms": 7965
  },
  {
   "id": "nan--nan-holo",
@@ -542,7 +542,7 @@
    "i400=NaNHoloStandard-PREVIEW-Italic"
   ],
   "bytes": 37736,
-  "ms": 19220
+  "ms": 14728
  },
  {
   "id": "emtype--geogrotesque",
@@ -586,7 +586,7 @@
    "i400=Copyright-Yepå¼¡-Type-Foundry"
   ],
   "bytes": 59598,
-  "ms": 12306
+  "ms": 10467
  },
  {
   "id": "national-park--nationalparktypeface-com",
@@ -615,7 +615,7 @@
    "800=NationalPark-ExtraBold"
   ],
   "bytes": 47662,
-  "ms": 9019
+  "ms": 8957
  },
  {
   "id": "interval--sugarswift",
@@ -645,29 +645,7 @@
    "i400=Sugarswift-Italic"
   ],
   "bytes": 53950,
-  "ms": 11041
- },
- {
-  "id": "commercial--new-doric",
-  "name": "New Doric",
-  "foundry": "commercial",
-  "face": "New Doric Upright",
-  "how": "faces",
-  "frames": [
-   300,
-   400,
-   800
-  ],
-  "dropped": [],
-  "italic": 400,
-  "faces": [
-   "300=NewDoricWeb-Light",
-   "400=NewDoricWeb-Regular",
-   "800=NewDoricWeb-Extrabold",
-   "i400=NewDoricWeb-RegularItalic"
-  ],
-  "bytes": 22392,
-  "ms": 20055
+  "ms": 10371
  },
  {
   "id": "gradient--neusans",
@@ -702,39 +680,42 @@
    "i400=NeuSansItalicVF"
   ],
   "bytes": 57284,
-  "ms": 23159
+  "ms": 15053
  },
  {
-  "id": "extraset--dokument",
-  "name": "Dokument",
-  "foundry": "extraset",
-  "face": "ES-Dokument",
+  "id": "commercial--new-doric",
+  "name": "New Doric",
+  "foundry": "commercial",
+  "face": "New Doric Upright",
   "how": "variable",
   "frames": [
-   100,
    200,
    300,
    400,
    500,
    600,
    700,
+   800,
    900
   ],
-  "dropped": [],
-  "italic": null,
-  "faces": [
-   "100=ESDokumentVariable-Variable",
-   "200=ESDokumentVariable-Variable",
-   "300=ESDokumentVariable-Variable",
-   "400=ESDokumentVariable-Variable",
-   "500=ESDokumentVariable-Variable",
-   "600=ESDokumentVariable-Variable",
-   "700=ESDokumentVariable-Variable",
-   "800=ESDokumentVariable-Variable",
-   "900=ESDokumentVariable-Variable"
+  "dropped": [
+   "100: looks the same as 200"
   ],
-  "bytes": 62038,
-  "ms": 18285
+  "italic": 400,
+  "faces": [
+   "100=NewDoricWeb-Regular",
+   "200=NewDoricWeb-Regular",
+   "300=NewDoricWeb-Regular",
+   "400=NewDoricWeb-Regular",
+   "500=NewDoricWeb-Regular",
+   "600=NewDoricWeb-Regular",
+   "700=NewDoricWeb-Regular",
+   "800=NewDoricWeb-Regular",
+   "900=NewDoricWeb-Regular",
+   "i400=NewDoricWeb-RegularItalic"
+  ],
+  "bytes": 57068,
+  "ms": 19058
  },
  {
   "id": "kometa--attila",
@@ -766,7 +747,39 @@
    "900=KAttilaPreview-90Black"
   ],
   "bytes": 54296,
-  "ms": 20274
+  "ms": 15349
+ },
+ {
+  "id": "extraset--dokument",
+  "name": "Dokument",
+  "foundry": "extraset",
+  "face": "ES-Dokument",
+  "how": "variable",
+  "frames": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "dropped": [],
+  "italic": null,
+  "faces": [
+   "100=ESDokumentVariable-Variable",
+   "200=ESDokumentVariable-Variable",
+   "300=ESDokumentVariable-Variable",
+   "400=ESDokumentVariable-Variable",
+   "500=ESDokumentVariable-Variable",
+   "600=ESDokumentVariable-Variable",
+   "700=ESDokumentVariable-Variable",
+   "800=ESDokumentVariable-Variable",
+   "900=ESDokumentVariable-Variable"
+  ],
+  "bytes": 62038,
+  "ms": 17951
  },
  {
   "id": "superior--raptor-v2",
@@ -799,7 +812,18 @@
    "i400=RaptorV2-RegularItalic"
   ],
   "bytes": 55906,
-  "ms": 11596
+  "ms": 10338
+ },
+ {
+  "id": "edito--arch",
+  "name": "Arch",
+  "foundry": "edito",
+  "face": "Arch-UltraCompressed",
+  "how": "",
+  "frames": [],
+  "dropped": [],
+  "italic": null,
+  "why": "only one weight found on its page"
  },
  {
   "id": "silverstag--sltf-netsera-calligraphic-editorial-serif-typeface",
@@ -819,18 +843,7 @@
    "i500=Copyright-Alen-Kapetanovic"
   ],
   "bytes": 16028,
-  "ms": 14683
- },
- {
-  "id": "edito--arch",
-  "name": "Arch",
-  "foundry": "edito",
-  "face": "Arch-UltraCompressed",
-  "how": "",
-  "frames": [],
-  "dropped": [],
-  "italic": null,
-  "why": "only one weight found on its page"
+  "ms": 14286
  },
  {
   "id": "swiss-typefaces--suisse",
@@ -852,7 +865,18 @@
    "i400=Font"
   ],
   "bytes": 24466,
-  "ms": 9506
+  "ms": 8764
+ },
+ {
+  "id": "almarena--almarena-neue-typeface",
+  "name": "Almarena Neue Typeface",
+  "foundry": "almarena",
+  "face": "AlmarenaVariable",
+  "how": "",
+  "frames": [],
+  "dropped": [],
+  "italic": null,
+  "why": "only one weight found on its page"
  },
  {
   "id": "general-type-studio--cambon",
@@ -884,18 +908,7 @@
    "i400=Copyright-General-Type-Studio"
   ],
   "bytes": 62730,
-  "ms": 18064
- },
- {
-  "id": "almarena--almarena-neue-typeface",
-  "name": "Almarena Neue Typeface",
-  "foundry": "almarena",
-  "face": "AlmarenaVariable",
-  "how": "",
-  "frames": [],
-  "dropped": [],
-  "italic": null,
-  "why": "only one weight found on its page"
+  "ms": 16711
  },
  {
   "id": "rosetta--skolarsanspe",
@@ -910,7 +923,7 @@
    "400=SkolarSansPEVF-Its",
    "i400=SkolarSansPEVF-Its"
   ],
-  "ms": 7734
+  "ms": 7382
  },
  {
   "id": "fonderie--moche",
@@ -931,39 +944,7 @@
    "700=å½¿"
   ],
   "bytes": 21502,
-  "ms": 8324
- },
- {
-  "id": "type-today--rooftop-variable",
-  "name": "ROOFTOP VARIABLE",
-  "foundry": "type-today",
-  "face": "font-style-3296",
-  "how": "variable",
-  "frames": [
-   100,
-   200,
-   300,
-   400,
-   500,
-   600,
-   700,
-   900
-  ],
-  "dropped": [],
-  "italic": null,
-  "faces": [
-   "100=RooftopVariable-Regular",
-   "200=RooftopVariable-Regular",
-   "300=RooftopVariable-Regular",
-   "400=RooftopVariable-Regular",
-   "500=RooftopVariable-Regular",
-   "600=RooftopVariable-Regular",
-   "700=RooftopVariable-Regular",
-   "800=RooftopVariable-Regular",
-   "900=RooftopVariable-Regular"
-  ],
-  "bytes": 58800,
-  "ms": 14570
+  "ms": 7592
  },
  {
   "id": "schick-toikka--lateral",
@@ -1008,18 +989,39 @@
    "900=ArbeitProContrast-Regular"
   ],
   "bytes": 37306,
-  "ms": 14955
+  "ms": 11049
  },
  {
-  "id": "brandon-nickerson-shop--hellmade",
-  "name": "BN Hellmade",
-  "foundry": "brandon-nickerson-shop",
-  "face": "BNHellmade.woff2",
-  "how": "",
-  "frames": [],
+  "id": "type-today--rooftop-variable",
+  "name": "ROOFTOP VARIABLE",
+  "foundry": "type-today",
+  "face": "font-style-3296",
+  "how": "variable",
+  "frames": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
   "dropped": [],
   "italic": null,
-  "why": "only one weight found on its page"
+  "faces": [
+   "100=RooftopVariable-Regular",
+   "200=RooftopVariable-Regular",
+   "300=RooftopVariable-Regular",
+   "400=RooftopVariable-Regular",
+   "500=RooftopVariable-Regular",
+   "600=RooftopVariable-Regular",
+   "700=RooftopVariable-Regular",
+   "800=RooftopVariable-Regular",
+   "900=RooftopVariable-Regular"
+  ],
+  "bytes": 58800,
+  "ms": 16855
  },
  {
   "id": "power--yapari",
@@ -1051,7 +1053,18 @@
    "950=Yapari-Ultra"
   ],
   "bytes": 48470,
-  "ms": 31572
+  "ms": 22288
+ },
+ {
+  "id": "brandon-nickerson-shop--hellmade",
+  "name": "BN Hellmade",
+  "foundry": "brandon-nickerson-shop",
+  "face": "BNHellmade.woff2",
+  "how": "",
+  "frames": [],
+  "dropped": [],
+  "italic": null,
+  "why": "only one weight found on its page"
  },
  {
   "id": "weltkern--lausanne",
@@ -1072,7 +1085,32 @@
    "600=TWKLausanne-600"
   ],
   "bytes": 25458,
-  "ms": 11282
+  "ms": 70471
+ },
+ {
+  "id": "alefalefalef--awanta",
+  "name": "Awanta",
+  "foundry": "alefalefalef",
+  "face": "awanta",
+  "how": "faces",
+  "frames": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "dropped": [],
+  "italic": null,
+  "faces": [
+   "300=AwantaDLAAA-Light",
+   "400=AwantaDLAAA-Regular",
+   "500=AwantaDLAAA-Medium",
+   "600=AwantaDLAAA-DemiBold",
+   "700=AwantaDLAAA-Bold"
+  ],
+  "bytes": 57520,
+  "ms": 70700
  },
  {
   "id": "sociotype--onsite",
@@ -1107,55 +1145,7 @@
    "i400=OnsiteVF-Italic"
   ],
   "bytes": 58290,
-  "ms": 23927
- },
- {
-  "id": "hagilda--frankruhluniversal",
-  "name": "פרנקריהל Universal",
-  "foundry": "hagilda",
-  "face": "FrankRuhlUniversal Thiner",
-  "how": "",
-  "frames": [],
-  "dropped": [
-   "400: 41 letters missing"
-  ],
-  "italic": null,
-  "faces": [
-   "400=FrankRuhl_Universal-Thiner"
-  ],
-  "ms": 116120,
-  "why": "no second weight drew (400: 41 letters missing)"
- },
- {
-  "id": "alefalefalef--awanta",
-  "name": "Awanta",
-  "foundry": "alefalefalef",
-  "face": "awanta",
-  "how": "faces",
-  "frames": [
-   300,
-   400,
-   500,
-   600,
-   700
-  ],
-  "dropped": [],
-  "italic": null,
-  "faces": [
-   "300=AwantaDLAAA-Light",
-   "400=AwantaDLAAA-Regular",
-   "500=AwantaDLAAA-Medium",
-   "600=AwantaDLAAA-DemiBold",
-   "700=AwantaDLAAA-Bold"
-  ],
-  "bytes": 57520,
-  "ms": 124124
- },
- {
-  "id": "hafontia--ella-sans",
-  "name": "Ella Sans",
-  "foundry": "hafontia",
-  "why": "page.goto: Navigation to \"https://hafontia.com/family/ella-sans\" is interrupted by another navigation to \"https://hafontia.com/family/ella-sans/\"\nCall log:\n  - "
+  "ms": 83645
  },
  {
   "id": "antipixel--type-dingos",
@@ -1187,7 +1177,46 @@
    "900=Dingos-Thin"
   ],
   "bytes": 55578,
-  "ms": 137463
+  "ms": 82116
+ },
+ {
+  "id": "hagilda--frankruhluniversal",
+  "name": "פרנקריהל Universal",
+  "foundry": "hagilda",
+  "face": "FrankRuhlUniversal Thiner",
+  "how": "",
+  "frames": [],
+  "dropped": [
+   "400: 41 letters missing"
+  ],
+  "italic": null,
+  "faces": [
+   "400=FrankRuhl_Universal-Thiner"
+  ],
+  "ms": 8445,
+  "why": "no second weight drew (400: 41 letters missing)"
+ },
+ {
+  "id": "hafontia--ella-sans",
+  "name": "Ella Sans",
+  "foundry": "hafontia",
+  "face": "Ella Sans Regular",
+  "how": "faces",
+  "frames": [
+   100,
+   400,
+   700
+  ],
+  "dropped": [],
+  "italic": 400,
+  "faces": [
+   "100=EllaSans-Thin",
+   "400=EllaSans-Regular",
+   "700=EllaSans-Bold",
+   "i400=EllaSans-Italic"
+  ],
+  "bytes": 19206,
+  "ms": 9720
  },
  {
   "id": "matter-of-sorts--cassette",
@@ -1214,7 +1243,7 @@
    "900=CassetteB-Black"
   ],
   "bytes": 45642,
-  "ms": 9582
+  "ms": 8254
  },
  {
   "id": "nomad-type--kaldanit",
@@ -1234,7 +1263,37 @@
    "i400=Kaldanit-Italic"
   ],
   "bytes": 11546,
-  "ms": 6654
+  "ms": 5958
+ },
+ {
+  "id": "peregrin-studio--denton",
+  "name": "Denton",
+  "foundry": "peregrin-studio",
+  "face": "Denton XCondensed Black",
+  "how": "faces",
+  "frames": [
+   100,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "dropped": [],
+  "italic": 400,
+  "faces": [
+   "100=DentonXCondensed-Thin",
+   "300=DentonXCondensed-Light",
+   "400=DentonXCondensed-Regular",
+   "500=DentonXCondensed-Medium",
+   "700=DentonXCondensed-Bold",
+   "800=DentonXCondensed-ExtraBold",
+   "900=DentonXCondensed-Black",
+   "i400=DentonXCondensed-RegularItalic"
+  ],
+  "bytes": 71722,
+  "ms": 14300
  },
  {
   "id": "pizza-typefaces--norfield",
@@ -1268,7 +1327,7 @@
    "900=Norfield-Regular"
   ],
   "bytes": 46160,
-  "ms": 11402
+  "ms": 10955
  },
  {
   "id": "ezer-type-house--neve-zedeq",
@@ -1289,37 +1348,7 @@
    "700=NeveZedeq-Bold"
   ],
   "bytes": 18928,
-  "ms": 12682
- },
- {
-  "id": "peregrin-studio--denton",
-  "name": "Denton",
-  "foundry": "peregrin-studio",
-  "face": "Denton XCondensed Black",
-  "how": "faces",
-  "frames": [
-   100,
-   300,
-   400,
-   500,
-   700,
-   800,
-   900
-  ],
-  "dropped": [],
-  "italic": 400,
-  "faces": [
-   "100=DentonXCondensed-Thin",
-   "300=DentonXCondensed-Light",
-   "400=DentonXCondensed-Regular",
-   "500=DentonXCondensed-Medium",
-   "700=DentonXCondensed-Bold",
-   "800=DentonXCondensed-ExtraBold",
-   "900=DentonXCondensed-Black",
-   "i400=DentonXCondensed-RegularItalic"
-  ],
-  "bytes": 71722,
-  "ms": 15587
+  "ms": 11621
  },
  {
   "id": "optimo--antique-legacy",
@@ -1349,36 +1378,7 @@
    "i400=."
   ],
   "bytes": 52184,
-  "ms": 12088
- },
- {
-  "id": "blast-foundry--big-issue",
-  "name": "Big Issue",
-  "foundry": "blast-foundry",
-  "face": "Big Issue",
-  "how": "variable",
-  "frames": [
-   300,
-   400,
-   500,
-   600,
-   700,
-   800,
-   900
-  ],
-  "dropped": [],
-  "italic": null,
-  "faces": [
-   "300=BigIssueVF-Regular",
-   "400=BigIssueVF-Regular",
-   "500=BigIssueVF-Regular",
-   "600=BigIssueVF-Regular",
-   "700=BigIssueVF-Regular",
-   "800=BigIssueVF-Regular",
-   "900=BigIssueVF-Regular"
-  ],
-  "bytes": 54046,
-  "ms": 9212
+  "ms": 10003
  },
  {
   "id": "non-foundry--non-tempo-1",
@@ -1411,7 +1411,47 @@
    "900=NonTempoTrialVersion-Heavy"
   ],
   "bytes": 54650,
-  "ms": 11408
+  "ms": 9160
+ },
+ {
+  "id": "blast-foundry--big-issue",
+  "name": "Big Issue",
+  "foundry": "blast-foundry",
+  "face": "Big Issue",
+  "how": "variable",
+  "frames": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "dropped": [],
+  "italic": null,
+  "faces": [
+   "300=BigIssueVF-Regular",
+   "400=BigIssueVF-Regular",
+   "500=BigIssueVF-Regular",
+   "600=BigIssueVF-Regular",
+   "700=BigIssueVF-Regular",
+   "800=BigIssueVF-Regular",
+   "900=BigIssueVF-Regular"
+  ],
+  "bytes": 54046,
+  "ms": 8633
+ },
+ {
+  "id": "pyte-foundry--acrylic",
+  "name": "Acrylic",
+  "foundry": "pyte-foundry",
+  "face": "Acrylic",
+  "how": "",
+  "frames": [],
+  "dropped": [],
+  "italic": null,
+  "why": "only one weight found on its page"
  },
  {
   "id": "suitcase-type--crabath",
@@ -1443,18 +1483,7 @@
    "i400=CrabathDisplay-Italic"
   ],
   "bytes": 59902,
-  "ms": 17359
- },
- {
-  "id": "pyte-foundry--acrylic",
-  "name": "Acrylic",
-  "foundry": "pyte-foundry",
-  "face": "Acrylic",
-  "how": "",
-  "frames": [],
-  "dropped": [],
-  "italic": null,
-  "why": "only one weight found on its page"
+  "ms": 16697
  },
  {
   "id": "east-of-rome--tusker-pro",
@@ -1491,40 +1520,7 @@
    "400=PublicoBannerHebrew-Ultra",
    "i400=PublicoBannerHebrew-UltraItalic"
   ],
-  "ms": 6660
- },
- {
-  "id": "fontshare--switzer",
-  "name": "Switzer",
-  "foundry": "fontshare",
-  "face": "Switzer",
-  "how": "faces",
-  "frames": [
-   100,
-   200,
-   300,
-   400,
-   500,
-   600,
-   700,
-   900
-  ],
-  "dropped": [],
-  "italic": 400,
-  "faces": [
-   "100=false",
-   "200=false",
-   "300=false",
-   "400=false",
-   "500=false",
-   "600=false",
-   "700=false",
-   "800=false",
-   "900=false",
-   "i400=false"
-  ],
-  "bytes": 59088,
-  "ms": 5824
+  "ms": 5499
  },
  {
   "id": "google-fonts--dm-sans",
@@ -1558,7 +1554,40 @@
    "i400=DMSans9pt-Italic"
   ],
   "bytes": 58912,
-  "ms": 6069
+  "ms": 5000
+ },
+ {
+  "id": "fontshare--switzer",
+  "name": "Switzer",
+  "foundry": "fontshare",
+  "face": "Switzer",
+  "how": "faces",
+  "frames": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   900
+  ],
+  "dropped": [],
+  "italic": 400,
+  "faces": [
+   "100=false",
+   "200=false",
+   "300=false",
+   "400=false",
+   "500=false",
+   "600=false",
+   "700=false",
+   "800=false",
+   "900=false",
+   "i400=false"
+  ],
+  "bytes": 59088,
+  "ms": 4734
  },
  {
   "id": "google-fonts--roboto",
@@ -1591,7 +1620,7 @@
    "i400=Roboto-Italic"
   ],
   "bytes": 61982,
-  "ms": 5380
+  "ms": 4282
  },
  {
   "id": "fontshare--archivo",
@@ -1624,7 +1653,7 @@
    "i400=false"
   ],
   "bytes": 54848,
-  "ms": 5446
+  "ms": 4296
  },
  {
   "id": "rag-design--rag-sans-hb",
@@ -1656,7 +1685,7 @@
    "900=RAG-Sans-1.2-Regular"
   ],
   "bytes": 44420,
-  "ms": 15630
+  "ms": 14525
  },
  {
   "id": "google-fonts--poppins",
@@ -1689,7 +1718,7 @@
    "i400=Poppins-Italic"
   ],
   "bytes": 56828,
-  "ms": 5363
+  "ms": 4339
  },
  {
   "id": "fontshare--poppins",
@@ -1722,7 +1751,7 @@
    "i400=false"
   ],
   "bytes": 56798,
-  "ms": 5698
+  "ms": 4441
  },
  {
   "id": "google-fonts--inter",
@@ -1755,7 +1784,7 @@
    "i400=Inter-Italic"
   ],
   "bytes": 59098,
-  "ms": 4367
+  "ms": 3675
  },
  {
   "id": "google-fonts--montserrat",
@@ -1788,6 +1817,6 @@
    "i400=MontserratThin-Italic"
   ],
   "bytes": 54954,
-  "ms": 4314
+  "ms": 3571
  }
 ]
