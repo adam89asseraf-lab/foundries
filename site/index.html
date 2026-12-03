@@ -1137,7 +1137,9 @@ select.ctl{height:38px}
     out_card();
 
     const nNew = done.filter(fIsNew).length;
-    if (nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
+    // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
+    const SHOW_NEW_CHIP = false;
+    if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
     { const k = ch.children.length, last = ch.lastElementChild; if (last) last.style.gridColumn = k % 5 ? `span ${5 - (k - 1) % 5}` : ""; }
 
     const q = fstate.q.toLowerCase().trim();
