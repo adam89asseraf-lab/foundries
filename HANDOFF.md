@@ -1,12 +1,43 @@
 # Handoff — Found rizz (type & foundry index)
 
-Written 2026-11-24 when the owner moved Claude accounts; updated 2026-11-25 and again 2026-11-27, after a second account move. Start with “Current state — 2026-11-27” just below; the older sections are kept for history. Read this together with `README.md`, which documents how to run and configure everything.
+Written 2026-11-24 when the owner moved Claude accounts; updated 2026-11-25, 2026-11-27 and 2026-12-02. Start with “Current state — 2026-12-02” just below; the older sections are kept for history. Read this together with `README.md`, which documents how to run and configure everything.
 
 - **Repo:** https://github.com/adam89asseraf-lab/foundries (public)
 - **Live site:** https://adam89asseraf-lab.github.io/foundries/ (GitHub Pages)
 - **Branch:** `main` (the `uniform-specimens` branch is merged).
 - **Design:** Figma file `7J30UXQ9UxdziRxxmPCWOT` (GUTS team). It has the Components section and the Fonts desktop, Fonts mobile and Foundries desktop screens.
 - **Votes database:** Supabase project `lulglxebjchreghaexjd` (https://lulglxebjchreghaexjd.supabase.co, Tokyo, free plan).
+
+## Current state — 2026-12-02
+
+**Coverage:** 104 entries in `foundries.yaml` and 2,480 fonts in `data/data.json`. The nightly crawl has captured 2,428 of them with 0 queued every night since Nov 29. About 1,670 fonts have uniform specimens, and about 1,490 have script coverage for the language filter.
+
+**Shipped since 2026-11-27 (on `main`)**
+- **B. Nicks specimens:** 187 fonts are drawn from the shop's type tester. The crawler gained `testerUrl` on a foundry (a template with `{name}`) or on a font, plus a per-font `testerName` and `testerUrl: false` (README → Overrides). On a tester page, only a face named like the font counts.
+- **Switchknife:** it was drawn in the shop's Manrope. `wrongFace()` now also rejects a face that is another foundry's font (Manrope from Google Fonts, for example).
+- **Queued stat:** it no longer counts `excluded` entries (UI kits, templates, icon sets).
+- **Tier List lobby:** the foundry picker and Surprise me sit beside the title, above the grid, and stack under the intro on phones.
+
+**Open pull requests (2026-12-02)**
+- **#3 Casting Call scores:** the nightly crawl runs `crawler/cast-scores.mjs`, which writes `cast` on each font (shown, crowd score, roles the crowd liked). The Fonts tab gets "Best for *role*" on cards, a "Best for…" dropdown, and the crowd score in "Most popular". It skips itself until `supabase/casting.sql` has been run, so **the owner still needs to run that SQL once**.
+- **#4 Kyiv Type Foundry:** unpaused. Specimens are drawn from `tester.kyivtypefoundry.com`, which loads every face as "KTF <Font> <Style>", and each font pins its face with `testerName`. KTF Olivier Replica has dots in place of Latin letters, which is why it must never be picked.
+- **This PR:** prices for Dirtyline Studio and SilverStag, and this update.
+
+**Prices (2026-12-02)**
+- Dirtyline Studio is 25 USD per style, with single-style fonts at 29–79 USD. SilverStag is 44 USD (The Silver Editorial is 55 USD). Both come from the shops' Shopify product data (`/products/<handle>.js`, "Standard desktop" variant), which is easier to trust than the page text.
+- About 45 entries are still unpriced. Most foundry pages only show a price after you pick a licence or company size in a cart widget (Power, Nouvelle Noire, CoType, Lift, Zetafonts, General Type, Studio Feixen, Superior, Edito, Formerly Known…). Some sell families only: OH no's Montreuil is $189 for the family, a.Foundry's Another Sans is €199 for the family. Studio Few only shows a price for a chosen company size, £150 for 50–100 employees. Filling these in means clicking through each cart by hand. Don't submit any forms.
+
+**Correction to "Uniform specimens → Retries" below:** a font whose uniform attempt failed is retried only after 30 days, even if it's recaptured sooner (`uniform()` in `crawl.mjs`). To retry it now, clear its `uniformAt` and `uniformFail` in `data.json`, as #4 does for Kyiv.
+
+**Paused (`skip: true`):** only DDOTT once #4 merges (headless Chrome is refused).
+
+**Local checkout (owner's Mac, 2026-12-02):** `main` is 2 nightly crawl commits behind, `.impeccable/` is untracked (a design-lint cache), and there's a stash from 2026-11-26 called "fix-crawl data (unreviewed)". The stash is superseded by the re-crawl that same day and can be dropped.
+
+### Next up
+- Run `supabase/casting.sql` (owner), then merge #3.
+- Merge #4. To get Kyiv's specimens before the next nightly run, start the Crawl workflow by hand with `only: kyiv-type-foundry`.
+- Prices for the remaining foundries (see above).
+- The `ANTHROPIC_API_KEY` secret is still missing (personality sliders), 205TF still has 404s, and DDOTT is still paused.
 
 ## Current state — 2026-11-27
 

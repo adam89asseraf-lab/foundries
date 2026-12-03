@@ -317,6 +317,16 @@ foundries:
     tags: [ Display ]
     order: 28
     addedAt: 2026-11-22T08:00:00Z
+    price: 25 USD # Standard desktop licence per style (Shopify product data, 2026-12-02); single-style fonts below
+    fonts:
+      dx-archivar: { price: 49 USD }
+      dx-brutalist: { price: 79 USD } # sold only with a webfont licence
+      dx-form: { price: 35 USD }
+      dx-hugoz: { price: 49 USD }
+      dx-maru-bold-brush-display-font: { price: 49 USD }
+      dx-neuegrid: { price: 35 USD }
+      dx-overun-dirtyline-studio: { price: 49 USD }
+      dx-restcal: { price: 29 USD }
   - id: velvetyne-libre-friends
     name: Velvetyne Libre Friends
     by: Velvetyne
@@ -843,7 +853,9 @@ foundries:
     kind: Foundry
     order: 73
     addedAt: 2026-11-22T08:00:00Z
+    price: 44 USD # Standard desktop licence per style (Shopify product data, 2026-12-02)
     fonts:
+      the-silver-editorial-serif-typeface: { price: 55 USD }
       sltf-spanish-archer-ligature-rich-display-serif-font: { category: Display }
       use-fonts-like-a-pro-live-typography-masterclass: { skip: true }
   - id: rajesh-rajput
