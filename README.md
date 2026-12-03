@@ -173,6 +173,15 @@ Both store answers anonymously, keyed by the browser's random ID. Visitors can o
 
 Until `casting.sql` has been run the script skips itself, and the dropdown stays hidden while no font has a role. Run it locally with `node crawler/cast-scores.mjs`.
 
+### Blind Taste Test and Pair or Dare
+
+[`supabase/elo.sql`](supabase/elo.sql) powers the head-to-head games (`site/games.js`, with shared code in `site/rating.js`). Run it once in the SQL Editor; running it again is safe.
+
+- **Elo:** every font has `elo_rating` (starts at 1500) and `matches_played`. K is 32 for a font's first 30 matches, then 16. Every result is logged in `font_votes` (game, winner, loser, session, time).
+- **Blind Taste Test:** two uniform specimens with a lot in common, no names: same category, other foundries, a similar look (weight, width and x-height, measured from the specimen pictures by `scripts/specimen-looks.mjs` into `data/looks.json` at build time), then similar Elo. The reveal shows "% of earlier voters agreed" once a pair has 5 votes. A third of rounds come from a weekly deck of fixed pairs so that happens.
+- **Pair or Dare:** a premium headline font over three free body fonts. The headline is the "Quirky swamp tigers" line cut out of the font's own specimen picture (its position is in `data/looks.json`), so no new images are needed; body text has to be live, so body fonts are free ones. It only fills `font_pairings`, which drives "Best paired with" in the font viewer; it doesn't move Elo. The headline and body line-up is curated per month (20 × 40).
+- **Anti-gaming (server side):** answers under 600 ms are ignored, a round is answered once with its own fonts, 40 rounds a minute per browser and 120 per network address, and the same pair from the same browser within 24 hours counts a quarter.
+
 ## Admin: fix fonts yourself
 
 `admin.html` (live at `…/foundries/admin.html`, not linked from the site) lets the owner fix a font's **category**, **name**, or **hide** it, one at a time or in bulk.

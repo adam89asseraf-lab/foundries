@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Found rizz — Play</title>
-<meta name="description" content="Found rizz font games: Tier List and Casting Call.">
+<meta name="description" content="Found rizz font games: Tier List, Casting Call, Blind Taste Test and Pair or Dare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Rethink+Sans:wght@500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css">
 <style>
 :root{
   --paper:#ededea; --tile:#f7f7f5; --ink:#121214; --muted:#6b6b72; --line:#cfcfcb; --grey:#dcdcd8; --accent:#2b36e8; --good:#00a316;
@@ -222,10 +223,14 @@ main{padding:24px 0 80px}
   <nav class="games" aria-label="Games">
     <a href="#tiers" data-g="tiers">Tier List</a>
     <a href="#casting" data-g="casting">Casting Call</a>
+    <a href="#blind" data-g="blind">Blind Taste Test</a>
+    <a href="#pair" data-g="pair">Pair or Dare</a>
   </nav>
   <main id="app" aria-live="polite"><p class="empty">Loading fonts…</p></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<script src="rating.js"></script>
+<script src="games.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -237,7 +242,7 @@ main{padding:24px 0 80px}
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const shot = (f, full) => "shots/" + f.shotId.split("/").map(encodeURIComponent).join("/") + (full ? ".webp" : ".thumb.webp") + (f.shotAt ? "?v=" + (Date.parse(f.shotAt) || 0) : "");
 
-  let FONTS = [], TIER_FONTS = [], MAKER = new Map(), VOTES = new Map(), FOUNDRY = new Map();
+  let FONTS = [], ALL_FONTS = [], LIBS = new Set(), TIER_FONTS = [], MAKER = new Map(), VOTES = new Map(), FOUNDRY = new Map();
   const VOTE_API = { url: "https://lulglxebjchreghaexjd.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bGdseGViamNocmVnaGFleGpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjMzNTgsImV4cCI6MjExMDk5OTM1OH0.G7g865fMppnvLe9khxq96f67obFMWCdNqHc8jmFX4w4" };
   const byCat = c => FONTS.filter(f => f.category === c);
 
@@ -627,7 +632,9 @@ main{padding:24px 0 80px}
     const g = (location.hash || "#tiers").slice(1);
     document.querySelectorAll(".games a").forEach(a => a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     if (!FONTS.length) return;
-    if (g === "casting") ccLobby(); else { tl ? tlBoard() : tlLobby(); }
+    if (g === "casting") ccLobby();
+    else if (window.RizzGames && RizzGames[g]) RizzGames[g]({ app, el, btn, toast, shotUrl: (f, full = true) => shot(f, full), MAKER, FOUNDRY, LIBS, FONTS, ALL: ALL_FONTS });
+    else { tl ? tlBoard() : tlLobby(); }
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", route);
@@ -639,6 +646,9 @@ main{padding:24px 0 80px}
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
       snap.fonts = (snap.fonts || []).filter(f => !ov.get(f.id)?.hidden).map(f => { const o = ov.get(f.id); return o ? { ...f, ...(o.name ? { name: o.name } : {}), ...(o.category ? { category: o.category } : {}) } : f; });
       for (const f of snap.foundries || []) { MAKER.set(f.id, f.kind === "Typeface" ? (f.by || f.name) : f.name); FOUNDRY.set(f.id, f); }
+      // the head-to-head games (games.js): Pair or Dare picks the free fonts it can draw live from these
+      ALL_FONTS = (snap.fonts || []).filter(f => f.category && /^https?:/.test(f.url));
+      (snap.foundries || []).filter(f => f.kind === "Library").forEach(f => LIBS.add(f.id));
       // uniform Latin specimens only: every card looks the same, so people judge the letters
       FONTS = (snap.fonts || []).filter(f => f.shot === "uniform" && f.uniformScript === "latin" && f.shotId && f.category && /^https?:/.test(f.url));
       // tier lists: every font with a uniform specimen (Hebrew ones too), libraries left out
