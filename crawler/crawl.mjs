@@ -665,24 +665,27 @@ async function weightsOne(page, cdp, font, f, outDir) {
     const fb = await fallbackGlyphs(cdp);
     if (fb !== 0) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: ${fb} letters missing`); continue; }
     const used = await usedFace(cdp); // for the report; a weight Chrome quietly drew with another face drops out below as a look-alike
-    shots.push({ fr, png: await page.screenshot({ type: "png" }), used }); rep.faces = [...(rep.faces || []), `${fr.style === "italic" ? "i" : ""}${fr.w}=${used}`];
+    // Playwright waits for every font the page declares; a page with one that never arrives would time out, so ask Chrome directly
+    const png = await page.screenshot({ type: "png", timeout: 15000 }).catch(async () => Buffer.from((await cdp.send("Page.captureScreenshot", { format: "png" })).data, "base64"));
+    shots.push({ fr, png, used }); rep.faces = [...(rep.faces || []), `${fr === wf.italic ? "i" : ""}${fr.w}=${used}`];
   }
   if (!shots.some(s => s.fr === regular)) return { ...rep, why: "its regular weight didn't draw" };
   const framed = await frameSet(shots.map(s => s.png), { dir: sample.dir });
-  const keep = []; let regFramed = null, itFramed = null;
+  const keep = []; let itFramed = null;
   for (let i = 0; i < shots.length; i++) {
     const s = shots[i], fm = framed[i];
     if (s.fr === wf.italic) { itFramed = fm; continue; }
     const prev = keep[keep.length - 1];
-    if (prev && await frameDiff(prev.fm.png, fm.png) < 0.6) { // identical to the lighter one (a variable font past its range)
-      rep.dropped.push(`${s.fr.w}: looks the same as ${prev.s.fr.w}`);
-      if (s.fr === regular) { prev.s = s; prev.fm = fm; } // keep the Regular's weight label on that look
+    if (prev && await frameDiff(prev.fm.png, fm.png) < 0.6) { // looks the same as the lighter one: a variable font past its range, or a missing weight
+      rep.dropped.push(keep.length === 1 ? `${prev.s.fr.w}: looks the same as ${s.fr.w}` : `${s.fr.w}: looks the same as ${prev.s.fr.w}`);
+      // at the light end the font starts above 100: name that look by the heavier weight (closer to where it really starts);
+      // the Regular keeps its label wherever it falls
+      if (keep.length === 1 || s.fr === regular) { prev.s = s; prev.fm = fm; }
       continue;
     }
     keep.push({ s, fm });
-    if (s.fr === regular) regFramed = fm;
   }
-  if (!regFramed) regFramed = keep.find(x => x.s.fr === regular)?.fm || keep[0].fm;
+  const regFramed = (keep.find(x => x.s.fr === regular) || keep[0]).fm;
   const picked = pickFrames(keep);
   const dir = outDir || path.join(ROOT, "public/shots/fonts");
   const base = path.join(dir, font.id);

@@ -12,8 +12,8 @@ export const MAX_FRAMES = 8;
 export function weightFaces({ fam, stack }) {
   const unq = s => String(s || "").replace(/^["']|["']$/g, "");
   const W = { hairline: 100, thin: 100, th: 100, extralight: 200, ultralight: 200, xlight: 200, light: 300, lt: 300, book: 350, regular: 400, rg: 400, reg: 400, normal: 400, roman: 400,
-    medium: 500, md: 500, med: 500, semibold: 600, demibold: 600, demi: 600, sb: 600, bold: 700, bd: 700, extrabold: 800, ultrabold: 800, xbold: 800, heavy: 900, black: 900, blk: 900, hv: 900, fat: 900 };
-  const ITAL = new Set(["italic", "italics", "oblique", "it", "ital", "obl", "kursiv", "slanted"]);
+    rmn: 400, upright: 400, medium: 500, md: 500, med: 500, semibold: 600, demibold: 600, demi: 600, sb: 600, bold: 700, bd: 700, extrabold: 800, ultrabold: 800, xbold: 800, heavy: 900, black: 900, blk: 900, hv: 900, fat: 900 };
+  const ITAL = new Set(["italic", "italics", "oblique", "it", "its", "ital", "obl", "kursiv", "slanted"]);
   const PRE = new Set(["extra", "ultra", "semi", "demi", "x"]);
   const tokens = s => {
     const raw = unq(s).replace(/\.(woff2?|otf|ttf)$/i, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
@@ -57,7 +57,7 @@ export function weightFaces({ fam, stack }) {
   }
   let how = upright.size > 1 ? "faces" : "";
   // a variable font whose weights the CSS doesn't spell out: draw 100…900 and let identical frames drop out later
-  if (upright.size <= 1) {
+  if (upright.size <= 1 && !me.ital) { // (never draw the "upright" weights with an italic face)
     let range = vfRange;
     if (!range) {
       try {
