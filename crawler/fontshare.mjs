@@ -18,6 +18,7 @@ export async function fontshareFamilies() {
       t: f.name, family: f.name,
       category: CAT[first] || null,
       styles: styles.filter(s => !s.is_variable).length || styles.length,
+      italics: styles.some(s => s.is_italic),
       variable: styles.some(s => s.is_variable) || (f.axes || []).length > 0,
       designers: (f.designers || []).map(d => d.name).filter(Boolean).join(", "),
       weights: weights.length ? weights : [400],

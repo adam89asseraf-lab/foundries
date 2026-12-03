@@ -793,7 +793,7 @@ select.ctl{height:38px}
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
       const dl = el("dl");
-      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
+      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
       if (votesOn) rows.push(["Votes", String(voteCount.get(f.id) || 0)]);
       for (const [k, v] of rows) dl.append(el("dt","",k), el("dd","",v));
       const acts = el("div","cacts");
@@ -1099,14 +1099,18 @@ select.ctl{height:38px}
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
     const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
-    const PROPS = { Variable: f => !!f.variable, Free: isFree };
+    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true };
     // order as in the design: All, Free, the categories, Variable (a 5-wide grid of joined cells)
-    const prop = k => { const n = done.filter(PROPS[k]).length; if (n) ch.append(mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); })); };
+    const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
+      // italics are checked font by font by the crawler: say how far it has got
+      if (k === "Italics") { const c = done.filter(f => f.italics != null).length; if (c < done.length) b.title = `Fonts with italic styles. Checked for ${c.toLocaleString()} of ${done.length.toLocaleString()} fonts so far, the rest are still being checked.`; else b.title = "Fonts with italic styles"; }
+      ch.append(b); } };
     // "All" clears every option in this grid (category, Free, Variable, New releases)
     ch.append(mkc("All", null, !fstate.cat && !fstate.props.size && !fstate.onlyNew, () => { fstate.cat = null; fstate.props.clear(); fstate.onlyNew = false; fstate.limit = PAGE; render(); }));
     prop("Free");
     CATS.forEach(c => { const n = done.filter(f => f.category === c).length; const b = mkc(c, n, fstate.cat === c, () => { fstate.cat = fstate.cat === c ? null : c; fstate.limit = PAGE; render(); }); b.classList.add("cat"); if (!n) b.disabled = true, b.style.opacity = .4; ch.append(b); });
     prop("Variable");
+    prop("Italics");
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
     $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any";
@@ -1133,7 +1137,9 @@ select.ctl{height:38px}
     out_card();
 
     const nNew = done.filter(fIsNew).length;
-    if (nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
+    // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
+    const SHOW_NEW_CHIP = false;
+    if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
     { const k = ch.children.length, last = ch.lastElementChild; if (last) last.style.gridColumn = k % 5 ? `span ${5 - (k - 1) % 5}` : ""; }
 
     const q = fstate.q.toLowerCase().trim();
@@ -1206,7 +1212,7 @@ select.ctl{height:38px}
       }
       const head = el("div","fhead"); head.append(meta, nm);
       { const hr = el("div","fheadrow"); const acts = el("div","facts"); acts.append(cmpBtn(f)); if (votesOn) acts.append(voteBtn(f)); hr.append(head, acts); body.append(hr); }
-      const pr = [f.category, f.styles ? f.styles + (f.styles == 1 ? " style" : " styles") : null, f.variable ? "Variable" : null].filter(Boolean);
+      const pr = [f.category, f.styles ? f.styles + (f.styles == 1 ? " style" : " styles") : null, f.variable ? "Variable" : null, f.italics ? "Italics" : null].filter(Boolean);
       const pt = fmtPrice(f.price);
       if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
       { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
