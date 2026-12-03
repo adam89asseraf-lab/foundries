@@ -80,6 +80,8 @@ jobs:
           node crawler/crawl.mjs --scripts --limit 400 --max-minutes 15 ${ONLY:+--only $ONLY}
           # personality: Claude Haiku rates new/changed screenshots (skips itself without the ANTHROPIC_API_KEY secret)
           node crawler/crawl.mjs --personality --limit 3000 --max-minutes 12 ${ONLY:+--only $ONLY}
+          # casting call: the crowd's star/flop picks become per-font scores and "Best for…" roles (skips itself until supabase/casting.sql is run)
+          node crawler/cast-scores.mjs
 
       - name: Commit changes
         if: always()

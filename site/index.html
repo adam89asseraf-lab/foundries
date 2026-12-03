@@ -223,6 +223,8 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .slider input[type=range]{width:140px}
 .chip.cat{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px}
 .fcard .fprops{display:flex;flex-wrap:wrap;gap:6px}
+.fcard .fbest{font:500 10.5px/1.35 var(--mono);letter-spacing:.02em;color:var(--muted);margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard .fbest b{font-weight:500;color:var(--ink)}
 @media (max-width:700px){
   .filtersBtn{display:inline-flex;align-items:center;gap:6px;height:38px;flex:0 0 auto}
   .filtersBtn .n{font:500 11px var(--mono);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 6px}
@@ -468,7 +470,7 @@ header.mast{border-bottom:0;padding:32px 0 20px;gap:24px}
 #fontBar .bar-row:first-child{padding:16px 0 0;gap:16px;flex-wrap:nowrap;align-items:flex-start}
 #fontBar .bar-row:first-child .search{flex:1 1 0;min-width:0}
 #fontBar #fPick{flex:1 1 0;max-width:none;min-width:0}
-#fontBar #lPick,#fontBar #fSort{flex:0 0 206px;max-width:206px;min-width:0}
+#fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:0 0 206px;max-width:206px;min-width:0}
 .search input{font:400 15px/1.45 var(--ui);letter-spacing:.01em}
 .fpinput,select.ctl{font:400 15px/1.45 var(--ui);letter-spacing:.01em}
 select.ctl{height:38px}
@@ -540,7 +542,7 @@ select.ctl{height:38px}
   .tabs-main .seg2 a{padding:10px 14px}
   .tabs-main .seg2 a .n{display:none}  /* the stats row above already shows the counts */
   #fontBar .bar-row:first-child,#foundryBar .bar-row:first-child{flex-wrap:wrap;padding:8px 0;gap:8px}
-  #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#foundryBar #sort{flex:1 1 100%;max-width:none}
+  #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#fontBar #fBest,#foundryBar #sort{flex:1 1 100%;max-width:none}
   .filtersBtn{height:38px;padding:0 16px;gap:6px;border-color:var(--ink)}
   .filtersBtn .n{font:400 11px/1.3 var(--tagmono);padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
   .vsep{display:none}
@@ -588,6 +590,7 @@ select.ctl{height:38px}
         <div class="fpfield"><span class="fpchips"></span><input class="fpinput" type="text" autocomplete="off" spellcheck="false" placeholder="All languages" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lPickList" aria-label="Filter by language"><svg class="fpchev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
         <div class="fppanel" hidden><div class="fphead"></div><ul class="fplist" id="lPickList" role="listbox" aria-multiselectable="true" aria-label="Languages"></ul><div class="fpkeys" aria-hidden="true"><span>↑↓ move</span><span>Enter add</span><span>⌫ remove last</span><span>Esc close</span></div></div>
       </div>
+      <select class="ctl" id="fBest" aria-label="Best for a Casting Call role" title="Fonts the Casting Call crowd picked as the star for this role" hidden></select>
       <select class="ctl" id="fSort" aria-label="Sort fonts">
         <option value="popular">Most popular</option>
         <option value="foundry">By foundry</option>
@@ -693,7 +696,11 @@ select.ctl{height:38px}
   // can't jump a font to the top; hearts add a little on top. Unranked fonts sit at B and keep board order.
   const tierScore = new Map(); // font id -> { n, total }
   const TIER_PRIOR = 3, TIER_WEIGHT = 3;
-  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)); };
+  // Casting Call adds its crowd score (star − flop) / (shown + 1), from the nightly crawl (f.cast.s, between −1 and 1)
+  const CAST_WEIGHT = 0.5;
+  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0); };
+  // "Best for…": the Casting Call roles where the crowd liked a font (f.cast.roles, best first: [role, score, shown])
+  const castRole = (f, role) => f.cast?.roles?.find(r => r[0] === role);
   async function loadTierScores(){
     if (!votesOn) return;
     try {
@@ -879,7 +886,7 @@ select.ctl{height:38px}
   function openCompare(){ if (cmp.length < 2) return; cmpReturn = document.activeElement; if (!pvStarted) pvStarted = Date.now(); pollPaid(); renderCompare(); $("#cmp").hidden = false; document.documentElement.style.overflow = "hidden"; $("#cmpClose").focus(); }
   function closeCompare(){ $("#cmp").hidden = true; document.documentElement.style.overflow = ""; if (cmpReturn && cmpReturn.focus) cmpReturn.focus(); }
   const LANGS = [["latin","Latin"],["latin-ext","Extended Latin","Central & Eastern European, Turkish, Baltic"],["cyrillic","Cyrillic"],["greek","Greek"],["hebrew","Hebrew"],["arabic","Arabic"],["vietnamese","Vietnamese"],["devanagari","Devanagari"],["thai","Thai"],["japanese","Japanese"],["korean","Korean"],["chinese-simplified","Chinese"]];
-  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:60 };
+  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:60 };
   const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
   let shuffleKey = Math.random();
   const state = { q:"", kind:null, onlyNew:false, tags:new Set(), sort:"order", view:"grid" };
@@ -1116,6 +1123,13 @@ select.ctl{height:38px}
         checked.length < done.length ? `checked for ${checked.length.toLocaleString()} of ${done.length.toLocaleString()} fonts` : "");
     }
     $("#lPick").hidden = !checked.length;
+    // best for: roles the Casting Call crowd has judged, with how many fonts it liked in each
+    { const rc = new Map(); done.forEach(f => (f.cast?.roles || []).forEach(([r]) => rc.set(r, (rc.get(r) || 0) + 1)));
+      if (fstate.best && !rc.has(fstate.best)) fstate.best = null;
+      const sel = $("#fBest"), roles = [...rc.keys()].sort((a, b) => a.localeCompare(b));
+      const key = roles.map(r => r + rc.get(r)).join("|");
+      if (sel.dataset.key !== key) { sel.dataset.key = key; sel.replaceChildren(new Option("Best for any role", ""), ...roles.map(r => new Option(`${r} (${rc.get(r)})`, r))); }
+      sel.value = fstate.best || ""; sel.hidden = !roles.length; }
     out_card();
 
     const nNew = done.filter(fIsNew).length;
@@ -1129,6 +1143,7 @@ select.ctl{height:38px}
       if (fstate.cat && f.category !== fstate.cat) return false;
       for (const k of fstate.props) if (!PROPS[k](f)) return false;
       if (fstate.minStyles > 1 && !((+f.styles||0) >= fstate.minStyles)) return false;
+      if (fstate.best && !castRole(f, fstate.best)) return false;
       if (fstate.langs.size && !(f.scripts && [...fstate.langs].every(k => f.scripts.includes(k)))) return false;
       if (moodActive() && !(f.mood && MOODS.every((_, i) => f.mood[i] >= fstate.mood[i][0] && f.mood[i] <= fstate.mood[i][1]))) return false;
       if ((fstate.minPrice != null || fstate.maxPrice != null) && !(f.price && f.price.usd >= (fstate.minPrice || 0) && f.price.usd <= (fstate.maxPrice ?? Infinity))) return false;
@@ -1149,6 +1164,7 @@ select.ctl{height:38px}
       price: (a,b) => (a.price ? a.price.usd : Infinity) - (b.price ? b.price.usd : Infinity) || a.name.localeCompare(b.name)
     };
     list.sort(sorters[fstate.sort]);
+    if (fstate.best && fstate.sort === "popular") list.sort((a, b) => castRole(b, fstate.best)[1] - castRole(a, fstate.best)[1]); // stable: ties keep popularity order
     // fonts shown as uniform specimens come first (stable, so the chosen order holds within each group);
     // "Most voted" and "Price" stay pure rankings
     if (!["votes", "price"].includes(fstate.sort)) { const u = list.filter(f => f.shot === "uniform"); if (u.length) list = [...u, ...list.filter(f => f.shot !== "uniform")]; }
@@ -1193,6 +1209,7 @@ select.ctl{height:38px}
       const pr = [f.category, f.styles ? f.styles + (f.styles == 1 ? " style" : " styles") : null, f.variable ? "Variable" : null].filter(Boolean);
       const pt = fmtPrice(f.price);
       if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
+      { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
       if (f.shotId) sh.append(examineBtn(f, f.name + (foundryLabel(fd) ? " · " + foundryLabel(fd) : "")));
       c.append(a, sh, body);
       return c;
@@ -1281,7 +1298,7 @@ select.ctl{height:38px}
     const open = !bar.classList.contains("open"); bar.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
   });
   function updateFilterCounts(){
-    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0);
+    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0) + (fstate.best?1:0);
     const nD = state.tags.size + (state.onlyNew?1:0);
     const a = document.querySelector('#fontBar .filtersBtn .n'), b = document.querySelector('#foundryBar .filtersBtn .n');
     if (a) a.textContent = nF || ""; if (b) b.textContent = nD || "";
@@ -1450,8 +1467,9 @@ select.ctl{height:38px}
     });
   }
   $("#fPriceMax").addEventListener("input", onPrice("max"));
-  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), limit:60 }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
+  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:60 }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
   $("#fq").addEventListener("input", e => { fstate.q = e.target.value; fstate.limit = PAGE; render(); });
+  $("#fBest").addEventListener("change", e => { fstate.best = e.target.value || null; fstate.limit = PAGE; window.scrollTo({top:0}); render(); });
   $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); render(); });
   $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });

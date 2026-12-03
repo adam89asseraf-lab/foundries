@@ -166,6 +166,13 @@ The games on the Play page (`site/play.html`) use the same project. Run these on
 
 Both store answers anonymously, keyed by the browser's random ID. Visitors can only call the `rate_tiers()` and `cast_vote()` functions and read the totals.
 
+**Casting Call scores on the Fonts tab.** Each night, after the crawl, `crawler/cast-scores.mjs` reads the public `cast_scores` view and writes a `cast` field on every font that has been cast: `n` (times shown), `s` (crowd score = (star − flop) / (shown + 1)) and `roles`, the roles where the font was shown at least 3 times and the crowd liked it, best first. On the Fonts tab:
+- a card shows **Best for** and its top role;
+- the **Best for…** dropdown keeps only the fonts the crowd liked for one role, ranked by that role's score when the sort is "Most popular";
+- "Most popular" adds half the crowd score to the Tier List average.
+
+Until `casting.sql` has been run the script skips itself, and the dropdown stays hidden while no font has a role. Run it locally with `node crawler/cast-scores.mjs`.
+
 ## Admin: fix fonts yourself
 
 `admin.html` (live at `…/foundries/admin.html`, not linked from the site) lets the owner fix a font's **category**, **name**, or **hide** it, one at a time or in bulk.
