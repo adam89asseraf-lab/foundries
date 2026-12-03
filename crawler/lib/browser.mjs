@@ -10,7 +10,7 @@ export const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/5
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function launch() {
-  const browser = await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--disable-blink-features=AutomationControlled"] });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ["--autoplay-policy=no-user-gesture-required", "--disable-blink-features=AutomationControlled"] });
   const newContext = () => browser.newContext({
     viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, userAgent: UA, locale: "en-GB",
     reducedMotion: "no-preference", ignoreHTTPSErrors: true,

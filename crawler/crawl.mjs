@@ -14,13 +14,14 @@ import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
 import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, SCRIPT_TESTS, scriptsFromSubsets, wrongFace } from "./uniform.mjs";
-import { writeSpecimen } from "./lib/specimen-frame.mjs";
+import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
+import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
 
 /* ---------- args ---------- */
 const argv = process.argv.slice(2);
 const flag = f => argv.includes(f);
 const opt = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
-const PHASES = { homepages: flag("--homepages"), discover: flag("--discover"), capture: flag("--capture"), release: flag("--release-check"), personality: flag("--personality"), uniform: flag("--uniform"), scripts: flag("--scripts"), italics: flag("--italics") };
+const PHASES = { homepages: flag("--homepages"), discover: flag("--discover"), capture: flag("--capture"), release: flag("--release-check"), personality: flag("--personality"), uniform: flag("--uniform"), scripts: flag("--scripts"), italics: flag("--italics"), weights: flag("--weights") };
 if (!Object.values(PHASES).some(Boolean)) PHASES.homepages = PHASES.discover = PHASES.capture = PHASES.uniform = true;
 const LIMIT = +opt("--limit", Infinity);
 const ONLY = opt("--only", "").split(",").map(s => s.trim()).filter(Boolean);
@@ -613,6 +614,140 @@ async function italics() {
   stats.italics = ok; stats.italicsUnknown = no;
 }
 
+/* ---------- weight strips: the uniform specimen in each weight (up to 8) + a Regular Italic picture ---------- */
+// --weights [--pilot N] [--weights-out dir]. Pilot: one font per foundry plus a few free fonts, pictures written to the
+// out dir (with the current thumbnail beside them for comparison) and a report.json; nothing on the site changes.
+const WEIGHTS_RETRY_DAYS = 30;
+const WEIGHTS_OUT = opt("--weights-out", "");
+const PILOT = +opt("--pilot", 0);
+async function usedFace(cdp) {
+  try {
+    const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#__uni_h" });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    const f = fonts.filter(x => x.isCustomFont).sort((a, b) => b.glyphCount - a.glyphCount)[0];
+    return f ? f.postScriptName || f.familyName : null;
+  } catch { return null; }
+}
+async function weightsOne(page, cdp, font, f, outDir) {
+  const t0 = Date.now();
+  const rep = { id: font.id, name: font.name, foundry: font.foundryId, face: font.uniformFace, how: "", frames: [], dropped: [], italic: null };
+  const tester = font.gf ? null : testerFor(font, f);
+  let face;
+  if (font.gf) {
+    await page.setContent(weightsHtml(font.gf), { waitUntil: "load", timeout: 45000 });
+    await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 20000 }).catch(() => {});
+    face = { fam: font.gf.family };
+  } else {
+    await open(page, tester?.url || font.url); await prepare(page);
+    for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
+    await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
+    const found = await page.evaluate(detectFace, tester?.name || font.name);
+    face = found.find(c => c.fam === font.uniformFace);
+    if (!face) return { ...rep, why: `its face ${font.uniformFace} wasn't on the page this time` };
+  }
+  const stacks = { [face.fam]: face.stack || [face.fam] };
+  const wf = await page.evaluate(weightFaces, { fam: face.fam, stack: face.stack });
+  rep.how = wf.how;
+  if (wf.upright.length < 2 && !wf.italic) return { ...rep, why: "only one weight found on its page" };
+  const regular = wf.upright.length ? restFrame(wf.upright) : { w: 400, fam: face.fam, css: "400", style: "normal", vf: false };
+  const k = font.uniformScript && SAMPLE[font.uniformScript] ? font.uniformScript : "latin", sample = SAMPLE[k];
+  const text = sample.head + sample.body;
+  await page.evaluate(renderUniform, { face: { fam: regular.fam, stack: stacks[regular.fam] }, sample, colors: UNIFORM_COLORS });
+  const ups = wf.upright.length ? wf.upright : [regular];
+  const all = [...ups, ...(wf.italic ? [wf.italic] : [])];
+  const size = await page.evaluate(sizeForFrames, { frames: all, stacks, text });
+  // draw every frame; drop one that misses letters
+  const shots = [];
+  for (const fr of all) {
+    await page.evaluate(drawFrame, { frame: fr, stackOf: stacks[fr.fam], size, text });
+    await sleep(120);
+    const fb = await fallbackGlyphs(cdp);
+    if (fb !== 0) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: ${fb} letters missing`); continue; }
+    const used = await usedFace(cdp); // for the report; a weight Chrome quietly drew with another face drops out below as a look-alike
+    shots.push({ fr, png: await page.screenshot({ type: "png" }), used }); rep.faces = [...(rep.faces || []), `${fr.style === "italic" ? "i" : ""}${fr.w}=${used}`];
+  }
+  if (!shots.some(s => s.fr === regular)) return { ...rep, why: "its regular weight didn't draw" };
+  const framed = await frameSet(shots.map(s => s.png), { dir: sample.dir });
+  const keep = []; let regFramed = null, itFramed = null;
+  for (let i = 0; i < shots.length; i++) {
+    const s = shots[i], fm = framed[i];
+    if (s.fr === wf.italic) { itFramed = fm; continue; }
+    const prev = keep[keep.length - 1];
+    if (prev && await frameDiff(prev.fm.png, fm.png) < 0.6) { // identical to the lighter one (a variable font past its range)
+      rep.dropped.push(`${s.fr.w}: looks the same as ${prev.s.fr.w}`);
+      if (s.fr === regular) { prev.s = s; prev.fm = fm; } // keep the Regular's weight label on that look
+      continue;
+    }
+    keep.push({ s, fm });
+    if (s.fr === regular) regFramed = fm;
+  }
+  if (!regFramed) regFramed = keep.find(x => x.s.fr === regular)?.fm || keep[0].fm;
+  const picked = pickFrames(keep);
+  const dir = outDir || path.join(ROOT, "public/shots/fonts");
+  const base = path.join(dir, font.id);
+  fs.mkdirSync(dir, { recursive: true });
+  if (outDir) { const old = path.join(ROOT, "public/shots/fonts", font.id + ".thumb.webp"); if (fs.existsSync(old)) fs.copyFileSync(old, base + ".old.thumb.webp"); }
+  if (picked.length >= 2) {
+    rep.bytes = await writeStrip(picked.map(x => x.fm.thumb), base + ".weights.webp");
+    rep.frames = picked.map(x => x.s.fr.w);
+    // the resting thumbnail is re-cut from the same run, so the first hover doesn't shift the picture
+    fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb);
+  }
+  if (itFramed) {
+    if (await frameDiff(itFramed.png, regFramed.png) < 0.6) rep.dropped.push("italic: looks the same as the upright");
+    else { fs.writeFileSync(base + ".italic.webp", itFramed.full); fs.writeFileSync(base + ".italic.thumb.webp", itFramed.thumb); rep.italic = wf.italic.w; }
+  }
+  rep.ms = Date.now() - t0;
+  if (rep.frames.length < 2 && rep.italic == null) return { ...rep, why: "no second weight drew (" + rep.dropped.slice(0, 3).join("; ") + ")" };
+  return rep;
+}
+function pilotPick(n) {
+  const ids = new Set(foundries.map(f => f.id));
+  const paid = data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && !x.gf);
+  const by = new Map();
+  for (const x of paid) (by.get(x.foundryId) || by.set(x.foundryId, []).get(x.foundryId)).push(x);
+  const out = [];
+  for (const list of by.values()) { list.sort((a, b) => (b.styles || 0) - (a.styles || 0) || (a.order - b.order)); out.push(list[0]); }
+  const free = data.fonts.filter(x => ids.has(x.foundryId) && x.gf && x.shot === "uniform").sort((a, b) => (b.gf.weights?.length || 0) - (a.gf.weights?.length || 0) || a.order - b.order);
+  const freePick = [...free.filter(x => !x.gf.provider).slice(0, 5), ...free.filter(x => x.gf.provider === "fontshare").slice(0, 3)];
+  return [...out.slice(0, Math.max(0, n - freePick.length)), ...freePick];
+}
+async function weights() {
+  const ids = new Set(foundries.map(f => f.id));
+  const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && (!x.weightsAt || x.weightsAt < x.uniformAt) && (!x.weightsTry || olderThan(x.weightsTry, WEIGHTS_RETRY_DAYS) || x.weightsTry < x.uniformAt))
+    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
+  log(`weights: ${due.length} fonts${PILOT ? " (pilot)" : ""}`);
+  const outDir = WEIGHTS_OUT ? path.resolve(WEIGHTS_OUT) : "";
+  const reports = [];
+  const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
+  let ok = 0, no = 0;
+  await pool(groups, CONC, async list => {
+    const f = byId.get(list[0].foundryId);
+    for (const font of list) {
+      if (timeUp()) return;
+      const ctx = await newContext(); const page = await ctx.newPage();
+      try {
+        const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+        const r = await weightsOne(page, cdp, font, f, outDir);
+        reports.push(r);
+        if (r.why) { Object.assign(font, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${font.id}: ${r.why.slice(0, 80)}`); }
+        else {
+          Object.assign(font, { weightsTry: now(), weightsAt: now() }); delete font.weightsFail;
+          if (r.frames.length >= 2) font.weights = r.frames; else delete font.weights;
+          if (r.italic != null) { font.italicShot = true; if (font.italics !== true) Object.assign(font, { italics: true, italicsAt: now() }); } else delete font.italicShot;
+          ok++; log(`  ✓ weights ${font.id}: ${r.frames.join(",") || "-"}${r.italic != null ? " + italic" : ""} (${r.how || "faces"})${r.dropped.length ? " · dropped " + r.dropped.length : ""}`);
+        }
+      } catch (e) {
+        reports.push({ id: font.id, name: font.name, foundry: font.foundryId, why: String(e.message).slice(0, 160) });
+        Object.assign(font, { weightsTry: now(), weightsFail: String(e.message).slice(0, 120) }); no++; log("  ✗ weights", font.id, e.message.slice(0, 80));
+      } finally { await ctx.close(); save(); }
+    }
+  });
+  if (outDir) fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(reports, null, 1));
+  stats.weights = ok; stats.weightsNone = no;
+}
+
 /* ---------- personality (Claude Haiku rates each screenshot once) ---------- */
 async function personality() {
   if (!personalityEnabled()) { log("personality: skipped (no ANTHROPIC_API_KEY)"); return; }
@@ -651,6 +786,7 @@ try {
   if (PHASES.uniform) await uniform();
   if (PHASES.scripts) await scripts();
   if (PHASES.italics) await italics();
+  if (PHASES.weights) await weights();
   if (PHASES.personality) await personality();
 } finally {
   await browser.close();
