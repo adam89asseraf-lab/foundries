@@ -51,4 +51,5 @@ jobs:
           rm -rf weights-pilot && mv pilot weights-pilot
           git add weights-pilot
           git commit -qm "weights pilot: pictures and contact sheet" || exit 0
+          git checkout -- . && git clean -fdq -- data public
           git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
