@@ -106,7 +106,7 @@ export async function sizeForFrames({ frames, stacks, text }) {
     for (const el of [h, b]) { el.style.fontFamily = fams; el.style.fontWeight = fr.css; el.style.fontStyle = fr.style; el.style.fontVariationSettings = fr.vf ? `"wght" ${fr.w}` : "normal"; }
     wh = Math.max(wh, h.scrollWidth); wb = Math.max(wb, b.scrollWidth);
   }
-  const room = innerWidth * 0.93;
+  const room = innerWidth * 0.86; // the same width renderUniform fits the Regular to (7% margins each side)
   const k = Math.min(1, room / wh, room / wb);
   return { hs: +(hs0 * k).toFixed(2), bs: +(bs0 * k).toFixed(2) };
 }
