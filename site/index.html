@@ -351,6 +351,15 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .examine:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (hover:none){.examine{transform:none;height:30px}}
 @media (prefers-reduced-motion:reduce){.examine{transition:none}}
+/* weight scrub: moving across a thumbnail steps through the font's weights (a strip of pictures, loaded on first hover) */
+.wscrub{position:absolute;inset:0;background-repeat:no-repeat;background-color:#fff;pointer-events:none;opacity:0}
+.wscrub.on{opacity:1}
+.wticks{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:3px;pointer-events:none;opacity:0;transition:opacity .15s}
+.wticks i{flex:1;height:3px;border-radius:2px;background:rgba(18,18,20,.15)}
+.wticks i.on{background:#121214}
+.wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
+.fshot.scrub .wticks,.fshot.scrub .wlabel{opacity:1}
+@media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
 /* foundry card: name on top, screenshot, note, tags + "N fonts →" */
 .card{padding:24px 32px 12px;min-height:0}
 .card .cname{font:700 26px/1 var(--stat);letter-spacing:-.02em;font-variation-settings:normal}
@@ -914,8 +923,52 @@ select.ctl{height:38px}
   const fmtPrice = p => !p ? null : p.amount === 0 ? "Free" : (CUR[p.currency] || p.currency + " ") + (Number.isInteger(p.amount) ? p.amount : p.amount.toFixed(2)) + "/weight";
   const isNew = it => Array.isArray(it.newReleases) && it.newReleases.length && it.newSince && (Date.now() - Date.parse(it.newSince)) < NEW_DAYS*864e5;
   const shot = (id, at, full) => id ? "shots/" + id.split("/").map(encodeURIComponent).join("/") + (full ? ".webp" : ".thumb.webp") + (at ? "?v=" + (Date.parse(at) || 0) : "") : null;
-  const shotUrl = (it, full) => shot(it.shotId, it.shotAt, full);
+  const later = (a, b) => (a || "") > (b || "") ? a : b; // ISO times compare as text
+  // the weights run re-cuts the resting thumbnail from its Regular frame, so the newer of the two times versions it
+  const shotUrl = (it, full) => shot(it.shotId, later(it.shotAt, it.weightsAt), full);
+  // weight strips and italic pictures made before the font's specimen was last redrawn are out of date until the next run
+  const freshWeights = it => !!it.weightsAt && (!it.uniformAt || it.weightsAt >= it.uniformAt);
   const setImg = (img, it, w) => { img.src = shotUrl(it); img.srcset = shotUrl(it) + " 800w, " + shotUrl(it, true) + " 1600w"; img.sizes = (w || 400) + "px"; };
+  // italic picture (Italics filter) and weight strip, both drawn by the crawler beside the thumbnail
+  const variantUrl = (it, suffix) => "shots/" + it.shotId.split("/").map(encodeURIComponent).join("/") + suffix + "?v=" + (Date.parse(it.weightsAt || it.shotAt) || 0);
+  const setItalicImg = (img, it, w) => { const t = variantUrl(it, ".italic.thumb.webp"), fu = variantUrl(it, ".italic.webp"); img.src = t; img.srcset = t + " 800w, " + fu + " 1600w"; img.sizes = (w || 400) + "px"; };
+  const WNAMES = { 100:"Thin", 200:"ExtraLight", 300:"Light", 350:"Book", 400:"Regular", 500:"Medium", 600:"SemiBold", 700:"Bold", 800:"ExtraBold", 900:"Black", 950:"ExtraBlack", 1000:"ExtraBlack" };
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  /** Weight scrub on a font card: the thumbnail is split into one zone per weight; leaving goes back to the resting
+   *  picture (the Regular, which is the thumbnail itself). The strip loads the first time the pointer arrives. */
+  function weightScrub(card, sh, f){
+    const ws = f.weights, n = ws.length;
+    const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
+    let layer = null, ticks = null, label = null, ready = false, loading = false, at = -1;
+    const build = () => {
+      layer = el("div","wscrub"); layer.style.backgroundSize = (n * 100) + "% 100%";
+      ticks = el("div","wticks"); ws.forEach(() => ticks.append(el("i")));
+      label = el("div","wlabel");
+      sh.append(layer, ticks, label);
+    };
+    const show = i => {
+      if (i === at) return; at = i;
+      [...ticks.children].forEach((t, k) => t.classList.toggle("on", k === i));
+      label.textContent = (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
+      if (ready) { layer.style.backgroundPosition = (n > 1 ? i / (n - 1) * 100 : 0) + "% 0"; layer.classList.toggle("on", i !== rest); }
+    };
+    const load = () => {
+      if (loading) return; loading = true;
+      const url = variantUrl(f, ".weights.webp"), im = new Image(); im.src = url;
+      (im.decode ? im.decode() : Promise.resolve()).then(() => { layer.style.backgroundImage = `url("${url}")`; ready = true; const i = at; at = -1; if (i >= 0) show(i); }).catch(() => { loading = false; });
+    };
+    const leave = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    card.addEventListener("pointermove", e => {
+      if (!canHover.matches || e.pointerType !== "mouse") return;
+      const r = sh.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom - 34) return leave(); // the Examine bar at the bottom keeps its own job
+      if (!layer) build();
+      load();
+      sh.classList.add("scrub");
+      show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
+    });
+    card.addEventListener("pointerleave", leave);
+  }
   // full-screen viewer; ← → (or swipe) step through whatever the current tab shows, in its order
   let lbList = [], lbAt = -1, lbMode = null, lbKeep = null;
   // Compare opens the viewer with its own fonts; the grid's list comes back when it closes
@@ -1199,7 +1252,8 @@ select.ctl{height:38px}
       const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel");
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
-      if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; setImg(img, f, fstate.card); img.alt = "Screenshot of " + f.name; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
+      const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
+      if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "Screenshot of ") + f.name; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
       const nm = el("div","fname", f.name); if (isRTL(f.name)) nm.dir = "rtl";
@@ -1217,6 +1271,7 @@ select.ctl{height:38px}
       if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
       { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
       if (f.shotId) sh.append(examineBtn(f, f.name + (foundryLabel(fd) ? " · " + foundryLabel(fd) : "")));
+      if (f.shotId && !italicPic && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(c, sh, f);
       c.append(a, sh, body);
       return c;
     };
