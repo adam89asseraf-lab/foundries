@@ -1121,7 +1121,17 @@ foundries:
       - { url: "https://kyivtypefoundry.com/prima", name: "Prima" }
       - { url: "https://kyivtypefoundry.com/roman", name: "Roman" }
       - { url: "https://kyivtypefoundry.com/rublena", name: "Rublena" }
-    skip: true # crawl paused: the site gives no clean specimen (screenshots are scrolled pages with text and buttons)
+    # the font pages show the fonts only in pictures; the foundry's type tester loads every face as "KTF <Font> <Style>",
+    # so each font names the face to draw (Olivier Replica has dots in place of Latin letters, Jermilov Stencil is a sibling)
+    testerUrl: https://tester.kyivtypefoundry.com/
+    fonts:
+      cirk: { testerName: KTF Cirk Thin }
+      compact: { testerName: KTF Compact Black }
+      jermilov: { testerName: KTF Jermilov Solid }
+      olivier: { testerName: KTF Olivier Black }
+      prima: { testerName: KTF Prima Regular }
+      roman: { testerName: KTF Roman Roman }
+      rublena: { testerName: KTF Rublena Black }
   - id: spoke
     name: Spoke
     url: https://spoketype.com/
