@@ -104,7 +104,63 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "New font releases, week of $(date -u +%Y-%m-%d)" --body-file release-report.md
 
-  deploy:
+  # weight strips: every weight of a font drawn on its own page, for the hover on the thumbnails, plus one italic
+  # picture for the Italics filter. Its own job after the crawl (fresh checkout of what the crawl pushed), so the two
+  # never write data.json at the same time. About 4 s per font; fonts are redrawn only when their specimen changes.
+  weights:
     needs: crawl
+    if: always() && needs.crawl.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium system deps
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Draw weight strips
+        env:
+          ONLY: ${{ inputs.only }}
+        run: node crawler/crawl.mjs --weights --limit 600 --max-minutes 30 ${ONLY:+--only $ONLY}
+
+      - name: Commit changes
+        if: always()
+        run: |
+          git config user.name "foundries-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/shots
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          N=$(node -p "require('./data/data.json').fonts.filter(f=>f.weights&&f.weights.length>1).length")
+          git commit -m "weights: $N fonts have weight strips"
+          git pull --rebase --autostash
+          git push
+
+  deploy:
+    needs: [crawl, weights]
     if: always() && needs.crawl.result != 'cancelled'
     uses: ./.github/workflows/pages.yml

@@ -923,7 +923,11 @@ select.ctl{height:38px}
   const fmtPrice = p => !p ? null : p.amount === 0 ? "Free" : (CUR[p.currency] || p.currency + " ") + (Number.isInteger(p.amount) ? p.amount : p.amount.toFixed(2)) + "/weight";
   const isNew = it => Array.isArray(it.newReleases) && it.newReleases.length && it.newSince && (Date.now() - Date.parse(it.newSince)) < NEW_DAYS*864e5;
   const shot = (id, at, full) => id ? "shots/" + id.split("/").map(encodeURIComponent).join("/") + (full ? ".webp" : ".thumb.webp") + (at ? "?v=" + (Date.parse(at) || 0) : "") : null;
-  const shotUrl = (it, full) => shot(it.shotId, it.shotAt, full);
+  const later = (a, b) => (a || "") > (b || "") ? a : b; // ISO times compare as text
+  // the weights run re-cuts the resting thumbnail from its Regular frame, so the newer of the two times versions it
+  const shotUrl = (it, full) => shot(it.shotId, later(it.shotAt, it.weightsAt), full);
+  // weight strips and italic pictures made before the font's specimen was last redrawn are out of date until the next run
+  const freshWeights = it => !!it.weightsAt && (!it.uniformAt || it.weightsAt >= it.uniformAt);
   const setImg = (img, it, w) => { img.src = shotUrl(it); img.srcset = shotUrl(it) + " 800w, " + shotUrl(it, true) + " 1600w"; img.sizes = (w || 400) + "px"; };
   // italic picture (Italics filter) and weight strip, both drawn by the crawler beside the thumbnail
   const variantUrl = (it, suffix) => "shots/" + it.shotId.split("/").map(encodeURIComponent).join("/") + suffix + "?v=" + (Date.parse(it.weightsAt || it.shotAt) || 0);
@@ -1248,7 +1252,7 @@ select.ctl{height:38px}
       const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel");
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
-      const italicPic = f.shotId && f.italicShot && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
+      const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
       if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "Screenshot of ") + f.name; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
@@ -1267,7 +1271,7 @@ select.ctl{height:38px}
       if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
       { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
       if (f.shotId) sh.append(examineBtn(f, f.name + (foundryLabel(fd) ? " · " + foundryLabel(fd) : "")));
-      if (f.shotId && !italicPic && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(c, sh, f);
+      if (f.shotId && !italicPic && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(c, sh, f);
       c.append(a, sh, body);
       return c;
     };
