@@ -8,7 +8,7 @@
   "scripts": {
     "crawl": "node crawler/crawl.mjs",
     "serve": "node scripts/serve.mjs",
-    "build": "node scripts/build-site.mjs"
+    "build": "node scripts/build-site.mjs && node scripts/build-seo.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",
