@@ -44,6 +44,7 @@ export async function googleFamilies({ limit = 300, newDays = 30, include = [] }
       family: f.family,
       category: f.stroke === "Slab Serif" || (f.classifications || []).some(c => /slab/i.test(c)) ? "Slab" : (CAT[f.category] || null),
       styles: Object.keys(f.fonts).length,
+      italics: Object.keys(f.fonts).some(k => k.endsWith("i")),
       variable: (f.axes || []).length > 0,
       designers: (f.designers || []).join(", "),
       weights: weights.length ? weights : [400],
@@ -88,7 +89,7 @@ export function googleFontRecord(f, g, id, order, markNew) {
   return {
     id, foundryId: f.id, name: g.family, url: g.u, order, addedAt: now(), scan: "queued",
     listText: g.designers.slice(0, 120),
-    gf: { family: g.family, weights: g.weights, script: g.script, category: g.category, styles: g.styles, variable: g.variable, ...(g.provider ? { provider: g.provider, slug: g.slug } : {}) },
+    gf: { family: g.family, weights: g.weights, script: g.script, category: g.category, styles: g.styles, italics: g.italics, variable: g.variable, ...(g.provider ? { provider: g.provider, slug: g.slug } : {}) },
     ...(markNew && g.fresh ? { newSince: now() } : {}),
   };
 }

@@ -12,6 +12,7 @@ import { categorise, categoriseWithHaiku, CATS } from "./categorise.mjs";
 import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from "./google-fonts.mjs";
 import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
+import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
 import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, SCRIPT_TESTS, scriptsFromSubsets, wrongFace } from "./uniform.mjs";
 import { writeSpecimen } from "./lib/specimen-frame.mjs";
 
@@ -19,7 +20,7 @@ import { writeSpecimen } from "./lib/specimen-frame.mjs";
 const argv = process.argv.slice(2);
 const flag = f => argv.includes(f);
 const opt = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
-const PHASES = { homepages: flag("--homepages"), discover: flag("--discover"), capture: flag("--capture"), release: flag("--release-check"), personality: flag("--personality"), uniform: flag("--uniform"), scripts: flag("--scripts") };
+const PHASES = { homepages: flag("--homepages"), discover: flag("--discover"), capture: flag("--capture"), release: flag("--release-check"), personality: flag("--personality"), uniform: flag("--uniform"), scripts: flag("--scripts"), italics: flag("--italics") };
 if (!Object.values(PHASES).some(Boolean)) PHASES.homepages = PHASES.discover = PHASES.capture = PHASES.uniform = true;
 const LIMIT = +opt("--limit", Infinity);
 const ONLY = opt("--only", "").split(",").map(s => s.trim()).filter(Boolean);
@@ -313,7 +314,7 @@ async function captureGoogle(page, font) {
   await writeShot(await shoot(page), `fonts/${font.id}`);
   const g = font.gf;
   Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), scan: "done", attemptAt: now(), shot: "specimen", free: true,
-    category: f_override(font) || g.category || font.category, styles: g.styles, ...(g.variable ? { variable: true } : {}) });
+    category: f_override(font) || g.category || font.category, styles: g.styles, ...(g.italics != null ? { italics: !!g.italics, italicsAt: now() } : {}), ...(g.variable ? { variable: true } : {}) });
   if (!g.category && !font.category) delete font.category;
   if (ok) { delete font.quality; delete font.qualityNote; } else { font.quality = "low"; font.qualityNote = "webfont did not load"; }
   delete font.failReason;
@@ -578,6 +579,40 @@ async function scripts() {
   stats.scripts = ok; stats.scriptsFailed = no;
 }
 
+/* ---------- italics: which fonts come with italic styles ---------- */
+// Free fonts get it from their catalogue (see captureGoogle). Foundry fonts: evidence on the font's own page (see italics.mjs).
+// true is written on any evidence, false only on positive proof of an upright-only style list, otherwise the font stays
+// unchecked and is looked at again after a week. A `false` is looked at again after 60 days.
+async function italics() {
+  const ids = new Set(foundries.map(f => f.id));
+  const day = 864e5, ago = t => Date.now() - Date.parse(t || 0);
+  let ok = 0, no = 0;
+  for (const x of data.fonts) if (ids.has(x.foundryId) && x.scan === "done" && !x.gf && x.italics == null && nameHasItalic(x.name)) { Object.assign(x, { italics: true, italicsAt: now() }); ok++; }
+  const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && !x.gf && !(x.italics === true) &&
+      (x.italics === false ? ago(x.italicsAt) > 60 * day : !x.italicsTry || ago(x.italicsTry) > 7 * day))
+    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
+  log(`italics: ${due.length} fonts to check`);
+  const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
+  await pool(groups, CONC, async list => {
+    for (const font of list) {
+      if (timeUp()) return;
+      const ctx = await newContext(); const page = await ctx.newPage();
+      try {
+        await open(page, font.url); await prepare(page);
+        for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
+        const ev = await page.evaluate(italicEvidence, { name: font.name, face: font.uniformFace || "", named: !!font.uniformNamed });
+        const v = decideItalics(ev);
+        font.italicsTry = now();
+        if (v === null) { no++; log(`  ? italics ${font.id}: no proof either way`); }
+        else { Object.assign(font, { italics: v, italicsAt: now() }); ok++; log(`  ✓ italics ${font.id}: ${v} (${ev.how.join("+") || "upright list"})`); }
+      } catch (e) {
+        font.italicsTry = now(); no++; log("  ✗ italics", font.id, String(e.message).slice(0, 80));
+      } finally { await ctx.close(); save(); }
+    }
+  });
+  stats.italics = ok; stats.italicsUnknown = no;
+}
+
 /* ---------- personality (Claude Haiku rates each screenshot once) ---------- */
 async function personality() {
   if (!personalityEnabled()) { log("personality: skipped (no ANTHROPIC_API_KEY)"); return; }
@@ -615,6 +650,7 @@ try {
   if (PHASES.capture) await capture();
   if (PHASES.uniform) await uniform();
   if (PHASES.scripts) await scripts();
+  if (PHASES.italics) await italics();
   if (PHASES.personality) await personality();
 } finally {
   await browser.close();
