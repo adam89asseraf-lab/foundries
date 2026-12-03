@@ -104,7 +104,7 @@ window.RizzGames = (() => {
   function blindLobby(ctx) {
     const { app, el, btn } = ctx;
     bt = { last: null, next: null };
-    app.replaceChildren(head(ctx, "Play · Blind Taste Test", "Blind Taste Test", "Two fonts, the same words, no names. Pick the tastier one, then see who they were and whether the crowd agrees."));
+    app.replaceChildren(head(ctx, "Play · Blind Taste Test", "Blind Taste Test", "Two fonts, the same words, no names. Pick the one with rizz, then see who they were and whether the crowd agrees."));
     const st = store.get("fdx-bt-stats", { voted: 0, withCrowd: 0 });
     const row = el("div", "row"); row.append(btn("Start tasting →", true, () => blindRound(ctx)));
     if (st.voted) row.append(el("span", "mono gcount", `${st.voted} voted · ${st.withCrowd} with the crowd`));
@@ -124,7 +124,7 @@ window.RizzGames = (() => {
     const st = store.get("fdx-bt-stats", { voted: 0, withCrowd: 0 });
     app.replaceChildren();
     const bar = el("div", "gbar"), tt = el("div", "grow");
-    tt.append(el("p", "eyebrow", "Blind Taste Test · " + pair[0].category), el("h2", "", "Which one tastes better?"));
+    tt.append(el("p", "eyebrow", "Blind Taste Test · " + pair[0].category), el("h2", "", "Rizz or fizz?"));
     const count = el("span", "mono gcount", `${st.voted} voted · ${st.withCrowd} with the crowd`);
     bar.append(tt, count); app.append(bar); toRound(bar);
     const grid = el("div", "bt-grid");
