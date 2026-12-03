@@ -20,6 +20,8 @@ window.RizzGames = (() => {
   }
   window.addEventListener("hashchange", () => { if (keyHandler) { document.removeEventListener("keydown", keyHandler); keyHandler = null; } });
   const here = g => location.hash === "#" + g;
+  // on a phone the site header takes half the screen: bring the round itself to the top so both choices show
+  const toRound = node => { if (matchMedia("(max-width:700px)").matches) node.scrollIntoView({ block: "start" }); };
   function head(ctx, eyebrow, title, lede) {
     const { el } = ctx, h = el("div", "ghead"), t = el("div");
     t.append(el("p", "eyebrow", eyebrow), el("h1", "", title)); if (lede) t.append(el("p", "", lede)); h.append(t); return h;
@@ -124,7 +126,7 @@ window.RizzGames = (() => {
     const bar = el("div", "gbar"), tt = el("div", "grow");
     tt.append(el("p", "eyebrow", "Blind Taste Test · " + pair[0].category), el("h2", "", "Which one tastes better?"));
     const count = el("span", "mono gcount", `${st.voted} voted · ${st.withCrowd} with the crowd`);
-    bar.append(tt, count); app.append(bar);
+    bar.append(tt, count); app.append(bar); toRound(bar);
     const grid = el("div", "bt-grid");
     const sides = pair.map((f, i) => {
       const c = el("button", "bt-card"); c.type = "button"; c.disabled = true;
@@ -165,7 +167,7 @@ window.RizzGames = (() => {
         if (d != null) who.append(el("span", "delta " + (d > 0 ? "up" : "down"), signed(d) + " Elo"));
         sides[j].append(who);
       });
-      const nx = el("div", "row"); nx.append(btn("Next pair →", true, () => blindRound(ctx)));
+      const nx = el("div", "row gnext"); nx.append(btn("Next pair →", true, () => blindRound(ctx)));
       after.replaceChildren(el("p", "bt-line", line), nx);
       nx.querySelector(".btn").focus({ preventScroll: true });
     }
@@ -239,7 +241,7 @@ window.RizzGames = (() => {
     app.replaceChildren();
     const bar = el("div", "gbar"), tt = el("div", "grow");
     tt.append(el("p", "eyebrow", `Pair or Dare · Round ${pd.n}`), el("h2", "", "Which body font pairs best?"));
-    bar.append(tt); app.append(bar);
+    bar.append(tt); app.append(bar); toRound(bar);
     const grid = el("div", "pd-grid");
     const cards = deal.bodies.map((f, i) => {
       const B = R.liveFont(f, [400]);
@@ -275,7 +277,7 @@ window.RizzGames = (() => {
       const hd = el("div", "pd-head"); hd.append(el("span", "eyebrow", "Headline"), fontLink(ctx, deal.head), foundryLink(ctx, deal.head));
       const msg = !res ? "Your vote didn’t save this time." : !res.counted ? (res.reason === "too_fast" ? "That was quicker than anyone can read, so it didn’t count." : "This round timed out, so it didn’t count.")
         : `Crowd split over ${total} ${total === 1 ? "vote" : "votes"} for this headline with these three.`;
-      const nx = el("div", "row"); nx.append(btn("Next headline →", true, () => pairRound(ctx)));
+      const nx = el("div", "row gnext"); nx.append(btn("Next headline →", true, () => pairRound(ctx)));
       after.replaceChildren(hd, el("p", "bt-line", msg), nx);
       nx.querySelector(".btn").focus({ preventScroll: true });
     }

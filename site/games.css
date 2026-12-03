@@ -54,6 +54,14 @@ a.fby:hover{color:var(--ink)}
 @media (max-width:700px){
   .ghead h1{font-size:44px}
   .bt-grid{grid-template-columns:1fr;gap:12px}
+  /* phones: the title gets the full width, and "Next" stays in reach at the bottom of the screen */
+  .gbar{flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:10px;scroll-margin-top:8px}
+  .gbar h2{font-size:26px}
+  .bt-card{padding:8px;gap:6px}
+  .pd-ed{padding:16px 16px 14px}
+  .bt-after,.pd-after{padding-bottom:84px}
+  .gnext{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin:0}
+  .gnext .btn{width:100%;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 }
 /* keyboard hints mean nothing on touch screens */
 @media (hover:none),(max-width:700px){.bt-lab .kbd,.pd-lab .kbd{display:none}}
