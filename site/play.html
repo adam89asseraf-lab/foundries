@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Found rizz — Play</title>
-<meta name="description" content="Found rizz font games: Tier List and Casting Call.">
+<meta name="description" content="Found rizz font games: Tier List, Casting Call, Blind Taste Test and Pair or Dare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Rethink+Sans:wght@500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css">
 <style>
 :root{
   --paper:#ededea; --tile:#f7f7f5; --ink:#121214; --muted:#6b6b72; --line:#cfcfcb; --grey:#dcdcd8; --accent:#2b36e8; --good:#00a316;
@@ -103,7 +104,7 @@ h2.role{font:700 clamp(28px,4vw,48px)/1.05 var(--stat);letter-spacing:-.03em;mar
 .t5 .tlab{background:#ff7f7f}.t4 .tlab{background:#ffbf7f}.t3 .tlab{background:#ffdf7f}.t2 .tlab{background:#bfff7f}.t1 .tlab{background:#7fbfff}
 .tcards{display:flex;flex-wrap:wrap;gap:8px;padding:8px;align-content:flex-start}
 .tpool{border:1px solid var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:8px;min-height:104px}
-.tcard{all:unset;cursor:grab;width:176px;display:grid;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px}
+.tcard{all:unset;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;width:176px;display:grid;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px}
 .tcard .spec{border-radius:4px}
 .tcard .tn{font:600 12px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px 2px}
 .tcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
@@ -222,10 +223,14 @@ main{padding:24px 0 80px}
   <nav class="games" aria-label="Games">
     <a href="#tiers" data-g="tiers">Tier List</a>
     <a href="#casting" data-g="casting">Casting Call</a>
+    <a href="#blind" data-g="blind">Blind Taste Test</a>
+    <a href="#pair" data-g="pair">Pair or Dare</a>
   </nav>
   <main id="app" aria-live="polite"><p class="empty">Loading fonts…</p></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<script src="rating.js"></script>
+<script src="games.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -237,7 +242,7 @@ main{padding:24px 0 80px}
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const shot = (f, full) => "shots/" + f.shotId.split("/").map(encodeURIComponent).join("/") + (full ? ".webp" : ".thumb.webp") + (f.shotAt ? "?v=" + (Date.parse(f.shotAt) || 0) : "");
 
-  let FONTS = [], TIER_FONTS = [], MAKER = new Map(), VOTES = new Map(), FOUNDRY = new Map();
+  let FONTS = [], ALL_FONTS = [], LIBS = new Set(), TIER_FONTS = [], MAKER = new Map(), VOTES = new Map(), FOUNDRY = new Map();
   const VOTE_API = { url: "https://lulglxebjchreghaexjd.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bGdseGViamNocmVnaGFleGpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjMzNTgsImV4cCI6MjExMDk5OTM1OH0.G7g865fMppnvLe9khxq96f67obFMWCdNqHc8jmFX4w4" };
   const byCat = c => FONTS.filter(f => f.category === c);
 
@@ -542,6 +547,7 @@ main{padding:24px 0 80px}
     const byId = new Map(tl.fonts.map(f => [f.id, f]));
     const put = (id, t) => { if (t) tl.place.set(id, t); else tl.place.delete(id); tl.sel = null; draw(); };
     const zone = (node, t) => {
+      node.dataset.tier = t;
       node.addEventListener("dragover", e => { e.preventDefault(); node.classList.add("drop"); });
       node.addEventListener("dragleave", () => node.classList.remove("drop"));
       node.addEventListener("drop", e => { e.preventDefault(); node.classList.remove("drop"); const id = e.dataTransfer.getData("text/plain"); if (byId.has(id)) put(id, t); });
@@ -557,6 +563,40 @@ main{padding:24px 0 80px}
     const save = btn("Save my tier list →", true, () => tlSave());
     acts.append(save, btn("Pick another foundry", false, tlLobby));
     app.append(board, poolHead, pool);
+    if (matchMedia("(hover: none)").matches) bar.after(el("p", "tpoolhead", "Hold a font, then drag it to a tier. Or tap a font, then tap a tier."));
+    // touch screens have no HTML drag and drop: hold a font for a moment to pick it up, then drag it with your finger.
+    // A quick swipe still scrolls the page, and a tap still selects.
+    function touchDrag(c, f) {
+      let timer = null, start = null, ghost = null, at = null, raf = 0;
+      const zoneAt = (x, y) => document.elementFromPoint(x, y)?.closest("[data-tier]");
+      const mark = z => { app.querySelectorAll(".drop").forEach(n => n !== z && n.classList.remove("drop")); z?.classList.add("drop"); };
+      const stop = () => { clearTimeout(timer); timer = null; cancelAnimationFrame(raf); ghost?.remove(); ghost = null; c.classList.remove("dragging"); mark(null); };
+      // near the top or bottom of the screen the page scrolls, so a far tier can be reached
+      const edge = () => { if (!ghost) return; const h = innerHeight, y = at.y; if (y < 80) scrollBy(0, -10); else if (y > h - 80) scrollBy(0, 10); mark(zoneAt(at.x, at.y)); raf = requestAnimationFrame(edge); };
+      const place = () => { const r = ghost.getBoundingClientRect(); ghost.style.transform = `translate(${at.x - r.width / 2}px, ${at.y - r.height / 2}px) scale(1.04)`; };
+      c.addEventListener("touchstart", e => {
+        if (e.touches.length > 1) return stop();
+        const t = e.touches[0]; start = at = { x: t.clientX, y: t.clientY };
+        timer = setTimeout(() => {
+          timer = null; hidePeek();
+          ghost = c.cloneNode(true); ghost.removeAttribute("id");
+          Object.assign(ghost.style, { position: "fixed", left: 0, top: 0, width: c.offsetWidth + "px", margin: 0, zIndex: 30, pointerEvents: "none", boxShadow: "0 12px 32px rgba(0,0,0,.25)", opacity: .95 });
+          document.body.append(ghost); place(); c.classList.add("dragging"); navigator.vibrate?.(10); raf = requestAnimationFrame(edge);
+        }, 250);
+      }, { passive: true });
+      c.addEventListener("touchmove", e => {
+        const t = e.touches[0]; at = { x: t.clientX, y: t.clientY };
+        if (timer) { if (Math.hypot(at.x - start.x, at.y - start.y) > 8) { clearTimeout(timer); timer = null; } return; }
+        if (ghost) { e.preventDefault(); place(); }
+      }, { passive: false });
+      c.addEventListener("touchend", e => {
+        if (!ghost) return stop();
+        e.preventDefault();   // no click: a drop isn't a tap
+        const z = zoneAt(at.x, at.y); stop(); if (z) put(f.id, +z.dataset.tier);
+      });
+      c.addEventListener("touchcancel", stop);
+      c.addEventListener("contextmenu", e => e.preventDefault());   // long-press menu on Android
+    }
     function card(f) {
       const c = el("button", "tcard"); c.type = "button"; c.draggable = true; c.dataset.id = f.id;
       c.setAttribute("aria-pressed", tl.sel === f.id); c.setAttribute("aria-label", f.name + (tl.place.get(f.id) ? ", tier " + letter(tl.place.get(f.id)) : ", unranked"));
@@ -564,6 +604,7 @@ main{padding:24px 0 80px}
       zoomOnHover(c, f);
       c.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", f.id); e.dataTransfer.effectAllowed = "move"; c.classList.add("dragging"); });
       c.addEventListener("dragend", () => c.classList.remove("dragging"));
+      touchDrag(c, f);
       c.onclick = e => { e.stopPropagation(); tl.sel = tl.sel === f.id ? null : f.id; draw(f.id); };
       c.onkeydown = e => {
         const k = e.key.toUpperCase(); const hit = TIERS.find(([, L]) => L === k);
@@ -627,7 +668,9 @@ main{padding:24px 0 80px}
     const g = (location.hash || "#tiers").slice(1);
     document.querySelectorAll(".games a").forEach(a => a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     if (!FONTS.length) return;
-    if (g === "casting") ccLobby(); else { tl ? tlBoard() : tlLobby(); }
+    if (g === "casting") ccLobby();
+    else if (window.RizzGames && RizzGames[g]) RizzGames[g]({ app, el, btn, toast, shotUrl: (f, full = true) => shot(f, full), MAKER, FOUNDRY, LIBS, FONTS, ALL: ALL_FONTS });
+    else { tl ? tlBoard() : tlLobby(); }
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", route);
@@ -639,6 +682,9 @@ main{padding:24px 0 80px}
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
       snap.fonts = (snap.fonts || []).filter(f => !ov.get(f.id)?.hidden).map(f => { const o = ov.get(f.id); return o ? { ...f, ...(o.name ? { name: o.name } : {}), ...(o.category ? { category: o.category } : {}) } : f; });
       for (const f of snap.foundries || []) { MAKER.set(f.id, f.kind === "Typeface" ? (f.by || f.name) : f.name); FOUNDRY.set(f.id, f); }
+      // the head-to-head games (games.js): Pair or Dare picks the free fonts it can draw live from these
+      ALL_FONTS = (snap.fonts || []).filter(f => f.category && /^https?:/.test(f.url));
+      (snap.foundries || []).filter(f => f.kind === "Library").forEach(f => LIBS.add(f.id));
       // uniform Latin specimens only: every card looks the same, so people judge the letters
       FONTS = (snap.fonts || []).filter(f => f.shot === "uniform" && f.uniformScript === "latin" && f.shotId && f.category && /^https?:/.test(f.url));
       // tier lists: every font with a uniform specimen (Hebrew ones too), libraries left out
