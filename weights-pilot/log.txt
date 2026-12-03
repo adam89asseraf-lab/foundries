@@ -1,72 +1,72 @@
-15:39:37 weights: 70 fonts (pilot)
-15:39:43   · weights dinamo--grow: its face grw-be-A wasn't on the page this time
-15:39:45   ✓ weights space-grotesk--space-grotesk: 300,400,500,700 (faces)
-15:39:47   ✓ weights klim--national: 100,200,300,400,500,600,700,900 + italic (faces)
-15:39:48   ✓ weights avantt--glyphs: 100,200,300,400,500,600,700,900 (variable)
-15:39:55   ✓ weights mckl--trust: 200,300,400,500,600,700,800,900 + italic (variable) · dropped 1
-15:39:57   ✓ weights oh-no--montreuil: 200,300,400,500,600,700,800 + italic (faces)
-15:39:57   ✓ weights newglyph--atacama: 100,200,300,400,500,600,700,900 + italic (variable)
-15:40:03   · weights lineto--prisma: only one weight found on its page
-15:40:03   ✗ weights w-type-foundry--hattrick HTTP 404
-15:40:05   · weights collletttivo--aujournuit: only one weight found on its page
-15:40:10   ✓ weights lift--ace: 400,500,700 (faces)
-15:40:17   ✓ weights the-designers--cards: 100,200,300,400,500,600,700,900 (variable)
-15:40:17   ✓ weights dirtyline-studio--neue-metana-font-family: 100,200,300,400,500,600,700,900 (variable)
-15:40:19   · weights groteskly-yours--arlen: no second weight drew (100: looks the same as 200; 200: looks the same as 300; 3
-15:40:21   ✓ weights nouvelle-noire--alena: 300,400,500,600,700,800,900 + italic (faces)
-15:40:28   ✓ weights booton--buy: 100,200,300,400,500,600,700,900 (variable)
-15:40:30   ✓ weights cotype--aeonik-soft: 100,200,300,400,500,600,700,900 + italic (variable)
-15:40:30   ✓ weights grilli--gt-flexa: 100,200,300,400,500,600,700,900 + italic (variable)
-15:40:33   ✓ weights frost--scenik: - + italic (faces)
-15:40:36   ✓ weights nan--nan-holo: 400,500,700,800,900 + italic (faces)
-15:40:37   ✓ weights formerly-known--echo: 400,500,600,700,800 (variable) · dropped 4
-15:40:40   ✓ weights yep-type-foundry--innovator-grotesk: 100,200,300,400,500,600,700,900 + italic (faces)
-15:40:40   · weights emtype--geogrotesque: only one weight found on its page
-15:40:46   ✓ weights national-park--nationalparktypeface-com: 300,400,500,600,700,800 (faces) · dropped 1
-15:40:47   ✓ weights interval--sugarswift: 100,200,300,400,500,700,900 + italic (faces)
-15:40:49   ✓ weights gradient--neusans: 300,400,500,600,700,800,900 + italic (variable) · dropped 2
-15:40:53   ✓ weights commercial--new-doric: 300,400,800 + italic (faces)
-15:40:58   ✓ weights superior--raptor-v2: 100,200,300,400,500,600,700,900 + italic (faces)
-15:40:59   ✗ weights kometa--attila blocked (HTTP 403, "Just a moment...")
-15:41:03   ✓ weights extraset--dokument: 100,200,300,400,500,600,700,900 (variable)
-15:41:05   ✓ weights silverstag--sltf-netsera-calligraphic-editorial-serif-typeface: 100,200 + italic (faces)
-15:41:09   · weights edito--arch: only one weight found on its page
-15:41:12   ✓ weights general-type-studio--cambon: 100,300,350,400,600,700,800,900 + italic (faces)
-15:41:12   ✓ weights swiss-typefaces--suisse: 300,400,500 + italic (faces)
-15:41:13   · weights almarena--almarena-neue-typeface: only one weight found on its page
-15:41:18   ✓ weights rosetta--skolarsanspe: - + italic (faces)
-15:41:20   ✓ weights fonderie--moche: 300,400,700 (faces)
-15:41:26   · weights schick-toikka--lateral: only one weight found on its page
-15:41:31   ✓ weights type-today--rooftop-variable: 100,200,300,400,500,600,700,900 (variable)
-15:41:31   ✓ weights studio-few--arbeit-pro: 300,400,500,600,700 (variable) · dropped 4
-15:41:32   ✓ weights power--yapari: 100,200,300,400,500,600,700,950 (faces)
-15:41:34   · weights brandon-nickerson-shop--hellmade: only one weight found on its page
-15:42:45   ✓ weights weltkern--lausanne: 300,400,600 (faces)
-15:42:46   ✓ weights alefalefalef--awanta: 300,400,500,600,700 (faces)
-15:42:48   ✓ weights antipixel--type-dingos: 100,200,300,400,500,600,700,900 (variable)
-15:42:49   ✓ weights sociotype--onsite: 100,200,300,400,500,600,700,800 + italic (variable) · dropped 1
-15:42:54   ✓ weights hafontia--ella-sans: 100,400,700 + italic (faces)
-15:42:54   · weights hagilda--frankruhluniversal: no second weight drew (400: 41 letters missing)
-15:42:55   ✓ weights matter-of-sorts--cassette: 100,300,400,500,700,900 (faces)
-15:43:01   ✓ weights peregrin-studio--denton: 100,300,400,500,700,800,900 + italic (faces)
-15:43:02   ✓ weights nomad-type--kaldanit: 400,700 + italic (faces)
-15:43:04   ✓ weights pizza-typefaces--norfield: 300,400,500,600,700 (variable) · dropped 4
-15:43:06   ✓ weights ezer-type-house--neve-zedeq: 300,400,700 (faces)
-15:43:13   ✓ weights optimo--antique-legacy: 250,300,400,450,500,600,700 + italic (faces)
-15:43:13   ✓ weights non-foundry--non-tempo-1: 100,300,400,500,600,700,850,900 (faces)
-15:43:15   ✓ weights blast-foundry--big-issue: 300,400,500,600,700,800,900 (variable)
-15:43:18   ✓ weights suitcase-type--crabath: 200,300,350,400,500,700 + italic (faces)
-15:43:18   · weights pyte-foundry--acrylic: only one weight found on its page
-15:43:19   · weights sm-foundry--maxeville: only one weight found on its page
-15:43:23   ✓ weights fontef--publico: - + italic (faces)
-15:43:23   · weights east-of-rome--tusker-pro: only one weight found on its page
-15:43:23   ✓ weights google-fonts--dm-sans: 100,300,400,500,600,700,900,1000 + italic (faces)
-15:43:27   ✓ weights fontshare--switzer: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:27   ✓ weights google-fonts--roboto: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:31   ✓ weights google-fonts--poppins: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:32   ✓ weights fontshare--archivo: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:33   ✓ weights rag-design--rag-sans-hb: 100,200,300,400,500,600,700,900 (variable)
-15:43:35   ✓ weights google-fonts--inter: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:36   ✓ weights fontshare--poppins: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:39   ✓ weights google-fonts--montserrat: 100,200,300,400,500,600,700,900 + italic (faces)
-15:43:39 done {"homepages":0,"homeFailed":0,"discovered":0,"newFonts":0,"captured":0,"low":0,"fontFailed":0,"weights":55,"weightsNone":15} · fonts total 2480, queued 0 
+15:46:18 weights: 70 fonts (pilot)
+15:46:25   ✓ weights space-grotesk--space-grotesk: 300,400,500,700 (faces)
+15:46:25   · weights dinamo--grow: its face grw-be-A wasn't on the page this time
+15:46:32   ✓ weights avantt--glyphs: 100,200,300,400,500,600,700,900 (variable)
+15:46:33   ✓ weights klim--national: 100,200,300,400,500,600,700,900 + italic (faces)
+15:46:40   ✓ weights mckl--trust: 200,300,400,500,600,700,800,900 + italic (variable) · dropped 1
+15:46:44   ✓ weights oh-no--montreuil: 200,300,400,500,600,700,800 + italic (faces)
+15:46:44   ✓ weights newglyph--atacama: 100,200,300,400,500,600,700,900 + italic (variable)
+15:46:48   ✗ weights w-type-foundry--hattrick HTTP 404
+15:46:49   · weights collletttivo--aujournuit: only one weight found on its page
+15:46:51   · weights lineto--prisma: only one weight found on its page
+15:46:57   ✓ weights lift--ace: 400,500,700 (faces)
+15:47:03   ✓ weights nouvelle-noire--alena: 300,400,500,600,700,800,900 + italic (faces)
+15:47:06   ✓ weights dirtyline-studio--neue-metana-font-family: 100,200,300,400,500,600,700,900 (variable)
+15:47:06   ✓ weights the-designers--cards: 100,200,300,400,500,600,700,900 (variable)
+15:47:09   · weights groteskly-yours--arlen: no second weight drew (100: looks the same as 200; 200: looks the same as 300; 3
+15:47:18   ✓ weights booton--buy: 100,200,300,400,500,600,700,900 (variable)
+15:47:18   ✓ weights grilli--gt-flexa: 100,200,300,400,500,600,700,900 + italic (variable)
+15:47:20   ✓ weights cotype--aeonik-soft: 100,200,300,400,500,600,700,900 + italic (variable)
+15:47:25   ✓ weights frost--scenik: - + italic (faces)
+15:47:27   ✓ weights formerly-known--echo: 400,500,600,700,800 (variable) · dropped 4
+15:47:29   ✓ weights nan--nan-holo: 400,500,700,800,900 + italic (faces)
+15:47:31   · weights emtype--geogrotesque: only one weight found on its page
+15:47:32   ✓ weights yep-type-foundry--innovator-grotesk: 100,200,300,400,500,600,700,900 + italic (faces)
+15:47:38   ✓ weights national-park--nationalparktypeface-com: 300,400,500,600,700,800 (faces) · dropped 1
+15:47:39   ✓ weights interval--sugarswift: 100,200,300,400,500,700,900 + italic (faces)
+15:47:52   ✓ weights commercial--new-doric: 300,400,800 + italic (faces)
+15:47:55   ✓ weights gradient--neusans: 300,400,500,600,700,800,900 + italic (variable) · dropped 2
+15:47:56   ✓ weights extraset--dokument: 100,200,300,400,500,600,700,900 (variable)
+15:47:59   ✓ weights kometa--attila: 100,200,300,400,500,600,700,900 (faces)
+15:48:03   ✓ weights superior--raptor-v2: 100,200,300,400,500,600,700,900 + italic (faces)
+15:48:10   ✓ weights silverstag--sltf-netsera-calligraphic-editorial-serif-typeface: 100,200 + italic (faces)
+15:48:13   · weights edito--arch: only one weight found on its page
+15:48:13   ✓ weights swiss-typefaces--suisse: 300,400,500 + italic (faces)
+15:48:14   ✓ weights general-type-studio--cambon: 100,300,350,400,600,700,800,900 + italic (faces)
+15:48:17   · weights almarena--almarena-neue-typeface: only one weight found on its page
+15:48:21   ✓ weights rosetta--skolarsanspe: - + italic (faces)
+15:48:23   ✓ weights fonderie--moche: 300,400,700 (faces)
+15:48:28   ✓ weights type-today--rooftop-variable: 100,200,300,400,500,600,700,900 (variable)
+15:48:28   · weights schick-toikka--lateral: only one weight found on its page
+15:48:36   ✓ weights studio-few--arbeit-pro: 300,400,500,600,700 (variable) · dropped 4
+15:48:39   · weights brandon-nickerson-shop--hellmade: only one weight found on its page
+15:48:48   ✓ weights power--yapari: 100,200,300,400,500,600,700,950 (faces)
+15:48:50   ✓ weights weltkern--lausanne: 300,400,600 (faces)
+15:48:52   ✓ weights sociotype--onsite: 100,200,300,400,500,600,700,800 + italic (variable) · dropped 1
+15:50:49   · weights hagilda--frankruhluniversal: no second weight drew (400: 41 letters missing)
+15:50:53   ✓ weights alefalefalef--awanta: 300,400,500,600,700 (faces)
+15:50:54   ✗ weights hafontia--ella-sans page.goto: Navigation to "https://hafontia.com/family/ella-sans" is interrupted 
+15:50:54   ✓ weights antipixel--type-dingos: 100,200,300,400,500,600,700,900 (variable)
+15:50:58   ✓ weights matter-of-sorts--cassette: 100,300,400,500,700,900 (faces)
+15:51:05   ✓ weights nomad-type--kaldanit: 400,700 + italic (faces)
+15:51:05   ✓ weights pizza-typefaces--norfield: 300,400,500,600,700 (variable) · dropped 4
+15:51:06   ✓ weights ezer-type-house--neve-zedeq: 300,400,700 (faces)
+15:51:08   ✓ weights peregrin-studio--denton: 100,300,400,500,700,800,900 + italic (faces)
+15:51:17   ✓ weights optimo--antique-legacy: 250,300,400,450,500,600,700 + italic (faces)
+15:51:18   ✓ weights blast-foundry--big-issue: 300,400,500,600,700,800,900 (variable)
+15:51:18   ✓ weights non-foundry--non-tempo-1: 100,300,400,500,600,700,850,900 (faces)
+15:51:23   ✓ weights suitcase-type--crabath: 200,300,350,400,500,600,700,800 + italic (faces)
+15:51:23   · weights pyte-foundry--acrylic: only one weight found on its page
+15:51:25   · weights east-of-rome--tusker-pro: only one weight found on its page
+15:51:25   · weights sm-foundry--maxeville: only one weight found on its page
+15:51:29   ✓ weights fontef--publico: - + italic (faces)
+15:51:31   ✓ weights fontshare--switzer: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:31   ✓ weights google-fonts--dm-sans: 100,300,400,500,600,700,900,1000 + italic (faces)
+15:51:36   ✓ weights google-fonts--roboto: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:36   ✓ weights fontshare--archivo: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:39   ✓ weights rag-design--rag-sans-hb: 100,200,300,400,500,600,700,900 (variable)
+15:51:42   ✓ weights google-fonts--poppins: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:42   ✓ weights fontshare--poppins: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:46   ✓ weights google-fonts--inter: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:51   ✓ weights google-fonts--montserrat: 100,200,300,400,500,600,700,900 + italic (faces)
+15:51:51 done {"homepages":0,"homeFailed":0,"discovered":0,"newFonts":0,"captured":0,"low":0,"fontFailed":0,"weights":55,"weightsNone":15} · fonts total 2480, queued 0 
