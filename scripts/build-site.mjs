@@ -1,23 +1,33 @@
 // Assemble the static site for GitHub Pages into _site/ (no bundling: just copies).
 // foundries.yaml is merged in here too, so name/tag/note edits show up without waiting for a crawl.
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "../crawler/lib/store.mjs";
 import { specimenLooks } from "./specimen-looks.mjs";
+import { dedupeFonts } from "./dedupe-fonts.mjs";
 const out = path.join(ROOT, "_site");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "data"), { recursive: true });
 // every page and its shared files: index (the index), play (games), admin (owner-only font fixes),
 // rating.js (votes and Elo), games.js/.css (Blind Taste Test, Pair or Dare)
 for (const f of fs.readdirSync(path.join(ROOT, "site"))) if (/\.(html|js|css)$/.test(f)) fs.copyFileSync(path.join(ROOT, "site", f), path.join(out, f));
+// browsers and GitHub Pages keep .js/.css for a while, so a page could run yesterday's game code after a deploy:
+// each page asks for its own scripts and styles with a fingerprint of their contents (games.js?v=1a2b3c4d)
+const stamp = f => crypto.createHash("sha1").update(fs.readFileSync(path.join(out, f))).digest("hex").slice(0, 8);
+for (const page of fs.readdirSync(out).filter(f => f.endsWith(".html")))
+  fs.writeFileSync(path.join(out, page), fs.readFileSync(path.join(out, page), "utf8").replace(/(<script[^>]*\ssrc|<link[^>]*\shref)="([\w.-]+\.(?:js|css))"/g,
+    (m, attr, f) => fs.existsSync(path.join(out, f)) ? `${attr}="${f}?v=${stamp(f)}"` : m));
 const { data } = merge(loadData(), yamlEntries(loadYamlDoc()));
 data.repo = process.env.GITHUB_REPOSITORY || data.repo || null;
 // a paused foundry (skip: true) keeps its card, but fonts from a bad catalogue scan stay off the site
 const paused = new Set(data.foundries.filter(f => f.cfg?.skip).map(f => f.id));
 data.fonts = data.fonts.filter(f => !paused.has(f.foundryId));
+// the same font listed again by a platform (Fontshare, Future Fonts): show only its source (scripts/dedupe-fonts.mjs)
+const deduped = await dedupeFonts(data.fonts); data.fonts = deduped.fonts;
 fs.writeFileSync(path.join(out, "data/data.json"), dump(forSave(data)));
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(await specimenLooks(data.fonts)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts)`);
+console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden)`);
