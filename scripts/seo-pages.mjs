@@ -52,8 +52,9 @@ a{color:inherit}.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40
 h1{font:800 clamp(40px,7vw,96px)/.92 var(--display);letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
 h2{font:700 24px/1.2 var(--display);letter-spacing:-.01em;margin:40px 0 12px}
 .lede{max-width:760px;font-size:18px}.lede p{margin:0 0 12px}.muted{color:var(--muted)}
-.facts{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin:24px 0;width:fit-content;max-width:100%}
-.facts div{padding:12px 18px;border-right:1px solid var(--line);font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.facts div:last-child{border-right:0}
+.facts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0;width:fit-content;max-width:100%}
+.facts div{background:var(--paper);padding:12px 18px;font:400 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr;width:100%}.facts div:last-child:nth-child(odd){grid-column:1/-1}}
 .facts b{display:block;font:600 24px/1.1 var(--display);color:var(--ink);text-transform:none;letter-spacing:-.01em;margin-bottom:2px}
 .cta{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none;margin:4px 8px 4px 0}.cta.primary{background:var(--ink);color:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:24px 0;padding:0;list-style:none}
@@ -138,7 +139,10 @@ export function buildPages(data, out) {
     const langs = tally(set, f => [...f.scriptSet].filter(s => SCRIPT_NAME[s] && s !== "latin-ext")).slice(0, 4).map(([s]) => SCRIPT_NAME[s]);
     return { n: set.length, med: median(prices), nPriced: prices.length, free, variable, langs };
   }
-  const factBox = (x, extra = []) => `<div class="facts">${[[fmt(x.n), "fonts"], ...extra, x.med != null ? [usd(Math.round(x.med)), "median price / weight"] : null, [fmt(x.variable), "variable"], x.free ? [fmt(x.free), "free"] : null].filter(Boolean).map(([b, l]) => `<div><b>${esc(b)}</b>${esc(l)}</div>`).join("")}</div>`;
+  const factBox = (x, extra = []) => {
+    const cells = [[fmt(x.n), "fonts"], ...extra, x.med != null ? [usd(Math.round(x.med)), "median price / weight"] : null, [fmt(x.variable), "variable"], x.free ? [fmt(x.free), "free"] : null].filter(Boolean);
+    return `<div class="facts" style="--n:${cells.length}">${cells.map(([b, l]) => `<div><b>${esc(b)}</b>${esc(l)}</div>`).join("")}</div>`;
+  };
 
   // ---- foundry pages
   const foundries = data.foundries.filter(f => f.kind === "Foundry").sort((a, b) => a.name.localeCompare(b.name));
