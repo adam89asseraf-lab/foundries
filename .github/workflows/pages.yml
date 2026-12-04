@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "public/**", "foundries.yaml", "scripts/build-site.mjs"]
+    paths: ["site/**", "data/**", "public/**", "seo/**", "foundries.yaml", "scripts/build-site.mjs", "scripts/build-seo.mjs"]
   workflow_dispatch:
   workflow_call:
 
@@ -32,6 +32,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/build-site.mjs
+      - run: node scripts/build-seo.mjs   # robots.txt, sitemap.xml, llms.txt, share image, icons
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
