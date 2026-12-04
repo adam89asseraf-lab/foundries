@@ -386,6 +386,20 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
 .fshot.scrub .wticks,.fshot.scrub .wlabel{opacity:1}
 @media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
+/* phones: a slim weight slider along the bottom of the thumbnail; drag sideways to step through weights, scroll stays vertical */
+.wslide{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:3;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(to top,rgba(255,255,255,.92),rgba(255,255,255,.7) 55%,rgba(255,255,255,0))}
+.wslide .wtrack{position:absolute;left:28px;right:28px;bottom:16px;height:2px;border-radius:2px;background:rgba(18,18,20,.16)}
+.wslide .wfill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#121214;transition:width .16s ease}
+.wslide .wnotch{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(18,18,20,.32)}
+.wslide .wnotch.past{background:#121214}
+.wslide .wknob{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:1.5px solid #121214;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:left .16s ease,transform .15s ease}
+.wslide.drag .wknob{transform:scale(1.22)}
+.wslide.drag .wfill,.wslide.drag .wknob{transition:none}
+.wslide .wpill{position:absolute;bottom:30px;transform:translateX(-50%);font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}
+.wslide.drag .wpill,.wslide.peek .wpill{opacity:1}
+.wslide .wa11y{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.wslide:has(.wa11y:focus-visible) .wknob{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.wslide .wfill,.wslide .wknob,.wslide .wpill{transition:none}}
 /* foundry card: name on top, screenshot, note, tags + "N fonts →" */
 .card{padding:24px 32px 12px;min-height:0}
 .card .cname{font:700 26px/1 var(--stat);letter-spacing:-.02em;font-variation-settings:normal}
@@ -1008,40 +1022,86 @@ select.ctl{height:38px}
   const setItalicImg = (img, it, w) => { const t = variantUrl(it, ".italic.thumb.webp"), fu = variantUrl(it, ".italic.webp"); img.src = t; img.srcset = t + " 800w, " + fu + " 1600w"; img.sizes = (w || 400) + "px"; };
   const WNAMES = { 100:"Thin", 200:"ExtraLight", 300:"Light", 350:"Book", 400:"Regular", 500:"Medium", 600:"SemiBold", 700:"Bold", 800:"ExtraBold", 900:"Black", 950:"ExtraBlack", 1000:"ExtraBlack" };
   const canHover = matchMedia("(hover: hover) and (pointer: fine)");
-  /** Weight scrub on a font card: the thumbnail is split into one zone per weight; leaving goes back to the resting
-   *  picture (the Regular, which is the thumbnail itself). The strip loads the first time the pointer arrives. */
+  const pickW = new Map(); // phones: the weight each card was left on, so it survives re-renders and filter changes
+  /** Weight scrub on a font card: on desktop the thumbnail is split into one zone per weight and leaving goes back to the
+   *  resting picture (the Regular, which is the thumbnail itself); on phones a slim slider along the bottom steps through
+   *  them instead. The strip loads the first time it is needed. */
   function weightScrub(card, sh, f){
     const ws = f.weights, n = ws.length;
     const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
-    let layer = null, ticks = null, label = null, ready = false, loading = false, at = -1;
+    const wname = i => (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
+    let layer = null, ticks = null, label = null, ready = false, loading = false, at = -1, onShow = null;
     const build = () => {
+      if (layer) return;
       layer = el("div","wscrub"); layer.style.backgroundSize = (n * 100) + "% 100%";
       ticks = el("div","wticks"); ws.forEach(() => ticks.append(el("i")));
       label = el("div","wlabel");
       sh.append(layer, ticks, label);
     };
+    const paint = () => { if (ready && at >= 0) { layer.style.backgroundPosition = (n > 1 ? at / (n - 1) * 100 : 0) + "% 0"; layer.classList.toggle("on", at !== rest); } };
     const show = i => {
       if (i === at) return; at = i;
       [...ticks.children].forEach((t, k) => t.classList.toggle("on", k === i));
-      label.textContent = (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
-      if (ready) { layer.style.backgroundPosition = (n > 1 ? i / (n - 1) * 100 : 0) + "% 0"; layer.classList.toggle("on", i !== rest); }
+      label.textContent = wname(i);
+      paint(); if (onShow) onShow(i);
     };
     const load = () => {
-      if (loading) return; loading = true;
+      if (loading) return; loading = true; build();
       const url = variantUrl(f, ".weights.webp"), im = new Image(); im.src = url;
-      (im.decode ? im.decode() : Promise.resolve()).then(() => { layer.style.backgroundImage = `url("${url}")`; ready = true; const i = at; at = -1; if (i >= 0) show(i); }).catch(() => { loading = false; });
+      (im.decode ? im.decode() : Promise.resolve()).then(() => { layer.style.backgroundImage = `url("${url}")`; ready = true; paint(); }).catch(() => { loading = false; });
     };
+    if (!canHover.matches) return weightSlider();
     const leave = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
     card.addEventListener("pointermove", e => {
       if (!canHover.matches || e.pointerType !== "mouse") return;
       const r = sh.getBoundingClientRect();
       if (e.clientY < r.top || e.clientY > r.bottom - 34) return leave(); // the Examine bar at the bottom keeps its own job
-      if (!layer) build();
-      load();
+      build(); load();
       sh.classList.add("scrub");
       show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
     });
     card.addEventListener("pointerleave", leave);
+
+    // phones: drag sideways on the bottom band; nothing happens until the finger has clearly moved sideways, so a
+    // vertical swipe that starts there just scrolls the page, and a plain tap still opens the font like the rest of the card
+    function weightSlider(){
+      build();
+      const band = el("div","wslide"), track = el("div","wtrack"), fill = el("div","wfill"), knob = el("div","wknob"), pill = el("div","wpill");
+      const pos = i => (n > 1 ? i / (n - 1) * 100 : 0) + "%";
+      ws.forEach((w, k) => { const d = el("i","wnotch"); d.style.left = pos(k); track.append(d); });
+      const rng = el("input","wa11y"); rng.type = "range"; rng.min = 0; rng.max = n - 1; rng.step = 1; rng.setAttribute("aria-label", "Weight of " + f.name);
+      track.append(fill, knob); band.append(track, pill, rng); sh.append(band);
+      onShow = i => {
+        knob.style.left = fill.style.width = pos(i);
+        [...track.querySelectorAll(".wnotch")].forEach((d, k) => d.classList.toggle("past", k <= i));
+        pill.textContent = wname(i); rng.value = i; rng.setAttribute("aria-valuetext", wname(i));
+        // keep the label inside the thumbnail at the two ends
+        const tw = track.getBoundingClientRect().width || 300, px = 28 + (n > 1 ? i / (n - 1) : 0) * tw, half = (pill.offsetWidth || 70) / 2 + 6, bw = band.offsetWidth || tw + 56;
+        pill.style.left = Math.min(bw - half, Math.max(half, px)) + "px";
+      };
+      const start = pickW.has(f.id) ? pickW.get(f.id) : rest;
+      show(start); if (start !== rest) load();
+      const pick = i => { if (i === at) return; show(i); pickW.set(f.id, i); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
+      const idxAt = x => { const r = track.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.round((x - r.left) / r.width * (n - 1)))); };
+      let x0 = 0, y0 = 0, before = -1, drag = false, moved = false, id = null, peekT = 0;
+      band.addEventListener("pointerdown", e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; before = at; drag = moved = false; load(); });
+      band.addEventListener("pointermove", e => {
+        if (e.pointerId !== id) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        if (!drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag = true; band.classList.add("drag"); clearTimeout(peekT); band.classList.remove("peek"); try { band.setPointerCapture(id); } catch {} }
+        if (drag) { e.preventDefault(); pick(idxAt(e.clientX)); }
+      });
+      const end = e => {
+        if (e.pointerId !== id) return; id = null;
+        if (drag) { band.classList.remove("drag"); band.classList.add("peek"); clearTimeout(peekT); peekT = setTimeout(() => band.classList.remove("peek"), 1000); }
+      };
+      band.addEventListener("pointerup", end);
+      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(f.id, before); } end(e); }); // the page took over to scroll
+      band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector("a.hit")?.click(); drag = false; });
+      band.addEventListener("contextmenu", e => e.preventDefault());
+      rng.addEventListener("input", () => { load(); pick(+rng.value); });
+    }
   }
   // full-screen viewer; ← → (or swipe) step through whatever the current tab shows, in its order
   let lbList = [], lbAt = -1, lbMode = null, lbKeep = null;
