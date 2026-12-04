@@ -386,20 +386,22 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
 .fshot.scrub .wticks,.fshot.scrub .wlabel{opacity:1}
 @media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
-/* phones: a slim weight slider along the bottom of the thumbnail; drag sideways to step through weights, scroll stays vertical */
-.wslide{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:3;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(to top,rgba(255,255,255,.92),rgba(255,255,255,.7) 55%,rgba(255,255,255,0))}
-.wslide .wtrack{position:absolute;left:28px;right:28px;bottom:16px;height:2px;border-radius:2px;background:rgba(18,18,20,.16)}
-.wslide .wfill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#121214;transition:width .16s ease}
-.wslide .wnotch{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(18,18,20,.32)}
-.wslide .wnotch.past{background:#121214}
-.wslide .wknob{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:1.5px solid #121214;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:left .16s ease,transform .15s ease}
-.wslide.drag .wknob{transform:scale(1.22)}
-.wslide.drag .wfill,.wslide.drag .wknob{transition:none}
-.wslide .wpill{position:absolute;bottom:30px;transform:translateX(-50%);font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}
+/* phones: a quiet weight slider along the bottom of the thumbnail (a hairline and a small dot that only firm up while
+   dragging); drag sideways to step through weights, scroll stays vertical */
+.wslide{position:absolute;left:0;right:0;bottom:0;height:40px;z-index:3;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wslide .wtrack{position:absolute;left:28px;right:28px;bottom:12px;height:1px;background:rgba(18,18,20,.09);transition:background .2s}
+.wslide .wfill{display:none}
+.wslide .wnotch{position:absolute;top:50%;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;background:rgba(18,18,20,.18);opacity:0;transition:opacity .2s}
+.wslide .wknob{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(18,18,20,.3);transition:left .16s ease,transform .2s ease,background .2s}
+.wslide.drag .wtrack{background:rgba(18,18,20,.16)}
+.wslide.drag .wnotch{opacity:1}
+.wslide.drag .wknob{transform:scale(1.45);background:#121214}
+.wslide.drag .wknob{transition:transform .2s ease,background .2s}
+.wslide .wpill{position:absolute;bottom:22px;transform:translateX(-50%);font:500 9.5px/1 var(--tagmono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:4px 6px;border-radius:3px;background:rgba(18,18,20,.82);color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}
 .wslide.drag .wpill,.wslide.peek .wpill{opacity:1}
 .wslide .wa11y{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
-.wslide:has(.wa11y:focus-visible) .wknob{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.wslide .wfill,.wslide .wknob,.wslide .wpill{transition:none}}
+.wslide:has(.wa11y:focus-visible) .wknob{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.wslide .wtrack,.wslide .wnotch,.wslide .wknob,.wslide .wpill{transition:none}}
 /* foundry card: name on top, screenshot, note, tags + "N fonts →" */
 .card{padding:24px 32px 12px;min-height:0}
 .card .cname{font:700 26px/1 var(--stat);letter-spacing:-.02em;font-variation-settings:normal}
