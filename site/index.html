@@ -198,11 +198,8 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .fgrid:has(+ .sentinel),.list:has(+ .sentinel){margin-bottom:0}
 .empty,.status{padding:48px 0;color:var(--muted);font-size:15px}
 .status{padding:10px 0;font:400 12px var(--mono)}
-/* Site footer: plain links to the static foundry and topic pages, so search engines can reach them */
-.sitefoot{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;display:grid;grid-template-columns:minmax(220px,1.2fr) repeat(auto-fit,minmax(160px,1fr));gap:24px;font-size:14px;color:var(--muted)}
-.sitefoot h2{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px;color:var(--ink)}
-.sitefoot ul{list-style:none;margin:0;padding:0}.sitefoot li{padding:2px 0}.sitefoot a{text-decoration:none;color:var(--ink)}.sitefoot a:hover{text-decoration:underline}
-.sitefoot p{margin:0;max-width:34ch}
+/* plain summary that build-seo.mjs puts in #out for crawlers; the app replaces it once data loads */
+.seo-summary{max-width:760px;padding:32px 0;color:var(--muted);font-size:14px}.seo-summary h2,.seo-summary h3{font:600 15px/1.3 var(--body);color:var(--ink);margin:20px 0 6px}.seo-summary ul{margin:0;padding-left:18px}
 .status:empty{display:none}
 
 /* Dialog */
@@ -678,16 +675,6 @@ select.ctl{height:38px}
   <div id="out"></div>
   <div class="status" id="status"></div>
 </main>
-
-<footer class="wrap">
-  <div class="sitefoot">
-    <div><h2>Foundrizz</h2><p>A free visual index of fonts from independent type foundries, refreshed every night. Fonts are sold or given away by their foundries.</p></div>
-    <nav aria-label="Fonts by style"><h2>By style</h2><ul><li><a href="/fonts/sans-serif-fonts/">Sans serif fonts</a></li><li><a href="/fonts/serif-fonts/">Serif fonts</a></li><li><a href="/fonts/display-fonts/">Display fonts</a></li><li><a href="/fonts/monospace-fonts/">Monospace fonts</a></li><li><a href="/fonts/script-fonts/">Script fonts</a></li><li><a href="/fonts/variable-fonts/">Variable fonts</a></li></ul></nav>
-    <nav aria-label="Free and affordable fonts"><h2>Free &amp; affordable</h2><ul><li><a href="/fonts/free-fonts/">Free fonts</a></li><li><a href="/fonts/free-sans-serif-fonts/">Free sans serif fonts</a></li><li><a href="/fonts/free-serif-fonts/">Free serif fonts</a></li><li><a href="/fonts/affordable-fonts/">Fonts for $30 or less</a></li></ul></nav>
-    <nav aria-label="Fonts by language"><h2>By language</h2><ul><li><a href="/fonts/hebrew-fonts/">Hebrew fonts</a></li><li><a href="/fonts/cyrillic-fonts/">Cyrillic fonts</a></li><li><a href="/fonts/greek-fonts/">Greek fonts</a></li><li><a href="/fonts/arabic-fonts/">Arabic fonts</a></li></ul></nav>
-    <nav aria-label="More"><h2>More</h2><ul><li><a href="/foundries/">All type foundries</a></li><li><a href="/fonts/">All font topics</a></li><li><a href="/play.html">Font games</a></li></ul></nav>
-  </div>
-</footer>
 
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1340,7 +1327,7 @@ select.ctl{height:38px}
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
       const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
-      if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "Screenshot of ") + f.name; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
+      if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
       const nm = el("div","fname", f.name); if (isRTL(f.name)) nm.dir = "rtl";
