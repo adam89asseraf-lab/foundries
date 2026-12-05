@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<!-- Google Tag Manager: loads only after the visitor accepts analytics cookies (banner: consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.fdxConsent=(function(){try{var c=JSON.parse(localStorage.getItem('fdx-consent')||'null');if(c&&(c.v==='granted'||c.v==='denied')&&Date.now()-c.t<365*864e5)return c.v}catch(e){}return null})();
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:window.fdxConsent==='granted'?'granted':'denied'});
+window.fdxLoadGTM=function(){if(window.fdxGTM)return;window.fdxGTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PPDS54HQ');</script>
+})(window,document,'script','dataLayer','GTM-PPDS54HQ');};
+if(window.fdxConsent==='granted')fdxLoadGTM();</script>
+<script src="consent.js" defer></script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Font games: tier lists, blind tests and pairings | Foundrizz</title>
@@ -235,10 +240,6 @@ main{padding:24px 0 80px}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPDS54HQ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./">Found rizz</a>
