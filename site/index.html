@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<!-- Google Tag Manager: loads only after the visitor accepts analytics cookies (banner: consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.fdxConsent=(function(){try{var c=JSON.parse(localStorage.getItem('fdx-consent')||'null');if(c&&(c.v==='granted'||c.v==='denied')&&Date.now()-c.t<365*864e5)return c.v}catch(e){}return null})();
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:window.fdxConsent==='granted'?'granted':'denied'});
+window.fdxLoadGTM=function(){if(window.fdxGTM)return;window.fdxGTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PPDS54HQ');</script>
+})(window,document,'script','dataLayer','GTM-PPDS54HQ');};
+if(window.fdxConsent==='granted')fdxLoadGTM();</script>
+<script src="consent.js" defer></script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundrizz: font finder and type foundry index</title>
@@ -604,10 +609,6 @@ select.ctl{height:38px}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPDS54HQ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <div class="wrap mastwrap">
   <header class="mast">
     <div class="mleft"><div class="eyebrow erow">Type &amp; foundry index<button class="tplay" id="titlePlay" type="button" aria-pressed="true" aria-label="Pause title animation" title="Pause title animation" hidden><svg class="ipause" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><rect width="3" height="9"/><rect x="5" width="3" height="9"/></svg><svg class="iplay" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg></button></div><h1><span class="title" id="title">Found rizz</span></h1></div>
