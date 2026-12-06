@@ -1174,6 +1174,111 @@ foundries:
     kind: Foundry
     order: 108
     addedAt: 2026-11-25T12:00:00Z
+  - id: heavyweight-type
+    name: Heavyweight Type
+    url: https://heavyweight-type.com/
+    kind: Foundry
+    order: 109
+    addedAt: 2026-12-06T12:00:00Z
+    catalogUrl: https://heavyweight-type.com/fonts
+    # Clin Mono, Beaujon Text and Atlantic Display are sub-families shown at ?font=1 on their parent's page,
+    # which discovery can't group, so the 12 font pages are listed by hand (as on the /fonts page).
+    # Not the same Animo as Durotype's.
+    fontUrls:
+      - { url: "https://heavyweight-type.com/fonts/clin", name: "Clin" }
+      - { url: "https://heavyweight-type.com/fonts/clin?font=1", name: "Clin Mono" }
+      - { url: "https://heavyweight-type.com/fonts/beaujon", name: "Beaujon" }
+      - { url: "https://heavyweight-type.com/fonts/beaujon?font=1", name: "Beaujon Text" }
+      - { url: "https://heavyweight-type.com/fonts/animo", name: "Animo" }
+      - { url: "https://heavyweight-type.com/fonts/nuckle", name: "Nuckle" }
+      - { url: "https://heavyweight-type.com/fonts/cigars", name: "Cigars" }
+      - { url: "https://heavyweight-type.com/fonts/pano", name: "Pano" }
+      - { url: "https://heavyweight-type.com/fonts/boxi", name: "Boxi" }
+      - { url: "https://heavyweight-type.com/fonts/atlantic", name: "Atlantic" }
+      - { url: "https://heavyweight-type.com/fonts/atlantic?font=1", name: "Atlantic Display" }
+      - { url: "https://heavyweight-type.com/fonts/left", name: "Left" }
+  - id: typejockeys
+    name: Typejockeys
+    url: https://www.typejockeys.com/
+    kind: Foundry
+    tags: [ Austria ]
+    order: 110
+    addedAt: 2026-12-06T12:00:00Z
+    catalogUrl: https://www.typejockeys.com/en/fonts
+    # The fonts page also links custom projects (/en/project/…), which aren't for sale.
+    fontLinkPattern: "/en/font/[^/?#]+$"
+  - id: pangram-pangram
+    name: Pangram Pangram
+    url: https://pangrampangram.com/
+    kind: Foundry
+    tags: [ Canada ]
+    order: 111
+    addedAt: 2026-12-06T12:00:00Z
+    # Shopify shop. /collections/fonts loads 12 at a time, so the 63 families from the "All fonts" menu are listed by hand.
+    fontUrls:
+      - { url: "https://pangrampangram.com/products/altera", name: "Altera" }
+      - { url: "https://pangrampangram.com/products/neue-gstaad", name: "Neue Gstaad" }
+      - { url: "https://pangrampangram.com/products/palma", name: "Palma" }
+      - { url: "https://pangrampangram.com/products/neue-york", name: "Neue York" }
+      - { url: "https://pangrampangram.com/products/frama", name: "Frama" }
+      - { url: "https://pangrampangram.com/products/kyoto", name: "Kyoto" }
+      - { url: "https://pangrampangram.com/products/watch", name: "Watch" }
+      - { url: "https://pangrampangram.com/products/museum", name: "Museum" }
+      - { url: "https://pangrampangram.com/products/model", name: "Model" }
+      - { url: "https://pangrampangram.com/products/lettra-mono", name: "Lettra Mono" }
+      - { url: "https://pangrampangram.com/products/valve", name: "Valve" }
+      - { url: "https://pangrampangram.com/products/neue-corp", name: "Neue Corp" }
+      - { url: "https://pangrampangram.com/products/editorial-sans", name: "Editorial Sans" }
+      - { url: "https://pangrampangram.com/products/playground", name: "Playground" }
+      - { url: "https://pangrampangram.com/products/nikkei", name: "Nikkei" }
+      - { url: "https://pangrampangram.com/products/gatwick", name: "Gatwick" }
+      - { url: "https://pangrampangram.com/products/talisman", name: "Talisman" }
+      - { url: "https://pangrampangram.com/products/right-grotesk-mono", name: "Right Grotesk Mono" }
+      - { url: "https://pangrampangram.com/products/right-serif-mono", name: "Right Serif Mono" }
+      - { url: "https://pangrampangram.com/products/pangaia", name: "Pangaia" }
+      - { url: "https://pangrampangram.com/products/neue-montreal-mono", name: "Neue Montreal Mono" }
+      - { url: "https://pangrampangram.com/products/hatton", name: "Hatton" }
+      - { url: "https://pangrampangram.com/products/air", name: "Air" }
+      - { url: "https://pangrampangram.com/products/editorial-old", name: "Editorial Old" }
+      - { url: "https://pangrampangram.com/products/fragment", name: "Fragment" }
+      - { url: "https://pangrampangram.com/products/neue-montreal-arabic", name: "Neue Montreal Arabic" }
+      - { url: "https://pangrampangram.com/products/right-didone", name: "Right Didone" }
+      - { url: "https://pangrampangram.com/products/right-serif", name: "Right Serif" }
+      - { url: "https://pangrampangram.com/products/right-slab", name: "Right Slab" }
+      - { url: "https://pangrampangram.com/products/acma", name: "Acma" }
+      - { url: "https://pangrampangram.com/products/writer", name: "Writer" }
+      - { url: "https://pangrampangram.com/products/telegraf", name: "Telegraf" }
+      - { url: "https://pangrampangram.com/products/neue-machina-collection", name: "Neue Machina" }
+      - { url: "https://pangrampangram.com/products/mori", name: "Mori" }
+      - { url: "https://pangrampangram.com/products/right-sans", name: "Right Sans" }
+      - { url: "https://pangrampangram.com/products/formula", name: "Formula" }
+      - { url: "https://pangrampangram.com/products/rader", name: "Rader" }
+      - { url: "https://pangrampangram.com/products/neue-montreal", name: "Neue Montreal" }
+      - { url: "https://pangrampangram.com/products/neue-world", name: "Neue World" }
+      - { url: "https://pangrampangram.com/products/radio-grotesk", name: "Radio Grotesk" }
+      - { url: "https://pangrampangram.com/products/eiko", name: "Eiko" }
+      - { url: "https://pangrampangram.com/products/pangram-sans", name: "Pangram Sans" }
+      - { url: "https://pangrampangram.com/products/editorial-new", name: "Editorial New" }
+      - { url: "https://pangrampangram.com/products/migra", name: "Migra" }
+      - { url: "https://pangrampangram.com/products/pangram-sans-rounded", name: "Pangram Sans Rounded" }
+      - { url: "https://pangrampangram.com/products/agrandir", name: "Agrandir" }
+      - { url: "https://pangrampangram.com/products/right-gothic", name: "Right Gothic" }
+      - { url: "https://pangrampangram.com/products/supply", name: "Supply" }
+      - { url: "https://pangrampangram.com/products/monument", name: "Monument" }
+      - { url: "https://pangrampangram.com/products/right-grotesk", name: "Right Grotesk" }
+      - { url: "https://pangrampangram.com/products/fraktion", name: "Fraktion" }
+      - { url: "https://pangrampangram.com/products/bitmap-fonts", name: "Bitmap Font Pack" }
+      - { url: "https://pangrampangram.com/products/object-sans", name: "Object Sans" }
+      - { url: "https://pangrampangram.com/products/cirka", name: "Cirka" }
+      - { url: "https://pangrampangram.com/products/grafier", name: "Grafier" }
+      - { url: "https://pangrampangram.com/products/gosha-sans", name: "Gosha Sans" }
+      - { url: "https://pangrampangram.com/products/woodland", name: "Woodland" }
+      - { url: "https://pangrampangram.com/products/fuji-sans", name: "Fuji Sans" }
+      - { url: "https://pangrampangram.com/products/stellar-sans", name: "Stellar Sans" }
+      - { url: "https://pangrampangram.com/products/pier-sans", name: "Pier Sans" }
+      - { url: "https://pangrampangram.com/products/charlevoix-pro", name: "Charlevoix Pro" }
+      - { url: "https://pangrampangram.com/products/casa-stencil", name: "Casa Stencil" }
+      - { url: "https://pangrampangram.com/products/chronos-serif", name: "Chronos Serif" }
   - id: google-fonts
     name: Google Fonts
     by: Google
