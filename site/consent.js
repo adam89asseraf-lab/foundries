@@ -5,18 +5,19 @@
 (() => {
   const KEY = "fdx-consent";
   const css = `
-.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 14px 14px 18px;
+.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;display:flex;align-items:stretch;
   background:var(--tile,#f7f7f5);color:var(--ink,#121214);border:1px solid var(--ink,#121214);box-shadow:0 10px 30px rgba(0,0,0,.18);
   font:14px/1.4 var(--body,"Instrument Sans","Helvetica Neue",Arial,sans-serif)}
-.ck-bar p{margin:0;flex:1}
-.ck-bar .ck-btns{display:flex;gap:8px;flex:none}
-.ck-bar button{height:36px;border-radius:999px;border:1px solid var(--ink,#121214);background:transparent;color:inherit;padding:0 16px;font:600 14px/1 var(--body,"Instrument Sans",Arial,sans-serif);cursor:pointer;white-space:nowrap}
+.ck-bar p{margin:0;flex:1;padding:14px 18px;align-self:center}
+.ck-bar .ck-btns{display:flex;flex:none}
+.ck-bar button{min-width:112px;border:0;border-left:1px solid var(--ink,#121214);border-radius:0;background:transparent;color:inherit;padding:0 20px;font:600 14px/1 var(--body,"Instrument Sans",Arial,sans-serif);cursor:pointer;white-space:nowrap}
 .ck-bar button:hover{background:var(--ink,#121214);color:var(--paper,#ededea)}
-.ck-bar button:focus-visible,.ck-foot button:focus-visible{outline:2px solid var(--accent,#2b36e8);outline-offset:2px}
+.ck-bar button:focus-visible{outline:2px solid var(--accent,#2b36e8);outline-offset:-4px}
+.ck-foot button:focus-visible{outline:2px solid var(--accent,#2b36e8);outline-offset:2px}
 .ck-foot{text-align:center;padding:24px 16px 32px}
 .ck-foot button{background:none;border:0;padding:0;color:var(--muted,#6b6b72);font:12px/1 var(--mono,"DM Mono",ui-monospace,Menlo,monospace);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ck-foot button:hover{color:var(--ink,#121214)}
-@media (max-width:600px){.ck-bar{left:10px;right:10px;bottom:10px;flex-direction:column;align-items:stretch;gap:12px;padding:14px}.ck-bar .ck-btns button{flex:1}}`;
+@media (max-width:600px){.ck-bar{left:10px;right:10px;bottom:10px;flex-direction:column}.ck-bar p{padding:14px}.ck-bar .ck-btns{border-top:1px solid var(--ink,#121214)}.ck-bar .ck-btns button{flex:1;height:48px}.ck-bar .ck-btns button:first-child{border-left:0}}`;
   const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
 
   const save = v => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch (e) {} };
