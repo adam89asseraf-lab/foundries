@@ -1,0 +1,43 @@
+name: Find-by-image test
+# Feasibility test only: matches text pictures against the library's own specimens with
+# pretrained image models, and commits the scores to this branch. Never runs on main.
+on:
+  push:
+    branches: ['claude/project-thread-4yqzm5']
+    paths: ['experiments/find-by-image/*.py', 'experiments/find-by-image/pre_boxes.json', '.github/workflows/find-by-image.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers pillow numpy
+      - name: Build lines and queries
+        env:
+          FM_REPO: ${{ github.workspace }}
+          FM_OUT: /tmp/fm
+        run: |
+          mkdir -p /tmp/fm && cp experiments/find-by-image/pre_boxes.json /tmp/fm/
+          python experiments/find-by-image/prep.py "$FM_REPO" /tmp/fm
+          python experiments/find-by-image/queries.py
+      - name: Embed and match
+        env:
+          FM_REPO: ${{ github.workspace }}
+        run: python experiments/find-by-image/embed_generic.py /tmp/fm
+      - name: Commit results
+        run: |
+          mkdir -p experiments/find-by-image/results
+          cp /tmp/fm/res_*.json /tmp/fm/queries.json experiments/find-by-image/results/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add experiments/find-by-image/results
+          git commit -m "find-by-image: test results" || exit 0
+          git push

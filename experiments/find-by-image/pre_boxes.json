@@ -1,0 +1,596 @@
+{
+"antipixel--type-australsans": {
+"box": [
+79,
+207,
+1351,
+438
+],
+"skip": null
+},
+"antipixel--type-cumbre": {
+"box": [
+0,
+235,
+1600,
+730
+],
+"skip": null
+},
+"antipixel--type-escalope": {
+"box": [
+30,
+84,
+1556,
+446
+],
+"skip": null
+},
+"antipixel--type-leosler": {
+"box": [
+46,
+189,
+1308,
+601
+],
+"skip": null
+},
+"dinamo--bingo": {
+"box": [
+20,
+180,
+1580,
+320
+],
+"skip": null
+},
+"dinamo--bubblegum": {
+"box": [
+601,
+151,
+999,
+753
+],
+"skip": "pop-up covers the text"
+},
+"dinamo--connect": {
+"box": [
+40,
+120,
+780,
+220
+],
+"skip": null
+},
+"dinamo--daily": {
+"box": [
+601,
+151,
+999,
+753
+],
+"skip": "pop-up covers the text"
+},
+"dinamo--estragon": {
+"box": [
+601,
+151,
+999,
+753
+],
+"skip": "pop-up covers the text"
+},
+"dinamo--galapagos": {
+"box": [
+35,
+240,
+777,
+404
+],
+"skip": null
+},
+"dinamo--grow": {
+"box": [
+20,
+815,
+1580,
+1000
+],
+"skip": null
+},
+"dinamo--honeymoon": {
+"box": [
+93,
+309,
+1586,
+573
+],
+"skip": null
+},
+"dinamo--laica": {
+"box": [
+40,
+260,
+1580,
+650
+],
+"skip": null
+},
+"dinamo--marist": {
+"box": [
+19,
+246,
+1586,
+579
+],
+"skip": null
+},
+"dinamo--maxi": {
+"box": [
+324,
+191,
+1272,
+299
+],
+"skip": null
+},
+"dinamo--pareto": {
+"box": [
+20,
+220,
+1580,
+460
+],
+"skip": null
+},
+"dirtyline-studio--dx-archivar": {
+"box": [
+0,
+0,
+1600,
+968
+],
+"skip": "shop page with many fonts"
+},
+"dirtyline-studio--dx-burst": {
+"box": [
+0,
+556,
+1600,
+1000
+],
+"skip": "shop page with many fonts"
+},
+"dirtyline-studio--dx-hugoz": {
+"box": [
+0,
+0,
+1600,
+968
+],
+"skip": "shop page with many fonts"
+},
+"dirtyline-studio--dx-maru-bold-brush-display-font": {
+"box": [
+0,
+535,
+1600,
+1000
+],
+"skip": "shop page with many fonts"
+},
+"dirtyline-studio--dx-overun-dirtyline-studio": {
+"box": [
+0,
+0,
+1600,
+968
+],
+"skip": "shop page with many fonts"
+},
+"east-of-rome--auroc": {
+"box": [
+396,
+698,
+1204,
+855
+],
+"skip": null
+},
+"east-of-rome--based": {
+"box": [
+274,
+691,
+1329,
+975
+],
+"skip": null
+},
+"east-of-rome--columba": {
+"box": [
+276,
+755,
+1325,
+932
+],
+"skip": null
+},
+"east-of-rome--glotik": {
+"box": [
+239,
+565,
+1369,
+725
+],
+"skip": null
+},
+"east-of-rome--kalev": {
+"box": [
+241,
+749,
+1362,
+972
+],
+"skip": null
+},
+"east-of-rome--mansa": {
+"box": [
+276,
+713,
+1329,
+925
+],
+"skip": "Arabic sample"
+},
+"east-of-rome--menhir": {
+"box": [
+385,
+744,
+1220,
+955
+],
+"skip": null
+},
+"east-of-rome--narwa": {
+"box": [
+205,
+584,
+1411,
+731
+],
+"skip": null
+},
+"east-of-rome--relic": {
+"box": [
+297,
+559,
+1304,
+720
+],
+"skip": null
+},
+"east-of-rome--scooch": {
+"box": [
+264,
+172,
+1336,
+338
+],
+"skip": null
+},
+"east-of-rome--tusker-pro": {
+"box": [
+347,
+693,
+1249,
+855
+],
+"skip": null
+},
+"ezer-type-house--palastina": {
+"box": [
+454,
+401,
+1149,
+711
+],
+"skip": null
+},
+"fontef--lyon-hlar": {
+"box": [
+344,
+277,
+1250,
+484
+],
+"skip": null
+},
+"fontef--xylograf": {
+"box": [
+0,
+78,
+1600,
+980
+],
+"skip": null
+},
+"nan--nan-superx": {
+"box": [
+185,
+201,
+1517,
+1000
+],
+"skip": "Arabic sample"
+},
+"nan--nan-superx-serif": {
+"box": [
+162,
+195,
+1515,
+1000
+],
+"skip": "Arabic sample"
+},
+"pyte-foundry--anamorphe": {
+"box": [
+144,
+809,
+1456,
+1000
+],
+"skip": "barcode-like art, no readable letters"
+},
+"pyte-foundry--compagnie": {
+"box": [
+140,
+672,
+420,
+760
+],
+"skip": null
+},
+"pyte-foundry--kinckq": {
+"box": [
+255,
+733,
+1345,
+1000
+],
+"skip": "historical artwork"
+},
+"pyte-foundry--manoeuvre": {
+"box": [
+144,
+425,
+819,
+481
+],
+"skip": "arrows only"
+},
+"pyte-foundry--pyte-legacy": {
+"box": [
+145,
+432,
+916,
+483
+],
+"skip": "tiny feature samples"
+},
+"pyte-foundry--shandy": {
+"box": [
+140,
+152,
+560,
+232
+],
+"skip": null
+},
+"pyte-foundry--triptych": {
+"box": [
+140,
+160,
+320,
+232
+],
+"skip": null
+},
+"rag-design--klops": {
+"box": [
+0,
+463,
+1600,
+1000
+],
+"skip": null
+},
+"rag-design--marom-poster": {
+"box": [
+353,
+135,
+1247,
+659
+],
+"skip": null
+},
+"rag-design--rag-dosto-hb": {
+"box": [
+0,
+629,
+1600,
+1000
+],
+"skip": null
+},
+"rag-design--rag-marom-hb": {
+"box": [
+0,
+614,
+1600,
+1000
+],
+"skip": null
+},
+"schick-toikka--apris": {
+"box": [
+560,
+400,
+1040,
+450
+],
+"skip": null
+},
+"schick-toikka--chap": {
+"box": [
+600,
+262,
+1000,
+320
+],
+"skip": null
+},
+"schick-toikka--claim": {
+"box": [
+220,
+646,
+1400,
+700
+],
+"skip": null
+},
+"schick-toikka--dia": {
+"box": [
+580,
+328,
+1020,
+424
+],
+"skip": null
+},
+"schick-toikka--edict": {
+"box": [
+440,
+328,
+1160,
+480
+],
+"skip": null
+},
+"schick-toikka--krana-fat": {
+"box": [
+200,
+520,
+1400,
+728
+],
+"skip": null
+},
+"schick-toikka--lyyra": {
+"box": [
+431,
+324,
+1181,
+416
+],
+"skip": null
+},
+"schick-toikka--noe": {
+"box": [
+400,
+640,
+1200,
+820
+],
+"skip": null
+},
+"schick-toikka--saol": {
+"box": [
+240,
+380,
+1360,
+560
+],
+"skip": null
+},
+"schick-toikka--scto-grotesk": {
+"box": [
+196,
+317,
+1407,
+437
+],
+"skip": null
+},
+"schick-toikka--spot": {
+"box": [
+323,
+244,
+1278,
+384
+],
+"skip": null
+},
+"schick-toikka--trio-grotesk": {
+"box": [
+320,
+208,
+1280,
+288
+],
+"skip": null
+},
+"spoke--banto": {
+"box": [
+80,
+240,
+420,
+328
+],
+"skip": null
+},
+"spoke--ompu": {
+"box": [
+182,
+765,
+1419,
+946
+],
+"skip": null
+},
+"spoke--saiga": {
+"box": [
+80,
+220,
+310,
+300
+],
+"skip": null
+},
+"spoke--trevor": {
+"box": [
+90,
+762,
+1476,
+926
+],
+"skip": null
+},
+"spoke--vieno": {
+"box": [
+81,
+232,
+393,
+317
+],
+"skip": null
+},
+"spoke--vokal": {
+"box": [
+88,
+674,
+1464,
+875
+],
+"skip": null
+}
+}
