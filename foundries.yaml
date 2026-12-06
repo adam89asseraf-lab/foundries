@@ -1207,6 +1207,11 @@ foundries:
     catalogUrl: https://www.typejockeys.com/en/fonts
     # The fonts page also links custom projects (/en/project/…), which aren't for sale.
     fontLinkPattern: "/en/font/[^/?#]+$"
+    fonts:
+      antonia: { category: Serif }
+      arnika: { category: Sans }
+      henriette: { category: Serif }
+      ingeborg: { category: Serif }
   - id: pangram-pangram
     name: Pangram Pangram
     url: https://pangrampangram.com/
@@ -1279,6 +1284,17 @@ foundries:
       - { url: "https://pangrampangram.com/products/charlevoix-pro", name: "Charlevoix Pro" }
       - { url: "https://pangrampangram.com/products/casa-stencil", name: "Casa Stencil" }
       - { url: "https://pangrampangram.com/products/chronos-serif", name: "Chronos Serif" }
+    fonts:
+      air: { category: Sans }
+      altera: { category: Sans }
+      bitmap-fonts: { category: Display }
+      fraktion: { category: Sans }
+      frama: { category: Sans }
+      kyoto: { category: Serif }
+      model: { category: Sans }
+      neue-machina-collection: { category: Sans }
+      nikkei: { category: Sans }
+      watch: { category: Sans }
   - id: google-fonts
     name: Google Fonts
     by: Google
