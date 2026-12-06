@@ -33,9 +33,10 @@ jobs:
           FM_REPO: ${{ github.workspace }}
         run: python experiments/find-by-image/embed_generic.py /tmp/fm
       - name: Commit results
+        if: always()
         run: |
           mkdir -p experiments/find-by-image/results
-          cp /tmp/fm/res_*.json /tmp/fm/queries.json experiments/find-by-image/results/
+          cp /tmp/fm/res_*.json /tmp/fm/queries.json experiments/find-by-image/results/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add experiments/find-by-image/results

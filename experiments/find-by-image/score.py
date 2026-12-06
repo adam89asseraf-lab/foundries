@@ -18,12 +18,13 @@ def run(lib_npz, q_npz, queries, ids, topk=10):
     is_held = np.array([(fid_of[f], k) in held for f, k in zip(fidx, lkey)])
     masks = {'A': ~is_small, 'D': ~is_small, 'B': ~is_small & ~is_held, 'C': np.ones(len(E), bool)}
     qe_all, qrow = Qz['emb'].astype(np.float32), Qz['q']
+    qkeys = sorted(set(qrow.tolist()))
     res = {}
     for q in queries:
-        sel = qrow == q['q']
-        if not sel.any(): continue
         m = masks[q['test'][0]]
-        sc = font_scores(qe_all[sel], E[m], fidx[m], len(ids))
+        keys = [k for k in qkeys if k == q['q'] or k.startswith(q['q'] + '@')]
+        if not keys: continue
+        sc = np.max([font_scores(qe_all[qrow == k], E[m], fidx[m], len(ids)) for k in keys], 0)
         top = np.argsort(-sc)[:topk]
         res[q['q']] = [[ids[i], round(float(sc[i]), 4)] for i in top]
     return res

@@ -2,7 +2,7 @@
 import json, os, sys, time, numpy as np, torch
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
-from tiles import line_tiles
+from tiles import line_tiles, scaled_line, SCALES
 from lines import query_line
 from score import run
 from transformers import AutoModel, AutoImageProcessor, CLIPModel, CLIPProcessor
@@ -38,8 +38,10 @@ np.savez(f'{OUT}/dino_lib.npz', emb=dino_tiles(T), font=np.array(F), line=np.arr
 print('lib done', int(time.time() - t0), flush=True)
 T, R = [], []
 for q in Q:
-    for t in line_tiles(query_line(Image.open(f'{OUT}/q/{q["q"]}.png'))):
-        T.append(t); R.append(q['q'])
+    ln = query_line(Image.open(f'{OUT}/q/{q["q"]}.png'))
+    for s in (SCALES if q['test'] == 'C_banner' else (1.0,)):
+        for t in line_tiles(scaled_line(ln, s)):
+            T.append(t); R.append(f'{q["q"]}@{s}')
 np.savez(f'{OUT}/dino_q.npz', emb=dino_tiles(T), q=np.array(R))
 json.dump(run(f'{OUT}/dino_lib.npz', f'{OUT}/dino_q.npz', Q, ids), open(f'{OUT}/res_dino_tiles.json', 'w'))
 print('dino tiles done', int(time.time() - t0), flush=True)
@@ -52,7 +54,7 @@ def raw(model, imgs):
         for i in range(0, len(imgs), 64):
             b = [im.convert('RGB') for im in imgs[i:i+64]]
             if model == 'clip':
-                e = clip.get_image_features(**cproc(images=b, return_tensors='pt'))
+                o = clip.vision_model(pixel_values=cproc(images=b, return_tensors='pt')['pixel_values']); e = clip.visual_projection(o.pooler_output)
             else:
                 o = dino(**dproc(images=b, return_tensors='pt')).last_hidden_state; e = torch.cat([o[:, 0], o[:, 1:].mean(1)], 1)
             out.append(torch.nn.functional.normalize(e, dim=1).numpy())
