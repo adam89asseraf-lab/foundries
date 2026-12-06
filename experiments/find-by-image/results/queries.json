@@ -1,0 +1,4664 @@
+[
+{
+"q": "C_banner__antipixel--type-australsans",
+"font": "antipixel--type-australsans",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__antipixel--type-cumbre",
+"font": "antipixel--type-cumbre",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__antipixel--type-escalope",
+"font": "antipixel--type-escalope",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__antipixel--type-leosler",
+"font": "antipixel--type-leosler",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--bingo",
+"font": "dinamo--bingo",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--bubblegum",
+"font": "dinamo--bubblegum",
+"test": "C_banner",
+"skip": "pop-up covers the text",
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--connect",
+"font": "dinamo--connect",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--daily",
+"font": "dinamo--daily",
+"test": "C_banner",
+"skip": "pop-up covers the text",
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--estragon",
+"font": "dinamo--estragon",
+"test": "C_banner",
+"skip": "pop-up covers the text",
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--galapagos",
+"font": "dinamo--galapagos",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--grow",
+"font": "dinamo--grow",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--honeymoon",
+"font": "dinamo--honeymoon",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--laica",
+"font": "dinamo--laica",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--marist",
+"font": "dinamo--marist",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--maxi",
+"font": "dinamo--maxi",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dinamo--pareto",
+"font": "dinamo--pareto",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__dirtyline-studio--dx-archivar",
+"font": "dirtyline-studio--dx-archivar",
+"test": "C_banner",
+"skip": "shop page with many fonts",
+"inlib": true
+},
+{
+"q": "C_banner__dirtyline-studio--dx-burst",
+"font": "dirtyline-studio--dx-burst",
+"test": "C_banner",
+"skip": "shop page with many fonts",
+"inlib": true
+},
+{
+"q": "C_banner__dirtyline-studio--dx-hugoz",
+"font": "dirtyline-studio--dx-hugoz",
+"test": "C_banner",
+"skip": "shop page with many fonts",
+"inlib": true
+},
+{
+"q": "C_banner__dirtyline-studio--dx-maru-bold-brush-display-font",
+"font": "dirtyline-studio--dx-maru-bold-brush-display-font",
+"test": "C_banner",
+"skip": "shop page with many fonts",
+"inlib": true
+},
+{
+"q": "C_banner__dirtyline-studio--dx-overun-dirtyline-studio",
+"font": "dirtyline-studio--dx-overun-dirtyline-studio",
+"test": "C_banner",
+"skip": "shop page with many fonts",
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--auroc",
+"font": "east-of-rome--auroc",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--based",
+"font": "east-of-rome--based",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--columba",
+"font": "east-of-rome--columba",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--glotik",
+"font": "east-of-rome--glotik",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--kalev",
+"font": "east-of-rome--kalev",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--mansa",
+"font": "east-of-rome--mansa",
+"test": "C_banner",
+"skip": "Arabic sample",
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--menhir",
+"font": "east-of-rome--menhir",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--narwa",
+"font": "east-of-rome--narwa",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--relic",
+"font": "east-of-rome--relic",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--scooch",
+"font": "east-of-rome--scooch",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__east-of-rome--tusker-pro",
+"font": "east-of-rome--tusker-pro",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__ezer-type-house--palastina",
+"font": "ezer-type-house--palastina",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__fontef--lyon-hlar",
+"font": "fontef--lyon-hlar",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__fontef--xylograf",
+"font": "fontef--xylograf",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__nan--nan-superx",
+"font": "nan--nan-superx",
+"test": "C_banner",
+"skip": "Arabic sample",
+"inlib": true
+},
+{
+"q": "C_banner__nan--nan-superx-serif",
+"font": "nan--nan-superx-serif",
+"test": "C_banner",
+"skip": "Arabic sample",
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--anamorphe",
+"font": "pyte-foundry--anamorphe",
+"test": "C_banner",
+"skip": "barcode-like art, no readable letters",
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--compagnie",
+"font": "pyte-foundry--compagnie",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--kinckq",
+"font": "pyte-foundry--kinckq",
+"test": "C_banner",
+"skip": "historical artwork",
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--manoeuvre",
+"font": "pyte-foundry--manoeuvre",
+"test": "C_banner",
+"skip": "arrows only",
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--pyte-legacy",
+"font": "pyte-foundry--pyte-legacy",
+"test": "C_banner",
+"skip": "tiny feature samples",
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--shandy",
+"font": "pyte-foundry--shandy",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__pyte-foundry--triptych",
+"font": "pyte-foundry--triptych",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__rag-design--klops",
+"font": "rag-design--klops",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__rag-design--marom-poster",
+"font": "rag-design--marom-poster",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__rag-design--rag-dosto-hb",
+"font": "rag-design--rag-dosto-hb",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__rag-design--rag-marom-hb",
+"font": "rag-design--rag-marom-hb",
+"test": "C_banner",
+"skip": null,
+"inlib": false
+},
+{
+"q": "C_banner__schick-toikka--apris",
+"font": "schick-toikka--apris",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--chap",
+"font": "schick-toikka--chap",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--claim",
+"font": "schick-toikka--claim",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--dia",
+"font": "schick-toikka--dia",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--edict",
+"font": "schick-toikka--edict",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--krana-fat",
+"font": "schick-toikka--krana-fat",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--lyyra",
+"font": "schick-toikka--lyyra",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--noe",
+"font": "schick-toikka--noe",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--saol",
+"font": "schick-toikka--saol",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--scto-grotesk",
+"font": "schick-toikka--scto-grotesk",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--spot",
+"font": "schick-toikka--spot",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__schick-toikka--trio-grotesk",
+"font": "schick-toikka--trio-grotesk",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--banto",
+"font": "spoke--banto",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--ompu",
+"font": "spoke--ompu",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--saiga",
+"font": "spoke--saiga",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--trevor",
+"font": "spoke--trevor",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--vieno",
+"font": "spoke--vieno",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "C_banner__spoke--vokal",
+"font": "spoke--vokal",
+"test": "C_banner",
+"skip": null,
+"inlib": true
+},
+{
+"q": "A_small__lineto--champion-sans-cond",
+"font": "lineto--champion-sans-cond",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--isotonic",
+"font": "emtype--isotonic",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--degular",
+"font": "oh-no--degular",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--burough",
+"font": "brandon-nickerson-shop--burough",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--melon",
+"font": "brandon-nickerson-shop--melon",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--onweer-display",
+"font": "type-today--onweer-display",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--supersized",
+"font": "brandon-nickerson-shop--supersized",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-rage-quik",
+"font": "nan--nan-rage-quik",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--dunk",
+"font": "brandon-nickerson-shop--dunk",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--random",
+"font": "the-designers--random",
+"test": "A_small"
+},
+{
+"q": "A_small__general-type-studio--senes",
+"font": "general-type-studio--senes",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-slabby-bold",
+"font": "brandon-nickerson-shop--bn-slabby-bold",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--roam",
+"font": "brandon-nickerson-shop--roam",
+"test": "A_small"
+},
+{
+"q": "A_small__pyte-foundry--kinckq",
+"font": "pyte-foundry--kinckq",
+"test": "A_small"
+},
+{
+"q": "A_small__optimo--reply",
+"font": "optimo--reply",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--lazzars",
+"font": "brandon-nickerson-shop--lazzars",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--libre-franklin",
+"font": "google-fonts--libre-franklin",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--sailor",
+"font": "brandon-nickerson-shop--sailor",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--armin-grotesk",
+"font": "w-type-foundry--armin-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__pizza-typefaces--casamira",
+"font": "pizza-typefaces--casamira",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--eludingcutoff",
+"font": "brandon-nickerson-shop--eludingcutoff",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--kappa-v2",
+"font": "w-type-foundry--kappa-v2",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--pelikan",
+"font": "dinamo--pelikan",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--anybody",
+"font": "google-fonts--anybody",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--giantsans",
+"font": "brandon-nickerson-shop--giantsans",
+"test": "A_small"
+},
+{
+"q": "A_small__weltkern--burns",
+"font": "weltkern--burns",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--hobeaux",
+"font": "oh-no--hobeaux",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--cathedral",
+"font": "brandon-nickerson-shop--cathedral",
+"test": "A_small"
+},
+{
+"q": "A_small__good-type-foundry--plakat",
+"font": "good-type-foundry--plakat",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--brownstone",
+"font": "brandon-nickerson-shop--brownstone",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--collab-type",
+"font": "w-type-foundry--collab-type",
+"test": "A_small"
+},
+{
+"q": "A_small__dirtyline-studio--neue-metana-font-family",
+"font": "dirtyline-studio--neue-metana-font-family",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--founders-grotesk-text",
+"font": "klim--founders-grotesk-text",
+"test": "A_small"
+},
+{
+"q": "A_small__optimo--signa-set",
+"font": "optimo--signa-set",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--ciutadella-slab",
+"font": "emtype--ciutadella-slab",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--onweer-poster",
+"font": "type-today--onweer-poster",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--gravity",
+"font": "dinamo--gravity",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--saes-grotesk",
+"font": "w-type-foundry--saes-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__lift--ace",
+"font": "lift--ace",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--gardenia",
+"font": "w-type-foundry--gardenia",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--karma",
+"font": "fontshare--karma",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--aeonik-fono",
+"font": "cotype--aeonik-fono",
+"test": "A_small"
+},
+{
+"q": "A_small__yep-type-foundry--unifora-semiexpanded",
+"font": "yep-type-foundry--unifora-semiexpanded",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--quicksand",
+"font": "fontshare--quicksand",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-weiss",
+"font": "nan--nan-weiss",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--wispy",
+"font": "brandon-nickerson-shop--wispy",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--rooftop-wide",
+"font": "type-today--rooftop-wide",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--grimer",
+"font": "brandon-nickerson-shop--grimer",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--human-max",
+"font": "w-type-foundry--human-max",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--equipt",
+"font": "brandon-nickerson-shop--equipt",
+"test": "A_small"
+},
+{
+"q": "A_small__frost--calhern-condensed",
+"font": "frost--calhern-condensed",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--berna",
+"font": "the-designers--berna",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--gregory-variable",
+"font": "type-today--gregory-variable",
+"test": "A_small"
+},
+{
+"q": "A_small__pizza-typefaces--mobilo",
+"font": "pizza-typefaces--mobilo",
+"test": "A_small"
+},
+{
+"q": "A_small__lift--raim",
+"font": "lift--raim",
+"test": "A_small"
+},
+{
+"q": "A_small__studio-few--voyager",
+"font": "studio-few--voyager",
+"test": "A_small"
+},
+{
+"q": "A_small__silverstag--citrus-shore-handwritten-marker-font",
+"font": "silverstag--citrus-shore-handwritten-marker-font",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-holo-gigawide-ultra",
+"font": "nan--nan-holo-gigawide-ultra",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--soehne-schmal",
+"font": "klim--soehne-schmal",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--radio-canada-big",
+"font": "google-fonts--radio-canada-big",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--hind",
+"font": "fontshare--hind",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--nunito",
+"font": "google-fonts--nunito",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--rascal",
+"font": "brandon-nickerson-shop--rascal",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--urbani",
+"font": "w-type-foundry--urbani",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--tiempos-fine",
+"font": "klim--tiempos-fine",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--fluxtype-display-normal",
+"font": "type-today--fluxtype-display-normal",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--averta-standard",
+"font": "the-designers--averta-standard",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--simple",
+"font": "lineto--simple",
+"test": "A_small"
+},
+{
+"q": "A_small__schick-toikka--edict",
+"font": "schick-toikka--edict",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--financier-display",
+"font": "klim--financier-display",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--miesha",
+"font": "brandon-nickerson-shop--miesha",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--super",
+"font": "the-designers--super",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--alpino",
+"font": "fontshare--alpino",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--riforma",
+"font": "lineto--riforma",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--periodico",
+"font": "emtype--periodico",
+"test": "A_small"
+},
+{
+"q": "A_small__swiss-typefaces--krsna",
+"font": "swiss-typefaces--krsna",
+"test": "A_small"
+},
+{
+"q": "A_small__optimo--tiny-gothic",
+"font": "optimo--tiny-gothic",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bnhelix",
+"font": "brandon-nickerson-shop--bnhelix",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--nektar",
+"font": "brandon-nickerson-shop--nektar",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--fansan",
+"font": "w-type-foundry--fansan",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--stgo-typo",
+"font": "w-type-foundry--stgo-typo",
+"test": "A_small"
+},
+{
+"q": "A_small__lift--parade",
+"font": "lift--parade",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--prisma-text",
+"font": "lineto--prisma-text",
+"test": "A_small"
+},
+{
+"q": "A_small__matter-of-sorts--quadrant",
+"font": "matter-of-sorts--quadrant",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--bisel",
+"font": "the-designers--bisel",
+"test": "A_small"
+},
+{
+"q": "A_small__yep-type-foundry--unifora",
+"font": "yep-type-foundry--unifora",
+"test": "A_small"
+},
+{
+"q": "A_small__sm-foundry--reformat-b",
+"font": "sm-foundry--reformat-b",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--kinky",
+"font": "brandon-nickerson-shop--kinky",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--squire",
+"font": "brandon-nickerson-shop--squire",
+"test": "A_small"
+},
+{
+"q": "A_small__grilli--gt-standard",
+"font": "grilli--gt-standard",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--katarine",
+"font": "suitcase-type--katarine",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--hillman",
+"font": "brandon-nickerson-shop--hillman",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--gallant",
+"font": "brandon-nickerson-shop--gallant",
+"test": "A_small"
+},
+{
+"q": "A_small__lift--bouuuuuh",
+"font": "lift--bouuuuuh",
+"test": "A_small"
+},
+{
+"q": "A_small__weltkern--everett-mono",
+"font": "weltkern--everett-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__rosetta--nassimlatin",
+"font": "rosetta--nassimlatin",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--die-grotesk",
+"font": "klim--die-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__nouvelle-noire--knit-grotesk",
+"font": "nouvelle-noire--knit-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--unica77",
+"font": "lineto--unica77",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--blacklettra",
+"font": "brandon-nickerson-shop--blacklettra",
+"test": "A_small"
+},
+{
+"q": "A_small__spoke--vieno",
+"font": "spoke--vieno",
+"test": "A_small"
+},
+{
+"q": "A_small__mckl--owners-text",
+"font": "mckl--owners-text",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--be-vietnam-pro",
+"font": "fontshare--be-vietnam-pro",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--ginto",
+"font": "dinamo--ginto",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--atiza-text",
+"font": "the-designers--atiza-text",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--eluding",
+"font": "brandon-nickerson-shop--eluding",
+"test": "A_small"
+},
+{
+"q": "A_small__good-type-foundry--goodsans",
+"font": "good-type-foundry--goodsans",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--feijoa",
+"font": "klim--feijoa",
+"test": "A_small"
+},
+{
+"q": "A_small__dirtyline-studio--dx-archivar",
+"font": "dirtyline-studio--dx-archivar",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--quicksand",
+"font": "google-fonts--quicksand",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--montreuil",
+"font": "oh-no--montreuil",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--blazeface",
+"font": "oh-no--blazeface",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--queen",
+"font": "brandon-nickerson-shop--queen",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--array",
+"font": "fontshare--array",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--yumex",
+"font": "oh-no--yumex",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--yuni-grotesque",
+"font": "type-today--yuni-grotesque",
+"test": "A_small"
+},
+{
+"q": "A_small__groteskly-yours--strekka",
+"font": "groteskly-yours--strekka",
+"test": "A_small"
+},
+{
+"q": "A_small__east-of-rome--tusker-pro",
+"font": "east-of-rome--tusker-pro",
+"test": "A_small"
+},
+{
+"q": "A_small__pizza-typefaces--wasa",
+"font": "pizza-typefaces--wasa",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--zhivov",
+"font": "type-today--zhivov",
+"test": "A_small"
+},
+{
+"q": "A_small__interval--englisch",
+"font": "interval--englisch",
+"test": "A_small"
+},
+{
+"q": "A_small__optimo--programme",
+"font": "optimo--programme",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-druid",
+"font": "nan--nan-druid",
+"test": "A_small"
+},
+{
+"q": "A_small__nouvelle-noire--a-abf-petit",
+"font": "nouvelle-noire--a-abf-petit",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--familjen-grotesk",
+"font": "google-fonts--familjen-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--majorant",
+"font": "emtype--majorant",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--reebox",
+"font": "brandon-nickerson-shop--reebox",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--erode",
+"font": "fontshare--erode",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--funnel-display",
+"font": "google-fonts--funnel-display",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--geist",
+"font": "google-fonts--geist",
+"test": "A_small"
+},
+{
+"q": "A_small__blast-foundry--big-issue",
+"font": "blast-foundry--big-issue",
+"test": "A_small"
+},
+{
+"q": "A_small__superior--final",
+"font": "superior--final",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--montserrat",
+"font": "fontshare--montserrat",
+"test": "A_small"
+},
+{
+"q": "A_small__gradient--revetra",
+"font": "gradient--revetra",
+"test": "A_small"
+},
+{
+"q": "A_small__interval--sugarswift",
+"font": "interval--sugarswift",
+"test": "A_small"
+},
+{
+"q": "A_small__antipixel--type-australsans",
+"font": "antipixel--type-australsans",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--dixplay",
+"font": "emtype--dixplay",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--oceanic-grotesk-compact",
+"font": "type-today--oceanic-grotesk-compact",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-superx",
+"font": "nan--nan-superx",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--konstanz",
+"font": "w-type-foundry--konstanz",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--blankenhorn",
+"font": "lineto--blankenhorn",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--rom",
+"font": "dinamo--rom",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--algorytm",
+"font": "type-today--algorytm",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--cyther",
+"font": "brandon-nickerson-shop--cyther",
+"test": "A_small"
+},
+{
+"q": "A_small__sm-foundry--solaris",
+"font": "sm-foundry--solaris",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--fuse",
+"font": "w-type-foundry--fuse",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--casual",
+"font": "oh-no--casual",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--obviously",
+"font": "oh-no--obviously",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--regrets",
+"font": "oh-no--regrets",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--covik",
+"font": "oh-no--covik",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--aeonik-mono",
+"font": "cotype--aeonik-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--tabac-micro",
+"font": "suitcase-type--tabac-micro",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--swear",
+"font": "oh-no--swear",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--giggle",
+"font": "brandon-nickerson-shop--giggle",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--rosaline",
+"font": "fontshare--rosaline",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--kendall",
+"font": "brandon-nickerson-shop--kendall",
+"test": "A_small"
+},
+{
+"q": "A_small__frost--scenik",
+"font": "frost--scenik",
+"test": "A_small"
+},
+{
+"q": "A_small__rosetta--areklatin",
+"font": "rosetta--areklatin",
+"test": "A_small"
+},
+{
+"q": "A_small__extraset--rebond-alte",
+"font": "extraset--rebond-alte",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--rm-neue",
+"font": "cotype--rm-neue",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--cringeserif",
+"font": "brandon-nickerson-shop--cringeserif",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--aeonik-condensed",
+"font": "cotype--aeonik-condensed",
+"test": "A_small"
+},
+{
+"q": "A_small__almarena--almarena-neue-typeface",
+"font": "almarena--almarena-neue-typeface",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--likan",
+"font": "w-type-foundry--likan",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--onweer-display-comp",
+"font": "type-today--onweer-display-comp",
+"test": "A_small"
+},
+{
+"q": "A_small__commercial--schenk",
+"font": "commercial--schenk",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-metrify",
+"font": "nan--nan-metrify",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-carrol-st",
+"font": "brandon-nickerson-shop--bn-carrol-st",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--lemonz",
+"font": "brandon-nickerson-shop--lemonz",
+"test": "A_small"
+},
+{
+"q": "A_small__frost--polar",
+"font": "frost--polar",
+"test": "A_small"
+},
+{
+"q": "A_small__newglyph--swissposters",
+"font": "newglyph--swissposters",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--geogrotesque-slab",
+"font": "emtype--geogrotesque-slab",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--rubik-mono-one",
+"font": "google-fonts--rubik-mono-one",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--unica77-mono",
+"font": "lineto--unica77-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-rage-beau",
+"font": "nan--nan-rage-beau",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--kulturista",
+"font": "suitcase-type--kulturista",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--otto",
+"font": "dinamo--otto",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--diatype-rounded",
+"font": "dinamo--diatype-rounded",
+"test": "A_small"
+},
+{
+"q": "A_small__swiss-typefaces--euclid-stencil",
+"font": "swiss-typefaces--euclid-stencil",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--atrament",
+"font": "suitcase-type--atrament",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--tabac-big-glam",
+"font": "suitcase-type--tabac-big-glam",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--yolo-display",
+"font": "suitcase-type--yolo-display",
+"test": "A_small"
+},
+{
+"q": "A_small__lift--kaio",
+"font": "lift--kaio",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--riptide",
+"font": "brandon-nickerson-shop--riptide",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--riforma-mono",
+"font": "lineto--riforma-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__grilli--gt-cinetype",
+"font": "grilli--gt-cinetype",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--purista-mono",
+"font": "suitcase-type--purista-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__extraset--peak",
+"font": "extraset--peak",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--algorytm-flip",
+"font": "type-today--algorytm-flip",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--blink",
+"font": "brandon-nickerson-shop--blink",
+"test": "A_small"
+},
+{
+"q": "A_small__frost--calhern",
+"font": "frost--calhern",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--fluxtype-title-petite",
+"font": "type-today--fluxtype-title-petite",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--geogrotesque",
+"font": "emtype--geogrotesque",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--onweer-variable",
+"font": "type-today--onweer-variable",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-chubb",
+"font": "brandon-nickerson-shop--bn-chubb",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--soehne",
+"font": "klim--soehne",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--sammy",
+"font": "brandon-nickerson-shop--sammy",
+"test": "A_small"
+},
+{
+"q": "A_small__gradient--neusans",
+"font": "gradient--neusans",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--bering-stencil",
+"font": "type-today--bering-stencil",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-rage-soft",
+"font": "nan--nan-rage-soft",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--author",
+"font": "fontshare--author",
+"test": "A_small"
+},
+{
+"q": "A_small__mckl--redaction",
+"font": "mckl--redaction",
+"test": "A_small"
+},
+{
+"q": "A_small__good-type-foundry--tekno",
+"font": "good-type-foundry--tekno",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--nekst-mono",
+"font": "type-today--nekst-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--onweer-poster-cond",
+"font": "type-today--onweer-poster-cond",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--gatefold",
+"font": "the-designers--gatefold",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--geigy-mono",
+"font": "lineto--geigy-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--spline-sans",
+"font": "fontshare--spline-sans",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--kanit",
+"font": "google-fonts--kanit",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--bricolage-grotesque",
+"font": "google-fonts--bricolage-grotesque",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--telma",
+"font": "fontshare--telma",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--algorytm-sport",
+"font": "type-today--algorytm-sport",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--acai",
+"font": "the-designers--acai",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-hamburg-hand-1",
+"font": "brandon-nickerson-shop--bn-hamburg-hand-1",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-elephant-gothic",
+"font": "brandon-nickerson-shop--bn-elephant-gothic",
+"test": "A_small"
+},
+{
+"q": "A_small__interval--oceanic-gothic",
+"font": "interval--oceanic-gothic",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--icona-serif",
+"font": "suitcase-type--icona-serif",
+"test": "A_small"
+},
+{
+"q": "A_small__gradient--gosh",
+"font": "gradient--gosh",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--sharpie",
+"font": "fontshare--sharpie",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--sonora",
+"font": "lineto--sonora",
+"test": "A_small"
+},
+{
+"q": "A_small__schick-toikka--apris",
+"font": "schick-toikka--apris",
+"test": "A_small"
+},
+{
+"q": "A_small__matter-of-sorts--cassette",
+"font": "matter-of-sorts--cassette",
+"test": "A_small"
+},
+{
+"q": "A_small__nan--nan-rage-family",
+"font": "nan--nan-rage-family",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--pooly",
+"font": "brandon-nickerson-shop--pooly",
+"test": "A_small"
+},
+{
+"q": "A_small__good-type-foundry--opposit",
+"font": "good-type-foundry--opposit",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--eroticon",
+"font": "suitcase-type--eroticon",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--supreme",
+"font": "fontshare--supreme",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--moderne",
+"font": "lineto--moderne",
+"test": "A_small"
+},
+{
+"q": "A_small__formerly-known--sinvoll",
+"font": "formerly-known--sinvoll",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--urban-grotesk",
+"font": "suitcase-type--urban-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__almarena--valmy-condensed-typeface",
+"font": "almarena--valmy-condensed-typeface",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--sandwich",
+"font": "suitcase-type--sandwich",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--sinaloa",
+"font": "lineto--sinaloa",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--rigidlyalt",
+"font": "brandon-nickerson-shop--rigidlyalt",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--laica",
+"font": "dinamo--laica",
+"test": "A_small"
+},
+{
+"q": "A_small__nouvelle-noire--pivot-grotesk",
+"font": "nouvelle-noire--pivot-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--teko",
+"font": "fontshare--teko",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--purista",
+"font": "suitcase-type--purista",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--gambarino",
+"font": "fontshare--gambarino",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--home",
+"font": "lineto--home",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--rockhill-sans",
+"font": "brandon-nickerson-shop--rockhill-sans",
+"test": "A_small"
+},
+{
+"q": "A_small__oh-no--fatface",
+"font": "oh-no--fatface",
+"test": "A_small"
+},
+{
+"q": "A_small__studio-few--apex",
+"font": "studio-few--apex",
+"test": "A_small"
+},
+{
+"q": "A_small__extraset--face",
+"font": "extraset--face",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--bespoke-stencil",
+"font": "fontshare--bespoke-stencil",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--solar",
+"font": "dinamo--solar",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--bn-cringe-sans",
+"font": "brandon-nickerson-shop--bn-cringe-sans",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--eternia",
+"font": "emtype--eternia",
+"test": "A_small"
+},
+{
+"q": "A_small__extraset--es-klarheit-grotesk-paneuro",
+"font": "extraset--es-klarheit-grotesk-paneuro",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--taler",
+"font": "type-today--taler",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--struve",
+"font": "type-today--struve",
+"test": "A_small"
+},
+{
+"q": "A_small__dirtyline-studio--dx-maru-bold-brush-display-font",
+"font": "dirtyline-studio--dx-maru-bold-brush-display-font",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--axel",
+"font": "brandon-nickerson-shop--axel",
+"test": "A_small"
+},
+{
+"q": "A_small__blast-foundry--granblue",
+"font": "blast-foundry--granblue",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--aeonik-extended",
+"font": "cotype--aeonik-extended",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--fluxtype-text-petite",
+"font": "type-today--fluxtype-text-petite",
+"test": "A_small"
+},
+{
+"q": "A_small__edito--sirca",
+"font": "edito--sirca",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--space-grotesk",
+"font": "fontshare--space-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__frost--system-mono",
+"font": "frost--system-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__google-fonts--roboto-slab",
+"font": "google-fonts--roboto-slab",
+"test": "A_small"
+},
+{
+"q": "A_small__general-type-studio--general-grotesque",
+"font": "general-type-studio--general-grotesque",
+"test": "A_small"
+},
+{
+"q": "A_small__klim--maelstrom-sans",
+"font": "klim--maelstrom-sans",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--fran",
+"font": "the-designers--fran",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--courier-sans-mono",
+"font": "lineto--courier-sans-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__gradient--kokoro",
+"font": "gradient--kokoro",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--repose",
+"font": "type-today--repose",
+"test": "A_small"
+},
+{
+"q": "A_small__mckl--gear",
+"font": "mckl--gear",
+"test": "A_small"
+},
+{
+"q": "A_small__sociotype--gestura",
+"font": "sociotype--gestura",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--algorytm-mono",
+"font": "type-today--algorytm-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__optimo--theinhardt",
+"font": "optimo--theinhardt",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--function",
+"font": "the-designers--function",
+"test": "A_small"
+},
+{
+"q": "A_small__dirtyline-studio--dx-grafik",
+"font": "dirtyline-studio--dx-grafik",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--halvar-mono",
+"font": "type-today--halvar-mono",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--micrograph",
+"font": "emtype--micrograph",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--fluxtype-caption-normal",
+"font": "type-today--fluxtype-caption-normal",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--shape",
+"font": "the-designers--shape",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--allstar",
+"font": "brandon-nickerson-shop--allstar",
+"test": "A_small"
+},
+{
+"q": "A_small__rosetta--arekarmenian",
+"font": "rosetta--arekarmenian",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--nippo",
+"font": "fontshare--nippo",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--goalking",
+"font": "emtype--goalking",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--cabinet-grotesk",
+"font": "fontshare--cabinet-grotesk",
+"test": "A_small"
+},
+{
+"q": "A_small__emtype--aribau-rounded",
+"font": "emtype--aribau-rounded",
+"test": "A_small"
+},
+{
+"q": "A_small__suitcase-type--jaroslav",
+"font": "suitcase-type--jaroslav",
+"test": "A_small"
+},
+{
+"q": "A_small__dinamo--marfa",
+"font": "dinamo--marfa",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--cenzo-flare",
+"font": "w-type-foundry--cenzo-flare",
+"test": "A_small"
+},
+{
+"q": "A_small__type-today--gregory-poster",
+"font": "type-today--gregory-poster",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--cannon",
+"font": "w-type-foundry--cannon",
+"test": "A_small"
+},
+{
+"q": "A_small__cotype--coanda",
+"font": "cotype--coanda",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--dope",
+"font": "brandon-nickerson-shop--dope",
+"test": "A_small"
+},
+{
+"q": "A_small__fontshare--roundo",
+"font": "fontshare--roundo",
+"test": "A_small"
+},
+{
+"q": "A_small__groteskly-yours--rothek",
+"font": "groteskly-yours--rothek",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--branch",
+"font": "brandon-nickerson-shop--branch",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--wolfstar",
+"font": "brandon-nickerson-shop--wolfstar",
+"test": "A_small"
+},
+{
+"q": "A_small__schick-toikka--spot",
+"font": "schick-toikka--spot",
+"test": "A_small"
+},
+{
+"q": "A_small__w-type-foundry--helios",
+"font": "w-type-foundry--helios",
+"test": "A_small"
+},
+{
+"q": "A_small__brandon-nickerson-shop--gummie",
+"font": "brandon-nickerson-shop--gummie",
+"test": "A_small"
+},
+{
+"q": "A_small__rosetta--corsairpe",
+"font": "rosetta--corsairpe",
+"test": "A_small"
+},
+{
+"q": "A_small__lineto--courier-sans",
+"font": "lineto--courier-sans",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--halisa",
+"font": "the-designers--halisa",
+"test": "A_small"
+},
+{
+"q": "A_small__the-designers--reptil",
+"font": "the-designers--reptil",
+"test": "A_small"
+},
+{
+"q": "B_bold__optimo--metodo",
+"font": "optimo--metodo",
+"test": "B_bold",
+"heldout": "w850"
+},
+{
+"q": "B_bold__newglyph--angela",
+"font": "newglyph--angela",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--degular",
+"font": "oh-no--degular",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__google-fonts--jost",
+"font": "google-fonts--jost",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--wulkan",
+"font": "the-designers--wulkan",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--artesk",
+"font": "optimo--artesk",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--mulish",
+"font": "google-fonts--mulish",
+"test": "B_bold",
+"heldout": "w1000"
+},
+{
+"q": "B_bold__peregrin-studio--systemia",
+"font": "peregrin-studio--systemia",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__frost--bureau",
+"font": "frost--bureau",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__mckl--shift",
+"font": "mckl--shift",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--chillax",
+"font": "fontshare--chillax",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lineto--kleisch",
+"font": "lineto--kleisch",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__fontshare--amulya",
+"font": "fontshare--amulya",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lift--sans-plomb",
+"font": "lift--sans-plomb",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__mckl--gear",
+"font": "mckl--gear",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__grilli--gt-standard",
+"font": "grilli--gt-standard",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dinamo--marist",
+"font": "dinamo--marist",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--bpm",
+"font": "the-designers--bpm",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--ibm-plex-mono",
+"font": "google-fonts--ibm-plex-mono",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lineto--superstudio",
+"font": "lineto--superstudio",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__w-type-foundry--salvatore",
+"font": "w-type-foundry--salvatore",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__frost--system-blank",
+"font": "frost--system-blank",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--beival",
+"font": "the-designers--beival",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__grilli--gt-alpina",
+"font": "grilli--gt-alpina",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__fontshare--archivo",
+"font": "fontshare--archivo",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--karma",
+"font": "fontshare--karma",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__w-type-foundry--becky",
+"font": "w-type-foundry--becky",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__suitcase-type--purista-mono",
+"font": "suitcase-type--purista-mono",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__swiss-typefaces--newparis",
+"font": "swiss-typefaces--newparis",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__klim--pitch-sans",
+"font": "klim--pitch-sans",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__fontshare--epilogue",
+"font": "fontshare--epilogue",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--lora",
+"font": "google-fonts--lora",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__w-type-foundry--urbani",
+"font": "w-type-foundry--urbani",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nan--nan-serf-sans",
+"font": "nan--nan-serf-sans",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__general-type-studio--radion",
+"font": "general-type-studio--radion",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__east-of-rome--menhir",
+"font": "east-of-rome--menhir",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--bradford",
+"font": "lineto--bradford",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nomad-type--werd",
+"font": "nomad-type--werd",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--nippo",
+"font": "fontshare--nippo",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__the-designers--averta",
+"font": "the-designers--averta",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--bodoni-moda",
+"font": "google-fonts--bodoni-moda",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--new-title",
+"font": "fontshare--new-title",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__type-today--gregory-variable",
+"font": "type-today--gregory-variable",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--unica77",
+"font": "lineto--unica77",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--retail",
+"font": "oh-no--retail",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--circular",
+"font": "lineto--circular",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--epicene-display",
+"font": "klim--epicene-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--moderne",
+"font": "lineto--moderne",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--trench-slab",
+"font": "fontshare--trench-slab",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__klim--martina-plantijn",
+"font": "klim--martina-plantijn",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__grilli--gt-walsheim",
+"font": "grilli--gt-walsheim",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dirtyline-studio--dx-restcal",
+"font": "dirtyline-studio--dx-restcal",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__w-type-foundry--kappa-v2",
+"font": "w-type-foundry--kappa-v2",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__blast-foundry--vanilla-mono",
+"font": "blast-foundry--vanilla-mono",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--domaine-text",
+"font": "klim--domaine-text",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--theinhardt-pan",
+"font": "optimo--theinhardt-pan",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nan--nan-index",
+"font": "nan--nan-index",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__mckl--atlantic",
+"font": "mckl--atlantic",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__type-today--fluxtype-variable",
+"font": "type-today--fluxtype-variable",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__blast-foundry--silverspoon",
+"font": "blast-foundry--silverspoon",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lift--ace",
+"font": "lift--ace",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__klim--die-grotesk",
+"font": "klim--die-grotesk",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--swear",
+"font": "oh-no--swear",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__suitcase-type--benda",
+"font": "suitcase-type--benda",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__gradient--gosh",
+"font": "gradient--gosh",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--montreuil",
+"font": "oh-no--montreuil",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__dinamo--ginto",
+"font": "dinamo--ginto",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__extraset--klarheit-grotesk",
+"font": "extraset--klarheit-grotesk",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__google-fonts--dm-sans",
+"font": "google-fonts--dm-sans",
+"test": "B_bold",
+"heldout": "w1000"
+},
+{
+"q": "B_bold__extraset--allianz",
+"font": "extraset--allianz",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__dinamo--social",
+"font": "dinamo--social",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--nunito",
+"font": "google-fonts--nunito",
+"test": "B_bold",
+"heldout": "w1000"
+},
+{
+"q": "B_bold__google-fonts--plus-jakarta-sans",
+"font": "google-fonts--plus-jakarta-sans",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__cotype--aeonik-extended",
+"font": "cotype--aeonik-extended",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--roundo",
+"font": "fontshare--roundo",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--petrona",
+"font": "google-fonts--petrona",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--bespoke-serif",
+"font": "fontshare--bespoke-serif",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__lineto--prisma-text",
+"font": "lineto--prisma-text",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__the-designers--dysto",
+"font": "the-designers--dysto",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--montserrat",
+"font": "google-fonts--montserrat",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--courier-sans-mono",
+"font": "lineto--courier-sans-mono",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__fontshare--gambetta",
+"font": "fontshare--gambetta",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__optimo--pharma",
+"font": "optimo--pharma",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__w-type-foundry--fuse-v2",
+"font": "w-type-foundry--fuse-v2",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__pizza-typefaces--version",
+"font": "pizza-typefaces--version",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nouvelle-noire--colroy-slab-serif-typeface",
+"font": "nouvelle-noire--colroy-slab-serif-typeface",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__interval--sugarswift",
+"font": "interval--sugarswift",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dirtyline-studio--dx-brutalist",
+"font": "dirtyline-studio--dx-brutalist",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__google-fonts--red-hat-display",
+"font": "google-fonts--red-hat-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dinamo--daily",
+"font": "dinamo--daily",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--satoshi",
+"font": "fontshare--satoshi",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lineto--riforma-mono",
+"font": "lineto--riforma-mono",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__w-type-foundry--rosso",
+"font": "w-type-foundry--rosso",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--outfit",
+"font": "google-fonts--outfit",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__blast-foundry--sharf",
+"font": "blast-foundry--sharf",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__suitcase-type--jaroslav",
+"font": "suitcase-type--jaroslav",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__dinamo--whyte",
+"font": "dinamo--whyte",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--newsreader",
+"font": "google-fonts--newsreader",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__dinamo--schengen",
+"font": "dinamo--schengen",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__silverstag--sltf-arcilla-variable-editorial-serif-font-family",
+"font": "silverstag--sltf-arcilla-variable-editorial-serif-font-family",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--archivo",
+"font": "google-fonts--archivo",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dinamo--gravity",
+"font": "dinamo--gravity",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--noto-sans-tc",
+"font": "google-fonts--noto-sans-tc",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__w-type-foundry--throwup",
+"font": "w-type-foundry--throwup",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__nan--nan-fiasco",
+"font": "nan--nan-fiasco",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__blast-foundry--big-issue",
+"font": "blast-foundry--big-issue",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__w-type-foundry--friends",
+"font": "w-type-foundry--friends",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--theinhardt",
+"font": "optimo--theinhardt",
+"test": "B_bold",
+"heldout": "w850"
+},
+{
+"q": "B_bold__lineto--kleisch-display",
+"font": "lineto--kleisch-display",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--oswald",
+"font": "google-fonts--oswald",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__suitcase-type--atyp",
+"font": "suitcase-type--atyp",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__the-designers--segma",
+"font": "the-designers--segma",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__cotype--ambit",
+"font": "cotype--ambit",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--dada-grotesk-pan",
+"font": "optimo--dada-grotesk-pan",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--host-grotesk",
+"font": "google-fonts--host-grotesk",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__extraset--es-park",
+"font": "extraset--es-park",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__w-type-foundry--hardbop",
+"font": "w-type-foundry--hardbop",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--noto-sans-jp",
+"font": "google-fonts--noto-sans-jp",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__cotype--rm-neue",
+"font": "cotype--rm-neue",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--shape",
+"font": "the-designers--shape",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__formerly-known--rag",
+"font": "formerly-known--rag",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__grilli--gt-mechanik",
+"font": "grilli--gt-mechanik",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__suitcase-type--franci-a",
+"font": "suitcase-type--franci-a",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__grilli--gt-canon",
+"font": "grilli--gt-canon",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--jjannon",
+"font": "optimo--jjannon",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__frost--calhern-wide",
+"font": "frost--calhern-wide",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--space-mono",
+"font": "google-fonts--space-mono",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__mckl--redaction",
+"font": "mckl--redaction",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__nouvelle-noire--rekja",
+"font": "nouvelle-noire--rekja",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__fontshare--ranade",
+"font": "fontshare--ranade",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--playfair-display",
+"font": "google-fonts--playfair-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--founders-grotesk-text",
+"font": "klim--founders-grotesk-text",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__type-today--struve",
+"font": "type-today--struve",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--libre-caslon-text",
+"font": "google-fonts--libre-caslon-text",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__commercial--spectator",
+"font": "commercial--spectator",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__blast-foundry--cosmic-sans",
+"font": "blast-foundry--cosmic-sans",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__suitcase-type--monopol",
+"font": "suitcase-type--monopol",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--coniferous",
+"font": "oh-no--coniferous",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__optimo--stanley",
+"font": "optimo--stanley",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__fontshare--switzer",
+"font": "fontshare--switzer",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--polymath",
+"font": "oh-no--polymath",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__national-park--nationalparktypeface-com",
+"font": "national-park--nationalparktypeface-com",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__google-fonts--inter-tight",
+"font": "google-fonts--inter-tight",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__mckl--router",
+"font": "mckl--router",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__extraset--build",
+"font": "extraset--build",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lineto--unica77-mono",
+"font": "lineto--unica77-mono",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__the-designers--guyana",
+"font": "the-designers--guyana",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__optimo--rand",
+"font": "optimo--rand",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__lift--spinelo",
+"font": "lift--spinelo",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__oh-no--covik",
+"font": "oh-no--covik",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__grilli--gt-era",
+"font": "grilli--gt-era",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__general-type-studio--cambon",
+"font": "general-type-studio--cambon",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--eb-garamond",
+"font": "google-fonts--eb-garamond",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__klim--financier-display",
+"font": "klim--financier-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__formerly-known--ashmore",
+"font": "formerly-known--ashmore",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--clash-grotesk",
+"font": "fontshare--clash-grotesk",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__lineto--courier-sans",
+"font": "lineto--courier-sans",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__suitcase-type--nudista",
+"font": "suitcase-type--nudista",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dinamo--asfalt",
+"font": "dinamo--asfalt",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__swiss-typefaces--newpanam",
+"font": "swiss-typefaces--newpanam",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__blast-foundry--blast-pattern-mix-1",
+"font": "blast-foundry--blast-pattern-mix-1",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__dinamo--laica",
+"font": "dinamo--laica",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--martian-mono",
+"font": "google-fonts--martian-mono",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__w-type-foundry--gallos",
+"font": "w-type-foundry--gallos",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--nunito",
+"font": "fontshare--nunito",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__dinamo--camera",
+"font": "dinamo--camera",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--wulkan-display",
+"font": "the-designers--wulkan-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__kometa--victor-narrow",
+"font": "kometa--victor-narrow",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__suitcase-type--atyp-kido",
+"font": "suitcase-type--atyp-kido",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--roboto",
+"font": "google-fonts--roboto",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__rosetta--nassimlatin",
+"font": "rosetta--nassimlatin",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__google-fonts--ibm-plex-serif",
+"font": "google-fonts--ibm-plex-serif",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__google-fonts--unbounded",
+"font": "google-fonts--unbounded",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__cotype--lock-sans",
+"font": "cotype--lock-sans",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nan--nan-rage-beau",
+"font": "nan--nan-rage-beau",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--sharpie",
+"font": "fontshare--sharpie",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__fontshare--manrope",
+"font": "fontshare--manrope",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__the-designers--fragen",
+"font": "the-designers--fragen",
+"test": "B_bold",
+"heldout": "w800"
+},
+{
+"q": "B_bold__suitcase-type--tabac",
+"font": "suitcase-type--tabac",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__antipixel--type-ciruela",
+"font": "antipixel--type-ciruela",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--noto-sans-kr",
+"font": "google-fonts--noto-sans-kr",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--newzald",
+"font": "klim--newzald",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--american-grotesk-compressed",
+"font": "klim--american-grotesk-compressed",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__optimo--recital",
+"font": "optimo--recital",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__interval--riegraf",
+"font": "interval--riegraf",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--inter",
+"font": "google-fonts--inter",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__commercial--new-doric",
+"font": "commercial--new-doric",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__grilli--gt-flaire",
+"font": "grilli--gt-flaire",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__general-type-studio--pilat",
+"font": "general-type-studio--pilat",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__w-type-foundry--cannon",
+"font": "w-type-foundry--cannon",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__the-designers--genevoix",
+"font": "the-designers--genevoix",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__almarena--valmy-condensed-typeface",
+"font": "almarena--valmy-condensed-typeface",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__klim--domaine-sans-display",
+"font": "klim--domaine-sans-display",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__rosetta--softlyyours",
+"font": "rosetta--softlyyours",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__the-designers--brik",
+"font": "the-designers--brik",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__suitcase-type--gutentag",
+"font": "suitcase-type--gutentag",
+"test": "B_bold",
+"heldout": "w700"
+},
+{
+"q": "B_bold__the-designers--granda",
+"font": "the-designers--granda",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__nouvelle-noire--swinton",
+"font": "nouvelle-noire--swinton",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__formerly-known--gnarly",
+"font": "formerly-known--gnarly",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "B_bold__google-fonts--kanit",
+"font": "google-fonts--kanit",
+"test": "B_bold",
+"heldout": "w900"
+},
+{
+"q": "D_lowres__lineto--champion-sans-cond",
+"font": "lineto--champion-sans-cond",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--champion-sans-cond",
+"font": "lineto--champion-sans-cond",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__emtype--isotonic",
+"font": "emtype--isotonic",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__emtype--isotonic",
+"font": "emtype--isotonic",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--degular",
+"font": "oh-no--degular",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--degular",
+"font": "oh-no--degular",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--burough",
+"font": "brandon-nickerson-shop--burough",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--burough",
+"font": "brandon-nickerson-shop--burough",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--melon",
+"font": "brandon-nickerson-shop--melon",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--melon",
+"font": "brandon-nickerson-shop--melon",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--onweer-display",
+"font": "type-today--onweer-display",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--onweer-display",
+"font": "type-today--onweer-display",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--supersized",
+"font": "brandon-nickerson-shop--supersized",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--supersized",
+"font": "brandon-nickerson-shop--supersized",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nan--nan-rage-quik",
+"font": "nan--nan-rage-quik",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nan--nan-rage-quik",
+"font": "nan--nan-rage-quik",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--dunk",
+"font": "brandon-nickerson-shop--dunk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--dunk",
+"font": "brandon-nickerson-shop--dunk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--random",
+"font": "the-designers--random",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--random",
+"font": "the-designers--random",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__general-type-studio--senes",
+"font": "general-type-studio--senes",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__general-type-studio--senes",
+"font": "general-type-studio--senes",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--bn-slabby-bold",
+"font": "brandon-nickerson-shop--bn-slabby-bold",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--bn-slabby-bold",
+"font": "brandon-nickerson-shop--bn-slabby-bold",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--roam",
+"font": "brandon-nickerson-shop--roam",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--roam",
+"font": "brandon-nickerson-shop--roam",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__pyte-foundry--kinckq",
+"font": "pyte-foundry--kinckq",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__pyte-foundry--kinckq",
+"font": "pyte-foundry--kinckq",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__optimo--reply",
+"font": "optimo--reply",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__optimo--reply",
+"font": "optimo--reply",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--lazzars",
+"font": "brandon-nickerson-shop--lazzars",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--lazzars",
+"font": "brandon-nickerson-shop--lazzars",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--libre-franklin",
+"font": "google-fonts--libre-franklin",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--libre-franklin",
+"font": "google-fonts--libre-franklin",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--sailor",
+"font": "brandon-nickerson-shop--sailor",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--sailor",
+"font": "brandon-nickerson-shop--sailor",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--armin-grotesk",
+"font": "w-type-foundry--armin-grotesk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--armin-grotesk",
+"font": "w-type-foundry--armin-grotesk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__pizza-typefaces--casamira",
+"font": "pizza-typefaces--casamira",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__pizza-typefaces--casamira",
+"font": "pizza-typefaces--casamira",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--eludingcutoff",
+"font": "brandon-nickerson-shop--eludingcutoff",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--eludingcutoff",
+"font": "brandon-nickerson-shop--eludingcutoff",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--kappa-v2",
+"font": "w-type-foundry--kappa-v2",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--kappa-v2",
+"font": "w-type-foundry--kappa-v2",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dinamo--pelikan",
+"font": "dinamo--pelikan",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dinamo--pelikan",
+"font": "dinamo--pelikan",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--anybody",
+"font": "google-fonts--anybody",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--anybody",
+"font": "google-fonts--anybody",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--giantsans",
+"font": "brandon-nickerson-shop--giantsans",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--giantsans",
+"font": "brandon-nickerson-shop--giantsans",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__weltkern--burns",
+"font": "weltkern--burns",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__weltkern--burns",
+"font": "weltkern--burns",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--hobeaux",
+"font": "oh-no--hobeaux",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--hobeaux",
+"font": "oh-no--hobeaux",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--cathedral",
+"font": "brandon-nickerson-shop--cathedral",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--cathedral",
+"font": "brandon-nickerson-shop--cathedral",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__good-type-foundry--plakat",
+"font": "good-type-foundry--plakat",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__good-type-foundry--plakat",
+"font": "good-type-foundry--plakat",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--brownstone",
+"font": "brandon-nickerson-shop--brownstone",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--brownstone",
+"font": "brandon-nickerson-shop--brownstone",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--collab-type",
+"font": "w-type-foundry--collab-type",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--collab-type",
+"font": "w-type-foundry--collab-type",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dirtyline-studio--neue-metana-font-family",
+"font": "dirtyline-studio--neue-metana-font-family",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dirtyline-studio--neue-metana-font-family",
+"font": "dirtyline-studio--neue-metana-font-family",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--founders-grotesk-text",
+"font": "klim--founders-grotesk-text",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--founders-grotesk-text",
+"font": "klim--founders-grotesk-text",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__optimo--signa-set",
+"font": "optimo--signa-set",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__optimo--signa-set",
+"font": "optimo--signa-set",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__emtype--ciutadella-slab",
+"font": "emtype--ciutadella-slab",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__emtype--ciutadella-slab",
+"font": "emtype--ciutadella-slab",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--onweer-poster",
+"font": "type-today--onweer-poster",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--onweer-poster",
+"font": "type-today--onweer-poster",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dinamo--gravity",
+"font": "dinamo--gravity",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dinamo--gravity",
+"font": "dinamo--gravity",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--saes-grotesk",
+"font": "w-type-foundry--saes-grotesk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--saes-grotesk",
+"font": "w-type-foundry--saes-grotesk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lift--ace",
+"font": "lift--ace",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lift--ace",
+"font": "lift--ace",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--gardenia",
+"font": "w-type-foundry--gardenia",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--gardenia",
+"font": "w-type-foundry--gardenia",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--karma",
+"font": "fontshare--karma",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--karma",
+"font": "fontshare--karma",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__cotype--aeonik-fono",
+"font": "cotype--aeonik-fono",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__cotype--aeonik-fono",
+"font": "cotype--aeonik-fono",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__yep-type-foundry--unifora-semiexpanded",
+"font": "yep-type-foundry--unifora-semiexpanded",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__yep-type-foundry--unifora-semiexpanded",
+"font": "yep-type-foundry--unifora-semiexpanded",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--quicksand",
+"font": "fontshare--quicksand",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--quicksand",
+"font": "fontshare--quicksand",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nan--nan-weiss",
+"font": "nan--nan-weiss",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nan--nan-weiss",
+"font": "nan--nan-weiss",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--wispy",
+"font": "brandon-nickerson-shop--wispy",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--wispy",
+"font": "brandon-nickerson-shop--wispy",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--rooftop-wide",
+"font": "type-today--rooftop-wide",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--rooftop-wide",
+"font": "type-today--rooftop-wide",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--grimer",
+"font": "brandon-nickerson-shop--grimer",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--grimer",
+"font": "brandon-nickerson-shop--grimer",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--human-max",
+"font": "w-type-foundry--human-max",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--human-max",
+"font": "w-type-foundry--human-max",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--equipt",
+"font": "brandon-nickerson-shop--equipt",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--equipt",
+"font": "brandon-nickerson-shop--equipt",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__frost--calhern-condensed",
+"font": "frost--calhern-condensed",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__frost--calhern-condensed",
+"font": "frost--calhern-condensed",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--berna",
+"font": "the-designers--berna",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--berna",
+"font": "the-designers--berna",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--gregory-variable",
+"font": "type-today--gregory-variable",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--gregory-variable",
+"font": "type-today--gregory-variable",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__pizza-typefaces--mobilo",
+"font": "pizza-typefaces--mobilo",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__pizza-typefaces--mobilo",
+"font": "pizza-typefaces--mobilo",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lift--raim",
+"font": "lift--raim",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lift--raim",
+"font": "lift--raim",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__studio-few--voyager",
+"font": "studio-few--voyager",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__studio-few--voyager",
+"font": "studio-few--voyager",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__silverstag--citrus-shore-handwritten-marker-font",
+"font": "silverstag--citrus-shore-handwritten-marker-font",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__silverstag--citrus-shore-handwritten-marker-font",
+"font": "silverstag--citrus-shore-handwritten-marker-font",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nan--nan-holo-gigawide-ultra",
+"font": "nan--nan-holo-gigawide-ultra",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nan--nan-holo-gigawide-ultra",
+"font": "nan--nan-holo-gigawide-ultra",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--soehne-schmal",
+"font": "klim--soehne-schmal",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--soehne-schmal",
+"font": "klim--soehne-schmal",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--radio-canada-big",
+"font": "google-fonts--radio-canada-big",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--radio-canada-big",
+"font": "google-fonts--radio-canada-big",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--hind",
+"font": "fontshare--hind",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--hind",
+"font": "fontshare--hind",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--nunito",
+"font": "google-fonts--nunito",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--nunito",
+"font": "google-fonts--nunito",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--rascal",
+"font": "brandon-nickerson-shop--rascal",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--rascal",
+"font": "brandon-nickerson-shop--rascal",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--urbani",
+"font": "w-type-foundry--urbani",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--urbani",
+"font": "w-type-foundry--urbani",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--tiempos-fine",
+"font": "klim--tiempos-fine",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--tiempos-fine",
+"font": "klim--tiempos-fine",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--fluxtype-display-normal",
+"font": "type-today--fluxtype-display-normal",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--fluxtype-display-normal",
+"font": "type-today--fluxtype-display-normal",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--averta-standard",
+"font": "the-designers--averta-standard",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--averta-standard",
+"font": "the-designers--averta-standard",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lineto--simple",
+"font": "lineto--simple",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--simple",
+"font": "lineto--simple",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__schick-toikka--edict",
+"font": "schick-toikka--edict",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__schick-toikka--edict",
+"font": "schick-toikka--edict",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--financier-display",
+"font": "klim--financier-display",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--financier-display",
+"font": "klim--financier-display",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--miesha",
+"font": "brandon-nickerson-shop--miesha",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--miesha",
+"font": "brandon-nickerson-shop--miesha",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--super",
+"font": "the-designers--super",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--super",
+"font": "the-designers--super",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--alpino",
+"font": "fontshare--alpino",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--alpino",
+"font": "fontshare--alpino",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lineto--riforma",
+"font": "lineto--riforma",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--riforma",
+"font": "lineto--riforma",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__emtype--periodico",
+"font": "emtype--periodico",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__emtype--periodico",
+"font": "emtype--periodico",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__swiss-typefaces--krsna",
+"font": "swiss-typefaces--krsna",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__swiss-typefaces--krsna",
+"font": "swiss-typefaces--krsna",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__optimo--tiny-gothic",
+"font": "optimo--tiny-gothic",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__optimo--tiny-gothic",
+"font": "optimo--tiny-gothic",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--bnhelix",
+"font": "brandon-nickerson-shop--bnhelix",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--bnhelix",
+"font": "brandon-nickerson-shop--bnhelix",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--nektar",
+"font": "brandon-nickerson-shop--nektar",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--nektar",
+"font": "brandon-nickerson-shop--nektar",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--fansan",
+"font": "w-type-foundry--fansan",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--fansan",
+"font": "w-type-foundry--fansan",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--stgo-typo",
+"font": "w-type-foundry--stgo-typo",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--stgo-typo",
+"font": "w-type-foundry--stgo-typo",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lift--parade",
+"font": "lift--parade",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lift--parade",
+"font": "lift--parade",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lineto--prisma-text",
+"font": "lineto--prisma-text",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--prisma-text",
+"font": "lineto--prisma-text",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__matter-of-sorts--quadrant",
+"font": "matter-of-sorts--quadrant",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__matter-of-sorts--quadrant",
+"font": "matter-of-sorts--quadrant",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--bisel",
+"font": "the-designers--bisel",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--bisel",
+"font": "the-designers--bisel",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__yep-type-foundry--unifora",
+"font": "yep-type-foundry--unifora",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__yep-type-foundry--unifora",
+"font": "yep-type-foundry--unifora",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__sm-foundry--reformat-b",
+"font": "sm-foundry--reformat-b",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__sm-foundry--reformat-b",
+"font": "sm-foundry--reformat-b",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--kinky",
+"font": "brandon-nickerson-shop--kinky",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--kinky",
+"font": "brandon-nickerson-shop--kinky",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--squire",
+"font": "brandon-nickerson-shop--squire",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--squire",
+"font": "brandon-nickerson-shop--squire",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__grilli--gt-standard",
+"font": "grilli--gt-standard",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__grilli--gt-standard",
+"font": "grilli--gt-standard",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__suitcase-type--katarine",
+"font": "suitcase-type--katarine",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__suitcase-type--katarine",
+"font": "suitcase-type--katarine",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--hillman",
+"font": "brandon-nickerson-shop--hillman",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--hillman",
+"font": "brandon-nickerson-shop--hillman",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--gallant",
+"font": "brandon-nickerson-shop--gallant",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--gallant",
+"font": "brandon-nickerson-shop--gallant",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lift--bouuuuuh",
+"font": "lift--bouuuuuh",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lift--bouuuuuh",
+"font": "lift--bouuuuuh",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__weltkern--everett-mono",
+"font": "weltkern--everett-mono",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__weltkern--everett-mono",
+"font": "weltkern--everett-mono",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__rosetta--nassimlatin",
+"font": "rosetta--nassimlatin",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__rosetta--nassimlatin",
+"font": "rosetta--nassimlatin",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--die-grotesk",
+"font": "klim--die-grotesk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--die-grotesk",
+"font": "klim--die-grotesk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nouvelle-noire--knit-grotesk",
+"font": "nouvelle-noire--knit-grotesk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nouvelle-noire--knit-grotesk",
+"font": "nouvelle-noire--knit-grotesk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lineto--unica77",
+"font": "lineto--unica77",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--unica77",
+"font": "lineto--unica77",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--blacklettra",
+"font": "brandon-nickerson-shop--blacklettra",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--blacklettra",
+"font": "brandon-nickerson-shop--blacklettra",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__spoke--vieno",
+"font": "spoke--vieno",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__spoke--vieno",
+"font": "spoke--vieno",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__mckl--owners-text",
+"font": "mckl--owners-text",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__mckl--owners-text",
+"font": "mckl--owners-text",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--be-vietnam-pro",
+"font": "fontshare--be-vietnam-pro",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--be-vietnam-pro",
+"font": "fontshare--be-vietnam-pro",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dinamo--ginto",
+"font": "dinamo--ginto",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dinamo--ginto",
+"font": "dinamo--ginto",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__the-designers--atiza-text",
+"font": "the-designers--atiza-text",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__the-designers--atiza-text",
+"font": "the-designers--atiza-text",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--eluding",
+"font": "brandon-nickerson-shop--eluding",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--eluding",
+"font": "brandon-nickerson-shop--eluding",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__good-type-foundry--goodsans",
+"font": "good-type-foundry--goodsans",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__good-type-foundry--goodsans",
+"font": "good-type-foundry--goodsans",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__klim--feijoa",
+"font": "klim--feijoa",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__klim--feijoa",
+"font": "klim--feijoa",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dirtyline-studio--dx-archivar",
+"font": "dirtyline-studio--dx-archivar",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dirtyline-studio--dx-archivar",
+"font": "dirtyline-studio--dx-archivar",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--quicksand",
+"font": "google-fonts--quicksand",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--quicksand",
+"font": "google-fonts--quicksand",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--montreuil",
+"font": "oh-no--montreuil",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--montreuil",
+"font": "oh-no--montreuil",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--blazeface",
+"font": "oh-no--blazeface",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--blazeface",
+"font": "oh-no--blazeface",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--queen",
+"font": "brandon-nickerson-shop--queen",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--queen",
+"font": "brandon-nickerson-shop--queen",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--array",
+"font": "fontshare--array",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--array",
+"font": "fontshare--array",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--yumex",
+"font": "oh-no--yumex",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--yumex",
+"font": "oh-no--yumex",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--yuni-grotesque",
+"font": "type-today--yuni-grotesque",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--yuni-grotesque",
+"font": "type-today--yuni-grotesque",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__groteskly-yours--strekka",
+"font": "groteskly-yours--strekka",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__groteskly-yours--strekka",
+"font": "groteskly-yours--strekka",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__east-of-rome--tusker-pro",
+"font": "east-of-rome--tusker-pro",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__east-of-rome--tusker-pro",
+"font": "east-of-rome--tusker-pro",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__pizza-typefaces--wasa",
+"font": "pizza-typefaces--wasa",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__pizza-typefaces--wasa",
+"font": "pizza-typefaces--wasa",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--zhivov",
+"font": "type-today--zhivov",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--zhivov",
+"font": "type-today--zhivov",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__interval--englisch",
+"font": "interval--englisch",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__interval--englisch",
+"font": "interval--englisch",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__optimo--programme",
+"font": "optimo--programme",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__optimo--programme",
+"font": "optimo--programme",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nan--nan-druid",
+"font": "nan--nan-druid",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nan--nan-druid",
+"font": "nan--nan-druid",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nouvelle-noire--a-abf-petit",
+"font": "nouvelle-noire--a-abf-petit",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nouvelle-noire--a-abf-petit",
+"font": "nouvelle-noire--a-abf-petit",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--familjen-grotesk",
+"font": "google-fonts--familjen-grotesk",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--familjen-grotesk",
+"font": "google-fonts--familjen-grotesk",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__emtype--majorant",
+"font": "emtype--majorant",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__emtype--majorant",
+"font": "emtype--majorant",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--reebox",
+"font": "brandon-nickerson-shop--reebox",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--reebox",
+"font": "brandon-nickerson-shop--reebox",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--erode",
+"font": "fontshare--erode",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--erode",
+"font": "fontshare--erode",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--funnel-display",
+"font": "google-fonts--funnel-display",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--funnel-display",
+"font": "google-fonts--funnel-display",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__google-fonts--geist",
+"font": "google-fonts--geist",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__google-fonts--geist",
+"font": "google-fonts--geist",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__blast-foundry--big-issue",
+"font": "blast-foundry--big-issue",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__blast-foundry--big-issue",
+"font": "blast-foundry--big-issue",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__superior--final",
+"font": "superior--final",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__superior--final",
+"font": "superior--final",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__fontshare--montserrat",
+"font": "fontshare--montserrat",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__fontshare--montserrat",
+"font": "fontshare--montserrat",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__gradient--revetra",
+"font": "gradient--revetra",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__gradient--revetra",
+"font": "gradient--revetra",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__interval--sugarswift",
+"font": "interval--sugarswift",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__interval--sugarswift",
+"font": "interval--sugarswift",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__antipixel--type-australsans",
+"font": "antipixel--type-australsans",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__antipixel--type-australsans",
+"font": "antipixel--type-australsans",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__emtype--dixplay",
+"font": "emtype--dixplay",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__emtype--dixplay",
+"font": "emtype--dixplay",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--oceanic-grotesk-compact",
+"font": "type-today--oceanic-grotesk-compact",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--oceanic-grotesk-compact",
+"font": "type-today--oceanic-grotesk-compact",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__nan--nan-superx",
+"font": "nan--nan-superx",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__nan--nan-superx",
+"font": "nan--nan-superx",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--konstanz",
+"font": "w-type-foundry--konstanz",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--konstanz",
+"font": "w-type-foundry--konstanz",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__lineto--blankenhorn",
+"font": "lineto--blankenhorn",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__lineto--blankenhorn",
+"font": "lineto--blankenhorn",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__dinamo--rom",
+"font": "dinamo--rom",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__dinamo--rom",
+"font": "dinamo--rom",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__type-today--algorytm",
+"font": "type-today--algorytm",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__type-today--algorytm",
+"font": "type-today--algorytm",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__brandon-nickerson-shop--cyther",
+"font": "brandon-nickerson-shop--cyther",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__brandon-nickerson-shop--cyther",
+"font": "brandon-nickerson-shop--cyther",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__sm-foundry--solaris",
+"font": "sm-foundry--solaris",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__sm-foundry--solaris",
+"font": "sm-foundry--solaris",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__w-type-foundry--fuse",
+"font": "w-type-foundry--fuse",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__w-type-foundry--fuse",
+"font": "w-type-foundry--fuse",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--casual",
+"font": "oh-no--casual",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--casual",
+"font": "oh-no--casual",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--obviously",
+"font": "oh-no--obviously",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--obviously",
+"font": "oh-no--obviously",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--regrets",
+"font": "oh-no--regrets",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--regrets",
+"font": "oh-no--regrets",
+"test": "D_colour"
+},
+{
+"q": "D_lowres__oh-no--covik",
+"font": "oh-no--covik",
+"test": "D_lowres"
+},
+{
+"q": "D_colour__oh-no--covik",
+"font": "oh-no--covik",
+"test": "D_colour"
+}
+]
