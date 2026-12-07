@@ -616,6 +616,7 @@ foundries:
   - id: tropical
     name: Tropical Type
     url: https://tropicaltype.com/
+    exclude: [ "icon-packs" ] # not a font
     kind: Foundry
     order: 55
     addedAt: 2026-11-22T08:00:00Z
