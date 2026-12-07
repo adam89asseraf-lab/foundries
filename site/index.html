@@ -900,7 +900,7 @@ select.ctl{height:38px}
       const pv = cmpText && !f.gf ? paidPv(f.id) : null;
       if (cmpText && f.gf) { sh.append(liveText(f)); }
       else if (pv && pv.status === "done" && pv.image) { const img = el("img"); img.src = pv.image; img.alt = `“${pvKey()}” in ${f.name}`; sh.append(img); }
-      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; img.onerror = () => img.replaceWith(el("div","fallback", f.name)); sh.append(img); } else sh.append(el("div","fallback", f.name));
+      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img); } else sh.append(el("div","fallback", f.name));
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
       const dl = el("dl");
@@ -1030,6 +1030,13 @@ select.ctl{height:38px}
   const shotUrl = (it, full) => shot(it.shotId, later(it.shotAt, it.weightsAt), full);
   // weight strips and italic pictures made before the font's specimen was last redrawn are out of date until the next run
   const freshWeights = it => !!it.weightsAt && (!it.uniformAt || it.weightsAt >= it.uniformAt);
+  // A picture that fails to load (a passing server hiccup) gets one more try, cache-busted, before the name tile.
+  const onFail = (img, fallback) => { img.onerror = () => {
+    if (img.dataset.retried) { img.onerror = null; img.replaceWith(fallback()); return; }
+    img.dataset.retried = "1";
+    const bust = u => u.replace(/(\.webp(?:\?[^ ,]*)?)/g, m => m + (m.includes("?") ? "&" : "?") + "r=1");
+    setTimeout(() => { if (img.srcset) img.srcset = bust(img.srcset); img.src = bust(img.src); }, 1500);
+  }; };
   const setImg = (img, it, w) => { img.src = shotUrl(it); img.srcset = shotUrl(it) + " 800w, " + shotUrl(it, true) + " 1600w"; img.sizes = (w || 400) + "px"; };
   // italic picture (Italics filter) and weight strip, both drawn by the crawler beside the thumbnail
   const variantUrl = (it, suffix) => "shots/" + it.shotId.split("/").map(encodeURIComponent).join("/") + suffix + "?v=" + (Date.parse(it.weightsAt || it.shotAt) || 0);
@@ -1207,7 +1214,7 @@ select.ctl{height:38px}
     const nm = el("div","cname", it.name); if (isRTL(it.name)) nm.dir = "rtl";
     if (votesOn) { const hr = el("div","cheadrow"); hr.append(nm, voteBtn(it, fkey(it.id))); c.append(hr); } else c.append(nm);
     const sh = el("div","shot");
-    if (it.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", it.name); if (isRTL(it.name)) fbk.dir = "rtl"; img.replaceWith(fbk); }; setImg(img, it, 400); img.alt = "Screenshot of " + host(it.url); img.loading = "lazy"; img.decoding = "async"; sh.append(img); c.append(zoomBtn(it, it.name)); }
+    if (it.shotId) { const img = el("img"); onFail(img, () => { const fbk = el("div","fallback", it.name); if (isRTL(it.name)) fbk.dir = "rtl"; return fbk; }); setImg(img, it, 400); img.alt = "Screenshot of " + host(it.url); img.loading = "lazy"; img.decoding = "async"; sh.append(img); c.append(zoomBtn(it, it.name)); }
     else if (it.scan === "failed") { const fb = el("div","fallback", it.name); if (isRTL(it.name)) fb.dir = "rtl"; sh.append(fb); }
     else sh.append(el("div","pending","Screenshot on the way"));
     c.append(sh);
@@ -1401,7 +1408,7 @@ select.ctl{height:38px}
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
       const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
-      if (f.shotId) { const img = el("img"); img.onerror = () => { const fbk = el("div","fallback", f.name); img.replaceWith(fbk); }; if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
+      if (f.shotId) { const img = el("img"); onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
       const nm = el("div","fname", f.name); if (isRTL(f.name)) nm.dir = "rtl";

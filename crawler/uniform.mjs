@@ -3,7 +3,9 @@
 
 export const SAMPLE = {
   latin: { head: "Quirky swamp tigers", body: "The quick brown fox jumps over the lazy dog 0123" },
-  hebrew: { head: "אותיות בעברית", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה", dir: "rtl" },
+  // Hebrew headline: short, with the telling letters א פ ש ק ל ט ס ג ו י ע ח ב מ. It is longer than the Latin one, so the
+  // sentence under it is scaled up to stay about as big as the Latin sentence.
+  hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה", dir: "rtl", bodyScale: 0.36 },
   cyrillic: { head: "Шрифтология", body: "Съешь же ещё этих мягких французских булок 0123" },
 };
 
@@ -125,7 +127,7 @@ export async function renderUniform({ face, sample, colors }) {
   const W = innerWidth * 0.86;
   const hs = Math.min(100 * W / head.scrollWidth, innerHeight * 0.5);
   head.style.fontSize = hs + "px";
-  const bs = Math.min(hs * 0.22, 40 * W / body.scrollWidth);
+  const bs = Math.min(hs * (sample.bodyScale || 0.22), 40 * W / body.scrollWidth);
   body.style.fontSize = bs + "px";
   return { hs: Math.round(hs), bs: Math.round(bs) };
 }

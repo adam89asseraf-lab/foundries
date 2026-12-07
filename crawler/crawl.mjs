@@ -230,8 +230,10 @@ async function discover(release = false) {
         // Google: top N by popularity (+ include list; new releases only with includeNew). Fontshare: the whole catalogue.
         const fams = src === "fontshare" ? await fontshareFamilies()
           : await googleFamilies({ limit: f.cfg.limit || 300, newDays: f.cfg.includeNew ? 30 : 0, include: f.cfg.include || [] });
-        // drop families that fell out of the list (or after lowering `limit`), with their screenshots
+        // drop families that left the catalogue, with their screenshots. A Google family stays once listed, even when
+        // it slips out of the top N: dropping it on a popularity reshuffle deleted pictures that open pages still showed.
         const keep = new Set(fams.map(g => g.u));
+        if (src === "google-fonts") for (const x of data.fonts) if (x.foundryId === f.id && fams.served.has(x.url) && !f.cfg?.fonts?.[slugify(x.name)]?.skip) keep.add(x.url);
         for (const x of data.fonts.filter(x => x.foundryId === f.id && !keep.has(x.url))) removeShot(x.shotId || `fonts/${x.id}`);
         data.fonts = data.fonts.filter(x => x.foundryId !== f.id || keep.has(x.url));
         const have = new Set(data.fonts.filter(x => x.foundryId === f.id).map(x => x.url));
@@ -477,10 +479,12 @@ async function uniformOne(ctx, page, cdp, font, f) {
   return "letters missing in " + cands.map(c => c.fam).join(", ");
 }
 async function uniform() {
+  // a uniform specimen drawn with an older headline for its script (e.g. the Hebrew one changed) is redrawn
+  const headChanged = x => x.shot === "uniform" && !!x.uniformHead && !!SAMPLE[x.uniformScript] && x.uniformHead !== SAMPLE[x.uniformScript].head;
   const ids = new Set(foundries.map(f => f.id));
   const noUniform = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.uniform === false; // `uniform: false` in foundries.yaml
   const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && x.shotId && !noUniform(x) &&
-    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt))
+    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x)))
     .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`uniform: ${due.length} fonts due`);
   const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
