@@ -1,0 +1,920 @@
+[
+ {
+  "id": "commercial",
+  "name": "Commercial Type",
+  "start": "https://commercialtype.com/",
+  "url": "https://commercialtype.com/catalog",
+  "have": 4,
+  "found": 126,
+  "added": [
+   {
+    "u": "https://commercialtype.com/catalog/pavonia",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/action_condensed",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/action_text",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/algebra",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/align",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/antique_no_6",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/atlas",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/austin",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/blanchard",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/brunel",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/canela_arabic",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/canela",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caponi",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_doric",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_doric_outline",
+    "t": "Outline"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_ionic",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/chiswick_grotesque",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/chiswick_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/chiswick_serif",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/control",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/darby_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/darby_serif",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/delegate",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/delusse",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/dignitas",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/druk",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/duplicate",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/eugenio_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/eugenio_serif",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/feature",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/focal",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/frame",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_international",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_arabic",
+    "t": "Graphik Arabic,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_armenian",
+    "t": "Graphik Armenian,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_bangla",
+    "t": "Graphik Bangla,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_devanagari",
+    "t": "Graphik Devanagari,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_georgian",
+    "t": "Graphik Georgian,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_hebrew",
+    "t": "Graphik Hebrew,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/graphik_tamil",
+    "t": "Graphik Tamil,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/guardian_egyptian",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/guardian_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/ionic_modern",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/le_jeune",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/lyon",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/lyon_international",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/marr_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/moulin",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/neue_haas_grotesk",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/nicola",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/pennsylvania",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/portrait",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/produkt",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/publico",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/review",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/robinson",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/royal_gothic",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/sanomat",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/sanomat_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/stag",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/styrene",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/successor",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/terza",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/ayer",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/candy_darling",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/canela_blackletter",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_dot",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_french_antique",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_italian",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_rounded",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_rounded_ornamented",
+    "t": "Caslon Rounded Ornamented"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/dala_floda_arabic",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/dala_floda",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/ergon",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/giorgio",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/goldscheider",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/isambard",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/jargon",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/marian",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/orientation",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/original_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/orlando",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/orleans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/place",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/platform",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/punch",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/schnyder",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/shaded",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/caslon_italian_shaded",
+    "t": "Caslon Italian,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/besley_shaded",
+    "t": "Besley Shaded,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/blake_and_stephenson_shaded",
+    "t": "Blake and Stephenson Sans Shaded,"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/superette",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/tanja",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/thorowgood_egyptian",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/thorowgood_grotesque",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/thorowgood_grotesque_dimensional",
+    "t": "Thorowgood Grotesque Dimensional"
+   },
+   {
+    "u": "https://commercialtype.com/catalog/advocat",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/amplitude",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/analog_x_condensed",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/anker",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/azzurri",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/duplex",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/farnham",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/gabriello",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/gingrich",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/houston",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/kommissar",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/local_gothic",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/lovesong",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/mcclatchy",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/oboi",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/pialat",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/popular",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/poseidon_sans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/proxy",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/royal_ascot",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/seance",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/sept_stencil",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/telesans",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/viktor",
+    "t": ""
+   },
+   {
+    "u": "https://commercialtype.com/catalog/williamson",
+    "t": ""
+   }
+  ],
+  "missing": [],
+  "tried": [
+   {
+    "u": "https://commercialtype.com/catalog",
+    "n": 126,
+    "overlap": 4,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "superior",
+  "name": "Superior Type",
+  "start": "https://superiortype.com/",
+  "url": "https://superiortype.com/fonts",
+  "have": 3,
+  "found": 40,
+  "added": [
+   {
+    "u": "https://superiortype.com/fonts/heaven09",
+    "t": "● New Font Heaven 09 18 Styles + Variable Latin, Cyrillic Heaven 09"
+   },
+   {
+    "u": "https://superiortype.com/fonts/heaven06",
+    "t": "● New Font Heaven 06 18 Styles + Variable Latin, Cyrillic Heaven 06"
+   },
+   {
+    "u": "https://superiortype.com/fonts/heaven03",
+    "t": "● New Font Heaven 03 18 Styles + Variable Latin, Cyrillic Heaven 03"
+   },
+   {
+    "u": "https://superiortype.com/fonts/heaven01",
+    "t": "● New Font Heaven 01 18 Styles + Variable Latin, Cyrillic Heaven 01"
+   },
+   {
+    "u": "https://superiortype.com/fonts/thaw-condensed",
+    "t": "● New Font Thaw Condensed 7 Styles + Variable Latin, Cyrillic Thaw Condensed"
+   },
+   {
+    "u": "https://superiortype.com/fonts/restart-hard",
+    "t": "● Update Restart Hard 18 Styles + Variable Latin, Cyrillic, Greek Restart Hard"
+   },
+   {
+    "u": "https://superiortype.com/fonts/restart-soft",
+    "t": "● Update Restart Soft 18 Styles + Variable Latin, Cyrillic, Greek Restart Soft"
+   },
+   {
+    "u": "https://superiortype.com/fonts/rytual",
+    "t": "Rytual 18 Styles + Variable Latin, Cyrillic Rytual"
+   },
+   {
+    "u": "https://superiortype.com/fonts/rytual-condensed",
+    "t": "Rytual Condensed 18 Styles + Variable Latin, Cyrillic Rytual"
+   },
+   {
+    "u": "https://superiortype.com/fonts/rytual-extracondensed",
+    "t": "Rytual ExtraCondensed 18 Styles + Variable Latin, Cyrillic Rytual"
+   },
+   {
+    "u": "https://superiortype.com/fonts/grain",
+    "t": "Grain 18 Styles + Variable Latin, Cyrillic Grain"
+   },
+   {
+    "u": "https://superiortype.com/fonts/edgy",
+    "t": "Edgy 6 Styles + Variable Latin Edgy"
+   },
+   {
+    "u": "https://superiortype.com/fonts/typograf",
+    "t": "Typograf 18 Styles + Variable Latin, Cyrillic Typograf"
+   },
+   {
+    "u": "https://superiortype.com/fonts/typograf-condensed",
+    "t": "Typograf Condensed 18 Styles + Variable Latin, Cyrillic Typograf"
+   },
+   {
+    "u": "https://superiortype.com/fonts/typograf-extracondensed",
+    "t": "Typograf ExtraCondensed 18 Styles + Variable Latin, Cyrillic Typograf"
+   },
+   {
+    "u": "https://superiortype.com/fonts/svatopluk-max",
+    "t": "Svatopluk Max 18 Styles + Variable Latin, Cyrillic Max"
+   },
+   {
+    "u": "https://superiortype.com/fonts/svatopluk",
+    "t": "Svatopluk 18 Styles + Variable Latin, Cyrillic Svatopluk"
+   },
+   {
+    "u": "https://superiortype.com/fonts/restart-ginger",
+    "t": "Restart Ginger 18 Styles + Variable Latin, Cyrillic Ginger"
+   },
+   {
+    "u": "https://superiortype.com/fonts/prizma",
+    "t": "Prizma 12 Styles + Variable Latin Prizma"
+   },
+   {
+    "u": "https://superiortype.com/fonts/micro",
+    "t": "Micro 14 Styles + Variable Latin Micro"
+   },
+   {
+    "u": "https://superiortype.com/fonts/epika-extracondensed",
+    "t": "Epika ExtraCondensed 16 Styles + Variable Latin Epika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/epika-condensed",
+    "t": "Epika Condensed 16 Styles + Variable Latin Epika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/epika",
+    "t": "Epika 16 Styles + Variable Latin Epika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/epika-expanded",
+    "t": "Epika Expanded 16 Styles + Variable Latin Epika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/serial",
+    "t": "Serial 16 Styles + Variable Latin Serial"
+   },
+   {
+    "u": "https://superiortype.com/fonts/raptor-v1",
+    "t": "Raptor V1 18 Styles + Variable Latin, Cyrillic Raptor V1"
+   },
+   {
+    "u": "https://superiortype.com/fonts/raptor-v3",
+    "t": "Raptor V3 18 Styles + Variable Latin, Cyrillic Raptor V3"
+   },
+   {
+    "u": "https://superiortype.com/fonts/nika-expanded",
+    "t": "Nika Expanded 16 Styles + Variable Latin Nika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/nika",
+    "t": "Nika 16 Styles + Variable Latin Nika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/nika-condensed",
+    "t": "Nika Condensed 16 Styles + Variable Latin Nika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/nika-extracondensed",
+    "t": "Nika ExtraCondensed 16 Styles + Variable Latin Nika"
+   },
+   {
+    "u": "https://superiortype.com/fonts/lenora",
+    "t": "Lenora 8 Styles + Variable Latin Lenora"
+   },
+   {
+    "u": "https://superiortype.com/fonts/lenora-grade",
+    "t": "Lenora Grade 8 Styles + Variable Latin Lenora"
+   },
+   {
+    "u": "https://superiortype.com/fonts/trans-sans",
+    "t": "Trans Sans 8 Styles + Variable Latin Trans Sans"
+   },
+   {
+    "u": "https://superiortype.com/fonts/mixtape",
+    "t": "Mixtape 18 Styles + Variable Latin Mixtape"
+   },
+   {
+    "u": "https://superiortype.com/fonts/mixtape-condensed",
+    "t": "Mixtape Condensed 18 Styles + Variable Latin Mixtape"
+   },
+   {
+    "u": "https://superiortype.com/fonts/mixtape-extracondensed",
+    "t": "Mixtape ExtraCondensed 18 Styles + Variable Latin Mixtape"
+   }
+  ],
+  "missing": [],
+  "tried": [
+   {
+    "u": "https://superiortype.com/fonts",
+    "n": 40,
+    "overlap": 3,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "tropical",
+  "name": "Tropical Type",
+  "start": "https://tropicaltype.com/",
+  "url": "https://tropicaltype.com/collections/all",
+  "have": 8,
+  "found": 27,
+  "added": [
+   {
+    "u": "https://tropicaltype.com/products/display-font-collection",
+    "t": "DISPLAY FONT COLLECTION"
+   },
+   {
+    "u": "https://tropicaltype.com/products/future-font-collection",
+    "t": "FUTURE FONT COLLECTION"
+   },
+   {
+    "u": "https://tropicaltype.com/products/texture-font-collection",
+    "t": "TEXTURE FONT COLLECTION"
+   },
+   {
+    "u": "https://tropicaltype.com/products/pastel-sans",
+    "t": "PASTEL SANS"
+   },
+   {
+    "u": "https://tropicaltype.com/products/icon-packs-to-match-fonts",
+    "t": "ICON PACKS ( TO MATCH FONTS)"
+   },
+   {
+    "u": "https://tropicaltype.com/products/poster-font-kit",
+    "t": "POSTER FONT KIT"
+   },
+   {
+    "u": "https://tropicaltype.com/products/alkaline",
+    "t": "ALKALINE SCRIPT"
+   },
+   {
+    "u": "https://tropicaltype.com/products/insignia-serif",
+    "t": "INSIGNIA SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/big-sexy-sans",
+    "t": "BIG SEXY SANS"
+   },
+   {
+    "u": "https://tropicaltype.com/products/vespa-serif",
+    "t": "VESPA SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/spilt-milk-brush-font",
+    "t": "SPILT MILK BRUSH FONT."
+   },
+   {
+    "u": "https://tropicaltype.com/products/disco-deco-graphic-font",
+    "t": "DISCO DECO - GRAPHIC FONT"
+   },
+   {
+    "u": "https://tropicaltype.com/products/haywire-condensed",
+    "t": "HAYWIRE CONDENSED"
+   },
+   {
+    "u": "https://tropicaltype.com/products/sundown-serif",
+    "t": "SUNDOWN SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/starc-serif",
+    "t": "STARC SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/cakewalk-serif",
+    "t": "CAKEWALK SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/mantra-modern",
+    "t": "MANTRA MODERN"
+   },
+   {
+    "u": "https://tropicaltype.com/products/brick-cult",
+    "t": "BRICK CULT"
+   },
+   {
+    "u": "https://tropicaltype.com/products/stylebender-serif",
+    "t": "STYLEBENDER SERIF V3"
+   },
+   {
+    "u": "https://tropicaltype.com/products/palace-serif",
+    "t": "PALACE SERIF"
+   },
+   {
+    "u": "https://tropicaltype.com/products/sunliner-revival",
+    "t": "SUNLINER REVIVAL"
+   }
+  ],
+  "missing": [
+   "https://tropicaltype.com/products/monte-carlo",
+   "https://tropicaltype.com/products/bontanica"
+  ],
+  "tried": [
+   {
+    "u": "https://tropicaltype.com/products",
+    "n": 7,
+    "overlap": 0,
+    "ok": false
+   },
+   {
+    "u": "https://tropicaltype.com/collections/all",
+    "n": 27,
+    "overlap": 6,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "newglyph",
+  "name": "Newglyph",
+  "start": "https://newglyph.com/",
+  "url": "https://newglyph.com/typeface",
+  "have": 13,
+  "found": 26,
+  "added": [
+   {
+    "u": "https://newglyph.com/typeface/romain-du-roi",
+    "t": "Romain du Roi ROMAIN DU ROI COLLECTION 108 STYLES 585 GLYPHS 2 VARIABLES from CHF 200 Romain du Roi"
+   },
+   {
+    "u": "https://newglyph.com/typeface/le-grand",
+    "t": "Le Grand ROMAIN DU ROI COLLECTION 18 STYLES 585 GLYPHS 2 VARIABLES from CHF 200 Le Grand"
+   },
+   {
+    "u": "https://newglyph.com/typeface/swissnow",
+    "t": "SwissNow SWISSKNIFE COLLECTION 20 STYLES 433 GLYPHS 1 VARIABLE from CHF 100 SwissNow"
+   },
+   {
+    "u": "https://newglyph.com/typeface/blvd-west",
+    "t": "Blvd West DISCOVERY COLLECTION 0 STYLE 315 GLYPHS from CHF 25 Blvd West"
+   },
+   {
+    "u": "https://newglyph.com/typeface/swissdin",
+    "t": "SwissDin SWISSKNIFE COLLECTION 20 STYLES 431 GLYPHS 1 VARIABLE from CHF 100 SwissDin"
+   },
+   {
+    "u": "https://newglyph.com/typeface/amazonia",
+    "t": "Amazonia CLASSIC COLLECTION 180 STYLES 537 GLYPHS 2 VARIABLES from CHF 200 Amazonia"
+   },
+   {
+    "u": "https://newglyph.com/typeface/alaska",
+    "t": "Alaska CLASSIC COLLECTION 240 STYLES 549 GLYPHS 1 VARIABLE from CHF 200 Alaska"
+   },
+   {
+    "u": "https://newglyph.com/typeface/oddity",
+    "t": "Oddity DISCOVERY COLLECTION 132 STYLES 427 GLYPHS 1 VARIABLE from CHF 100 Oddity"
+   },
+   {
+    "u": "https://newglyph.com/typeface/armada",
+    "t": "Armada DISCOVERY COLLECTION 8 STYLES 382 GLYPHS 1 VARIABLE from CHF 50 Armada"
+   },
+   {
+    "u": "https://newglyph.com/typeface/crystal",
+    "t": "Crystal CLASSIC COLLECTION 144 STYLES 434 GLYPHS 1 VARIABLE from CHF 200 Crystal"
+   },
+   {
+    "u": "https://newglyph.com/typeface/stardust",
+    "t": "Stardust DISCOVERY COLLECTION 132 STYLES 431 GLYPHS 1 VARIABLE from CHF 100 Stardust"
+   },
+   {
+    "u": "https://newglyph.com/typeface/alpaga",
+    "t": "Alpaga CLASSIC COLLECTION 96 STYLES 374 GLYPHS 1 VARIABLE from CHF 200 Alpaga"
+   },
+   {
+    "u": "https://newglyph.com/typeface/azaka",
+    "t": "Azaka DISCOVERY COLLECTION 11 STYLES 389 GLYPHS 1 VARIABLE from CHF 50 Azaka"
+   }
+  ],
+  "missing": [],
+  "tried": [
+   {
+    "u": "https://newglyph.com/typeface",
+    "n": 26,
+    "overlap": 13,
+    "ok": true
+   },
+   {
+    "u": "https://newglyph.com/typefaces",
+    "n": 26,
+    "overlap": 13,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "collletttivo",
+  "name": "Collletttivo",
+  "start": "https://www.collletttivo.it/",
+  "url": "https://www.collletttivo.it/typefaces",
+  "have": 7,
+  "found": 16,
+  "added": [
+   {
+    "u": "https://www.collletttivo.it/typefaces/mazius-display",
+    "t": "Discover Mazius Display family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/ribes",
+    "t": "Discover Ribes family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/mattone",
+    "t": "Discover Mattone family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/ortica",
+    "t": "Discover Ortica family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/messapia",
+    "t": "Discover Messapia family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/halibut",
+    "t": "Discover Halibut family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/sprat",
+    "t": "Discover Sprat family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/sneaky-times",
+    "t": "Discover Sneaky Times family"
+   },
+   {
+    "u": "https://www.collletttivo.it/typefaces/necto-mono",
+    "t": "Discover Necto Mono family"
+   }
+  ],
+  "missing": [],
+  "tried": [
+   {
+    "u": "https://www.collletttivo.it/typefaces",
+    "n": 16,
+    "overlap": 7,
+    "ok": true
+   }
+  ]
+ }
+]
