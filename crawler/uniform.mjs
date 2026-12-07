@@ -84,21 +84,6 @@ export function detectFace(fontName) {
   return out.filter((c, i) => out.findIndex(d => key(d) === key(c)) === i).slice(0, 8);
 }
 
-/** In page: how many characters of `text` this face is missing (they'd fall back to another font). */
-export async function missingGlyphs({ fam, weight, style, text }) {
-  const spec = s => `${style === "italic" ? "italic " : ""}${weight} 80px "${fam}", ${s}`;
-  try { await document.fonts.load(spec("serif"), text); } catch {}
-  const c = document.createElement("canvas").getContext("2d");
-  const miss = [];
-  for (const ch of new Set([...text.replace(/\s/g, "")])) {
-    // missing = the face draws it exactly like the fallback alone, with two different fallbacks
-    const w = f => { c.font = f; return c.measureText(ch).width; };
-    const same = fb => Math.abs(w(spec(fb)) - w(`${style === "italic" ? "italic " : ""}${weight} 80px ${fb}`)) < 0.01;
-    if (same("serif") && same("monospace")) miss.push(ch);
-  }
-  return miss;
-}
-
 /** In page: cover the page with the uniform specimen in this face. */
 export async function renderUniform({ face, sample, colors }) {
   document.getElementById("__uni")?.remove();

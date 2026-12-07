@@ -202,7 +202,7 @@ Everything below is on `main` and live unless marked otherwise.
   - the note line is hidden (the owner chose to keep it hidden).
 - **Font thumbnails:** a 5:2 frame on white.
   - `crawler/lib/specimen-frame.mjs` crops each uniform specimen to its words (1600×640, thumb 800×320) and shrinks text that's too tall.
-  - All 1,090 existing specimens were recoloured from #ededea to white and reframed by `scripts/uniform-reframe.mjs` (one-off; marks fonts `uniformFrame: 2`). The crawler now renders on white and frames new specimens the same way.
+  - All 1,090 existing specimens were recoloured from #ededea to white and reframed by a one-off script (`scripts/uniform-reframe.mjs`, since removed; it is in the git history; marks fonts `uniformFrame: 2`). The crawler now renders on white and frames new specimens the same way.
   - Non-uniform screenshots are cropped from the top.
 - **Foundry rating:** foundry and library cards have the heart vote.
   - Votes are stored in the existing Supabase `votes` table under `foundry:<id>`, so no new SQL was needed.
