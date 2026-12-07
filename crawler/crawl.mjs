@@ -479,10 +479,12 @@ async function uniformOne(ctx, page, cdp, font, f) {
   return "letters missing in " + cands.map(c => c.fam).join(", ");
 }
 async function uniform() {
+  // a uniform specimen drawn with an older headline for its script (e.g. the Hebrew one changed) is redrawn
+  const headChanged = x => x.shot === "uniform" && !!x.uniformHead && !!SAMPLE[x.uniformScript] && x.uniformHead !== SAMPLE[x.uniformScript].head;
   const ids = new Set(foundries.map(f => f.id));
   const noUniform = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.uniform === false; // `uniform: false` in foundries.yaml
   const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && x.shotId && !noUniform(x) &&
-    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt))
+    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x)))
     .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`uniform: ${due.length} fonts due`);
   const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
