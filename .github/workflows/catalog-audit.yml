@@ -1,0 +1,42 @@
+# TEMPORARY (remove before merging): read-only catalogue audit + preview capture on the work branch.
+# Never pushes and never deploys; results are uploaded as a run artifact.
+name: Catalog audit (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-fbgbuw]
+
+concurrency:
+  group: catalog-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Audit catalogues
+        run: node scripts/catalog-audit.mjs --out audit $( [ -f .audit-only ] && echo --only $(cat .audit-only) )
+      - name: Preview capture for the foundries listed in .audit-capture
+        if: hashFiles('.audit-capture') != ''
+        run: |
+          IDS=$(cat .audit-capture)
+          # forget when these catalogues were last read, so discovery runs again (additive: nothing is removed)
+          node -e 'const fs=require("fs");const ids=process.argv[1].split(",");const d=JSON.parse(fs.readFileSync("data/data.json"));for(const f of d.foundries)if(ids.includes(f.id)){delete f.catalogCheckedAt;delete f.discoverAttemptAt}fs.writeFileSync("data/data.json",JSON.stringify(d,null,1))' "$IDS"
+          node crawler/crawl.mjs --discover --capture --uniform --only "$IDS" --limit 800 --max-minutes 90
+          mkdir -p audit/shots
+          node -e 'const d=require("./data/data.json");const ids=process.argv[1].split(",");console.log(d.fonts.filter(f=>ids.includes(f.foundryId)).map(f=>f.id).join("\n"))' "$IDS" > audit/font-ids.txt
+          while read id; do cp public/shots/fonts/$id.* audit/shots/ 2>/dev/null || true; done < audit/font-ids.txt
+          cp data/data.json audit/data.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-audit
+          path: audit
