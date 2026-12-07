@@ -1060,7 +1060,7 @@ select.ctl{height:38px}
     const ws = f.weights, n = ws.length;
     const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
     const wname = i => (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
-    let layer = null, ticks = null, label = null, ready = false, loading = false, at = -1, onShow = null;
+    let layer = null, ticks = null, label = null, ready = false, loading = false, at = -1, onShow = null, stale = false;
     const build = () => {
       if (layer) return;
       layer = el("div","wscrub"); layer.style.backgroundSize = (n * 100) + "% 100%";
@@ -1078,12 +1078,17 @@ select.ctl{height:38px}
     const load = () => {
       if (loading) return; loading = true; build();
       const url = variantUrl(f, ".weights.webp"), im = new Image(); im.src = url;
-      (im.decode ? im.decode() : Promise.resolve()).then(() => { layer.style.backgroundImage = `url("${url}")`; ready = true; paint(); }).catch(() => { loading = false; });
+      (im.decode ? im.decode() : Promise.resolve()).then(() => {
+        // a page left open since before the strip was redrawn may expect another number of weights: its frames would
+        // land in the wrong places, so that card just keeps its still picture until the page is reloaded
+        if (im.naturalWidth && Math.round(im.naturalWidth / 800) !== n) { stale = true; sh.classList.remove("scrub"); sh.querySelectorAll(".wscrub,.wticks,.wlabel,.wslide").forEach(x => x.remove()); return; }
+        layer.style.backgroundImage = `url("${url}")`; ready = true; paint();
+      }).catch(() => { loading = false; });
     };
     if (!canHover.matches) return weightSlider();
     const leave = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
     card.addEventListener("pointermove", e => {
-      if (!canHover.matches || e.pointerType !== "mouse") return;
+      if (!canHover.matches || e.pointerType !== "mouse" || stale) return;
       const r = sh.getBoundingClientRect();
       if (e.clientY < r.top || e.clientY > r.bottom - 34) return leave(); // the Examine bar at the bottom keeps its own job
       build(); load();
