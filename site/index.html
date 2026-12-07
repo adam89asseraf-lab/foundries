@@ -631,6 +631,17 @@ select.ctl{height:38px}
   .examine span{display:none}
   .examine svg{width:14px;height:14px}
 }
+/* first-visit hints for the compare and like buttons */
+.hint{position:absolute;z-index:30;width:max-content;max-width:min(280px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;background:var(--ink);color:var(--paper);font:400 13px/1.35 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.18);animation:hintin .18s ease}
+.hint[hidden]{display:none}
+.hint::before{content:"";position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:var(--ink);transform:rotate(45deg)}
+.hint p{margin:0;position:relative}
+.hint .hintpos{font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;opacity:.6;margin-right:6px}
+.hint button{position:relative;flex:none;height:28px;padding:0 10px;border:1px solid var(--paper);background:transparent;color:var(--paper);font:600 12px/1 var(--ui);cursor:pointer}
+.hint button:hover{background:var(--paper);color:var(--ink)}
+.hint button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes hintin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
 </style>
 </head>
 <body>
@@ -1701,6 +1712,46 @@ select.ctl{height:38px}
   $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
   $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair")) closeLb(); };
+  // ---- First visit: two short hints, on the compare (+) button and then the like (heart), shown once
+  (() => {
+    let seen = false; try { seen = !!localStorage.getItem("fdx-hints"); } catch(e) {}
+    if (seen) return;
+    const steps = [{ sel: ".cmpbtn", text: "Add up to 6 fonts to compare them side by side." }];
+    if (votesOn) steps.push({ sel: ".vote", text: "Like the fonts you love. Likes decide what’s Most voted." });
+    let at = 0, tip = null, target = null, raf = 0;
+    const done = () => { try { localStorage.setItem("fdx-hints", "1"); } catch(e) {} if (tip) tip.remove(); tip = null; at = steps.length; mo.disconnect(); };
+    const next = () => { target = null; if (++at >= steps.length) done(); else place(); };
+    const blocked = () => !window.fdxConsent || document.querySelector(".ck-bar") || document.body.classList.contains("cmpopen") || !$("#lb").hidden;
+    const usable = b => { if (!b || !b.isConnected || !b.closest(".fcard")) return false; const r = b.getBoundingClientRect(), top = ($(".bar") || {}).offsetHeight || 0;
+      return r.width > 0 && r.top > top + 8 && r.bottom < innerHeight - 140; };
+    function place(){
+      raf = 0; if (at >= steps.length) return;
+      if (blocked()) { if (tip) tip.hidden = true; return; }
+      if (!usable(target)) target = [...document.querySelectorAll(".fcard " + steps[at].sel)].find(usable) || null;
+      if (!target) { if (tip) tip.hidden = true; return; }
+      if (!tip) { tip = el("div","hint"); tip.setAttribute("role","note"); document.body.append(tip); }
+      if (tip.dataset.step !== String(at)) {
+        const last = at === steps.length - 1, p = el("p");
+        if (steps.length > 1) p.append(el("span","hintpos", `${at + 1}/${steps.length}`));
+        p.append(steps[at].text);
+        const b = el("button","", last ? "Got it" : "Next"); b.type = "button"; b.onclick = () => last ? done() : next();
+        tip.replaceChildren(p, b); tip.dataset.step = at;
+      }
+      tip.hidden = false;
+      const r = target.getBoundingClientRect(), w = tip.offsetWidth, cx = r.left + r.width / 2;
+      const left = Math.max(12, Math.min(innerWidth - w - 12, cx + 22 - w));
+      tip.style.left = (left + scrollX) + "px"; tip.style.top = (r.bottom + scrollY + 10) + "px"; tip.style.setProperty("--ax", (cx - left) + "px");
+    }
+    const soon = () => { if (!raf && at < steps.length) raf = requestAnimationFrame(place); };
+    // using the button the hint points at counts as reading it (capture: the buttons stop propagation)
+    document.addEventListener("click", e => { if (at < steps.length && e.target.closest && e.target.closest(steps[at].sel)) next(); }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && tip && !tip.hidden) done(); });
+    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+    const mo = new MutationObserver(soon);
+    mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ["class"] });
+    mo.observe($("#out"), { childList: true }); mo.observe($("#lb"), { attributes: true, attributeFilter: ["hidden"] });
+    setTimeout(soon, 600);
+  })();
   $("#cmpOpen").onclick = openCompare;
   $("#cmpClose").onclick = closeCompare;
   $("#cmpClear").onclick = $("#cmpClear2").onclick = () => { cmp = []; saveCmp(); syncCmp(); };
