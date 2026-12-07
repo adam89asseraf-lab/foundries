@@ -97,20 +97,27 @@ export async function drawFrame({ frame, stackOf, size, text }) {
 }
 
 /** In page: one font size for every frame, so the words keep their place: the Regular fit, made smaller only when
- *  a heavier (wider) weight would run past the edge. */
-export async function sizeForFrames({ frames, stacks, text }) {
+ *  a heavier (wider) weight would run past the edge; a weight far wider than that is left out (tooWide). */
+export async function sizeForFrames({ frames, stacks, text, restAt = -1 }) {
   const h = document.getElementById("__uni_h"), b = document.getElementById("__uni_b");
   const hs0 = parseFloat(h.style.fontSize), bs0 = parseFloat(b.style.fontSize);
-  let wh = 0, wb = 0;
+  const room = innerWidth * 0.86; // the same width renderUniform fits the Regular to (7% margins each side)
+  const widths = [];
   for (const fr of frames) {
     const fams = (stacks[fr.fam] || [fr.fam]).map(f => `"${f}"`).join(",") + ",serif";
     try { await document.fonts.load(`${fr.style === "italic" ? "italic " : ""}${fr.css} 100px ${fams}`, text); } catch {}
     for (const el of [h, b]) { el.style.fontFamily = fams; el.style.fontWeight = fr.css; el.style.fontStyle = fr.style; el.style.fontVariationSettings = fr.vf ? `"wght" ${fr.w}` : "normal"; }
-    wh = Math.max(wh, h.scrollWidth); wb = Math.max(wb, b.scrollWidth);
+    widths.push(Math.max(h.scrollWidth / room, b.scrollWidth / room)); // 1 = exactly fills the room
   }
-  const room = innerWidth * 0.86; // the same width renderUniform fits the Regular to (7% margins each side)
-  const k = Math.min(1, room / wh, room / wb);
-  return { hs: +(hs0 * k).toFixed(2), bs: +(bs0 * k).toFixed(2) };
+  // all frames share one size so the words sit still while scrubbing. A weight much wider than the Regular (a family
+  // that also gets wider as it gets bolder, or a broken weight) would shrink every frame, the resting picture too, so
+  // it is left out instead: nothing is drawn smaller than MIN_FIT of the Regular's own fit.
+  const MIN_FIT = 0.75; // in here, not at module level: this function runs inside the page
+  const tooWide = [];
+  let need = 1;
+  frames.forEach((fr, i) => { if (i === restAt || widths[i] <= 1 / MIN_FIT) need = Math.max(need, widths[i]); else tooWide.push(i); });
+  const k = Math.min(1, 1 / need);
+  return { hs: +(hs0 * k).toFixed(2), bs: +(bs0 * k).toFixed(2), tooWide };
 }
 
 /** Up to 8 frames: keep the lightest and the heaviest, the rest spread evenly between. */

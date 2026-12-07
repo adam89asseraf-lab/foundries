@@ -660,10 +660,11 @@ async function weightsOne(page, cdp, font, f, outDir) {
   await page.evaluate(renderUniform, { face: { fam: regular.fam, stack: stacks[regular.fam] }, sample, colors: UNIFORM_COLORS });
   const ups = wf.upright.length ? wf.upright : [regular];
   const all = [...ups, ...(wf.italic ? [wf.italic] : [])];
-  const size = await page.evaluate(sizeForFrames, { frames: all, stacks, text });
+  const size = await page.evaluate(sizeForFrames, { frames: all, stacks, text, restAt: all.indexOf(regular) });
   // draw every frame; drop one that misses letters
   const shots = [];
-  for (const fr of all) {
+  for (const [i, fr] of all.entries()) {
+    if (size.tooWide.includes(i)) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: much wider than the Regular`); continue; }
     await page.evaluate(drawFrame, { frame: fr, stackOf: stacks[fr.fam], size, text });
     await sleep(120);
     const fb = await fallbackGlyphs(cdp);
@@ -700,6 +701,9 @@ async function weightsOne(page, cdp, font, f, outDir) {
     rep.frames = picked.map(x => x.s.fr.w);
     // the resting thumbnail is re-cut from the same run, so the first hover doesn't shift the picture
     fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb);
+  } else if (font.weightsRedo && !outDir) {
+    // a one-off redo of a thumbnail drawn too small: the Regular alone is still the right picture
+    fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb); rep.recut = true;
   }
   if (itFramed) {
     if (await frameDiff(itFramed.png, regFramed.png) < 0.6) rep.dropped.push("italic: looks the same as the upright");
@@ -722,7 +726,7 @@ function pilotPick(n) {
 }
 async function weights() {
   const ids = new Set(foundries.map(f => f.id));
-  const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && (!x.weightsAt || x.weightsAt < x.uniformAt) && (!x.weightsTry || olderThan(x.weightsTry, WEIGHTS_RETRY_DAYS) || x.weightsTry < x.uniformAt))
+  const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && x.weightsRedo || ids.has(x.foundryId) && x.shot === "uniform" && (!x.weightsAt || x.weightsAt < x.uniformAt) && (!x.weightsTry || olderThan(x.weightsTry, WEIGHTS_RETRY_DAYS) || x.weightsTry < x.uniformAt))
     .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`weights: ${due.length} fonts${PILOT ? " (pilot)" : ""}`);
   const outDir = WEIGHTS_OUT ? path.resolve(WEIGHTS_OUT) : "";
@@ -738,15 +742,20 @@ async function weights() {
         const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
         const r = await weightsOne(page, cdp, font, f, outDir);
         reports.push(r);
-        if (r.why) { Object.assign(font, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${font.id}: ${r.why.slice(0, 80)}`); }
+        // `weightsRedo` (set by hand in data.json): a one-off redo; a failed one gets one more night, then it is dropped
+        if (r.why) {
+          if (r.recut) { delete font.weights; delete font.weightsRedo; font.weightsAt = now(); } // the old strip no longer matches the new thumbnail
+          else if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
+          Object.assign(font, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${font.id}: ${r.why.slice(0, 80)}`); }
         else {
-          Object.assign(font, { weightsTry: now(), weightsAt: now() }); delete font.weightsFail;
+          Object.assign(font, { weightsTry: now(), weightsAt: now() }); delete font.weightsFail; delete font.weightsRedo;
           if (r.frames.length >= 2) font.weights = r.frames; else delete font.weights;
           if (r.italic != null) { font.italicShot = true; if (font.italics !== true) Object.assign(font, { italics: true, italicsAt: now() }); } else delete font.italicShot;
           ok++; log(`  ✓ weights ${font.id}: ${r.frames.join(",") || "-"}${r.italic != null ? " + italic" : ""} (${r.how || "faces"})${r.dropped.length ? " · dropped " + r.dropped.length : ""}`);
         }
       } catch (e) {
         reports.push({ id: font.id, name: font.name, foundry: font.foundryId, why: String(e.message).slice(0, 160) });
+        if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
         Object.assign(font, { weightsTry: now(), weightsFail: String(e.message).slice(0, 120) }); no++; log("  ✗ weights", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
     }
