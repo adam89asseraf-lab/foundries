@@ -355,13 +355,20 @@ const UNIFORM_RETRY_DAYS = 30;
 /** A type tester to draw the specimen from, when the font's own page shows it only in pictures (foundries.yaml):
  *  `testerUrl` on the foundry is a template ("…/type-tester?font={name}") or on a font a full URL; `testerName` on a font
  *  is its name in the tester when ours differs; `testerUrl: false` on a font leaves it out. */
-/** In the page: the first link one level below the font's own URL, preferring one named like the font (runs in the browser). */
+/**
+ * In the page: a member page one level below the font's own URL (/catalog/graphik -> /catalog/graphik/graphik), taken from
+ * links at any depth below it (style links like /catalog/graphik/graphik/thin count too), preferring the member named like
+ * the font. Runs in the browser.
+ */
 function memberPage(base) {
   const b = new URL(base), root = b.origin + b.pathname.replace(/\/$/, "") + "/";
-  const last = s => s.replace(/\/$/, "").split("/").pop().toLowerCase().replace(/[_-]+/g, "");
-  const subs = [...new Set([...document.querySelectorAll("a[href]")].map(a => { try { const u = new URL(a.href, location.href); return u.origin + u.pathname.replace(/\/$/, ""); } catch (e) { return ""; } })
-    .filter(u => u.startsWith(root) && !u.slice(root.length).includes("/") && !/trial|licen[cs]e|buy|cart|pdf|download|in-use/i.test(u.slice(root.length))))];
-  return subs.find(u => last(u) === last(base)) || subs[0] || null;
+  const norm = s => s.toLowerCase().replace(/[_-]+/g, "");
+  const own = norm(b.pathname.replace(/\/$/, "").split("/").pop());
+  const segs = [...new Set([...document.querySelectorAll("a[href]")].map(a => { try { const u = new URL(a.href, location.href); return u.origin + u.pathname; } catch (e) { return ""; } })
+    .filter(u => u.startsWith(root)).map(u => u.slice(root.length).split("/")[0])
+    .filter(s => s && !/trial|licen[cs]e|buy|cart|pdf|download|in-use|specimen/i.test(s)))];
+  const pick = segs.find(s => norm(s) === own) || segs.find(s => norm(s) === own + "text") || segs[0]; // Lyon -> Lyon Text
+  return pick ? root + pick : null;
 }
 function testerFor(font, f) {
   const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};

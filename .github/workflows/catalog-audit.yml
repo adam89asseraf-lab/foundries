@@ -52,7 +52,7 @@ jobs:
       - name: Save results on this branch (audit-out/, removed before merging)
         if: always()
         run: |
-          node -e 'for(const r of require("./audit/catalog-audit.json"))if(r.added&&r.added.length)console.log("ADDED",r.id,JSON.stringify(r.added.map(a=>a.u.replace(/^https?:\/\/[^/]+/,"")+" | "+a.t.slice(0,40))))'
+          [ -f audit/catalog-audit.json ] && node -e 'for(const r of require("./audit/catalog-audit.json"))if(r.added&&r.added.length)console.log("ADDED",r.id,JSON.stringify(r.added.map(a=>a.u.replace(/^https?:\/\/[^/]+/,"")+" | "+a.t.slice(0,40))))'
           rm -rf audit-out && mv audit audit-out
           git config user.name "foundries-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
