@@ -15,6 +15,7 @@ import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
 import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, SCRIPT_TESTS, scriptsFromSubsets, wrongFace } from "./uniform.mjs";
 import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
+import { discoverOne, nameFor, safeDecode, hash } from "./lib/discover.mjs";
 import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
 
 /* ---------- args ---------- */
@@ -95,90 +96,7 @@ async function homepages() {
 }
 
 /* ---------- catalogue discovery ---------- */
-const KW = /font|type|famil|product|collection|catalog|retail|fonderie|^l$|(^|\/)(l|shop|store|p)(\/|\*|$)/i;
-const EXCL = /trial|licen[cs]e|eula|blog|journal|news|gift|merch|cart|checkout|account|log-?in|sign-?in|about|contact|faq|terms|privacy|shipping|in-use|cookie|support|newsletter|press|jobs|career|imprint|impressum|legal|refund|apparel|t-shirt|tote|poster-shop|specimen-pdf|\.(zip|pdf)$/i;
-const BUNDLE = /bundle|collection-pack|complete-family-pack|\bpack\b/i;
-// top-level pages that are site sections, not fonts
-const NAV = /^(home|index|about|studio|customs?|contact|info|information|shop|shop-new|store|typefaces|fonts|type|trials?|trial-fonts|licen[cs]es?|licensing|eula|faqs?|privacy|privacy-policy|terms.*|cart|basket|bag|account|login|dashboard|checkout|work|projects|services|research|journal|blog|news|editorial|press.*|designers|articles|legal.*|editor|wiki|inuse|fontsinuse|fonts?-in-use|font-in-use|mockups|branding|free-fonts|type-tester|tester|tips|technical-specifications|irregular|disclaimer|imprint|search|newsletter|events|students|hardware|client-work|customize-fonts|collections|pages|products|downloads?|team|people|specimens?|catalogue|catalog|library|retail|[a-z]{2}(-[a-z]{2})?)$/i;
-
-function pickFonts(r, cfg) {
-  const excl = (cfg.exclude || []).map(s => new RegExp(s, "i"));
-  const bad = l => { const p = new URL(l.u).pathname; return EXCL.test(p) || EXCL.test(l.t) || excl.some(re => re.test(l.u) || re.test(l.t)); };
-  const dedupe = ls => { const seen = new Set(); return ls.filter(l => !seen.has(l.u) && seen.add(l.u)); };
-  let links = [];
-  if (cfg.fontLinkPattern) {
-    const re = new RegExp(cfg.fontLinkPattern, "i");
-    links = dedupe(r.all.filter(l => re.test(l.u)));
-  } else {
-    const kwGroups = r.groups.filter(g => KW.test(g.k) && !EXCL.test(g.k));
-    const best = gs => gs.filter(g => g.links.some(l => !bad(l))).sort((a, b) => b.n - a.n)[0];
-    // 1) parent-path group with a font-ish name, 2) same for /a/<id>/<slug> prefixes,
-    // 3) fonts living at top-level paths (/gela, /sk_saturnika), 4) a lone product page
-    const top = dedupe(r.all.filter(l => { const p = new URL(l.u).pathname.split("/").filter(Boolean); return p.length === 1 && !NAV.test(p[0]); }));
-    const g = best(kwGroups.filter(g => !g.k.endsWith("/*") && g.n >= 2)) || best(kwGroups.filter(g => g.k.endsWith("/*") && g.n >= 2));
-    if (g) links = g.links;
-    else if (top.filter(l => !bad(l)).length >= 3) links = top;
-    else { const one = best(kwGroups.filter(g => !g.k.endsWith("/*"))); if (one) links = one.links; }
-  }
-  links = links.filter(l => !bad(l));
-  const nonBundle = links.filter(l => !BUNDLE.test(new URL(l.u).pathname) && !BUNDLE.test(l.t));
-  return nonBundle.length ? nonBundle : links; // keep bundles only if bundles are all there is
-}
-
-const safeDecode = s => { try { return decodeURIComponent(s); } catch { return s; } };
-const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
-const CTA = /^(explore|view|buy|shop|more|discover|see|try|details|learn more|read more|open|go|font|fonts|typeface|new)$/i;
-function nameFor(text, slug) {
-  const words = String(text || "").replace(/[→↗›»]/g, " ").trim().split(/\s+/).filter(Boolean);
-  while (words.length > 1 && /^\d+$/.test(words[0])) words.shift(); // "6 Cyan Mono", catalogue ids
-  slug = slug.replace(/^\d{4,}-/, "");
-  // shortest leading run of words whose slug ends with the URL slug ("ABC Areal Explore" + areal -> "ABC Areal")
-  for (let k = 1; k <= Math.min(words.length, 8); k++) {
-    const s = slugify(words.slice(0, k).join(" "));
-    if (s === slug || s.endsWith("-" + slug) || s === slug.replace(/\d+$/, "")) return words.slice(0, k).join(" ");
-  }
-  const t = words.join(" ");
-  // Hebrew/Arabic/Cyrillic names: use the link text when the URL isn't Latin, or when the text also carries
-  // a Latin word from the URL ("ראפידה Rapida" for /rapidaheblatar). Skip glyph samples like "א".
-  if (t && t.length >= 3 && t.length <= 40 && /[\u0590-\u05FF\u0600-\u06FF\u0400-\u04FF]{2,}/.test(t) && !CTA.test(t)) {
-    const latin = (t.match(/[A-Za-z]{3,}/g) || []).map(w => w.toLowerCase());
-    if (/^x[0-9a-z]+$/.test(slug) || latin.some(w => slug.replace(/-/g, "").includes(w))) return t;
-  }
-  const slugIsWordy = /[a-z]{3,}/.test(slug) && !/^x[0-9a-z]+$/.test(slug);
-  if (t && t.length <= 32 && /\p{L}/u.test(t) && !CTA.test(t) && !slugIsWordy) return t;
-  return slug.replace(/[_-]+/g, " ").replace(/\d+$/, "").trim().split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-}
-
-async function discoverOne(page, f) {
-  const start = f.cfg?.catalogUrl || f.catalogUrl || f.url;
-  // `fontUrls`: a hand-written list for catalogues the crawler can't read (JS-only cards, one-page sites with #anchors)
-  if (Array.isArray(f.cfg?.fontUrls) && f.cfg.fontUrls.length)
-    return { url: start, links: f.cfg.fontUrls.map(x => typeof x === "string" ? { u: x, t: "" } : { u: x.url, t: x.name || "", name: x.name }).filter(l => l.u) };
-  const tryUrl = async url => {
-    await open(page, url);
-    await page.evaluate(hideCookieBanners).catch(() => {});
-    for (let i = 0; i < 8; i++) { await page.evaluate(() => window.scrollBy(0, innerHeight * 2)); await sleep(350); } // lazy lists
-    return page.evaluate(discoverLinks);
-  };
-  let r = await tryUrl(start), url = start;
-  let picked = pickFonts(r, f.cfg || {});
-  if (!picked.length && !f.cfg?.catalogUrl) {
-    const nav = r.nav.find(n => n.u.startsWith(r.origin) && n.u.replace(/\/$/, "") !== start.replace(/\/$/, ""));
-    if (nav) { url = nav.u; r = await tryUrl(url); picked = pickFonts(r, f.cfg || {}); }
-  }
-  if (!picked.length && !f.cfg?.catalogUrl && r.shopify) { url = r.origin + "/collections/all"; r = await tryUrl(url); picked = pickFonts(r, f.cfg || {}); }
-  // paginated catalogues (`paginate: true`): follow ?page=2, 3, … until a page adds nothing new
-  if (f.cfg?.paginate && picked.length) {
-    const seen = new Set(picked.map(l => l.u));
-    for (let n = 2; n <= 80 && !timeUp(); n++) {
-      const pageUrl = url + (url.includes("?") ? "&" : "?") + "page=" + n;
-      const more = pickFonts(await tryUrl(pageUrl), f.cfg || {}).filter(l => !seen.has(l.u));
-      if (!more.length) break;
-      more.forEach(l => { seen.add(l.u); picked.push(l); });
-    }
-  }
-  return { url, links: picked };
-}
+// pickFonts, nameFor and discoverOne live in lib/discover.mjs (shared with scripts/catalog-audit.mjs)
 
 /** Add newly seen links as fonts. Returns the new font records. */
 function addFonts(f, links, markNew) {
@@ -259,7 +177,8 @@ async function discover(release = false) {
     }
     const ctx = await newContext(); const page = await ctx.newPage();
     try {
-      const { url, links } = await discoverOne(page, f);
+      const { url, links, tried } = await discoverOne(page, f, { release, timeUp });
+      if (tried.length) log(`  ${f.id}: looked for a fuller list: ${tried.map(t => `${t.u} (${t.error || t.n + " fonts" + (t.ok ? ", used" : "")})`).join("; ")}`);
       const wasChecked = !!f.catalogCheckedAt;
       if (f.rescan && links.length) { // a rescan drops fonts that are no longer in the catalogue
         const keep = new Set(links.map(l => l.u.replace(/\/$/, "")));
@@ -436,6 +355,21 @@ const UNIFORM_RETRY_DAYS = 30;
 /** A type tester to draw the specimen from, when the font's own page shows it only in pictures (foundries.yaml):
  *  `testerUrl` on the foundry is a template ("…/type-tester?font={name}") or on a font a full URL; `testerName` on a font
  *  is its name in the tester when ours differs; `testerUrl: false` on a font leaves it out. */
+/**
+ * In the page: a member page one level below the font's own URL (/catalog/graphik -> /catalog/graphik/graphik), taken from
+ * links at any depth below it (style links like /catalog/graphik/graphik/thin count too), preferring the member named like
+ * the font. Runs in the browser.
+ */
+function memberPage(base) {
+  const b = new URL(base), root = b.origin + b.pathname.replace(/\/$/, "") + "/";
+  const norm = s => s.toLowerCase().replace(/[_-]+/g, "");
+  const own = norm(b.pathname.replace(/\/$/, "").split("/").pop());
+  const segs = [...new Set([...document.querySelectorAll("a[href]")].map(a => { try { const u = new URL(a.href, location.href); return u.origin + u.pathname; } catch (e) { return ""; } })
+    .filter(u => u.startsWith(root)).map(u => u.slice(root.length).split("/")[0])
+    .filter(s => s && !/trial|licen[cs]e|buy|cart|pdf|download|in-use|specimen/i.test(s)))];
+  const pick = segs.find(s => norm(s) === own) || segs.find(s => norm(s) === own + "text") || segs[0]; // Lyon -> Lyon Text
+  return pick ? root + pick : null;
+}
 function testerFor(font, f) {
   const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
   const tpl = ov.testerUrl ?? f.cfg?.testerUrl;
@@ -454,7 +388,18 @@ async function uniformOne(ctx, page, cdp, font, f) {
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   }
-  const found = await page.evaluate(detectFace, tester?.name || font.name);
+  let found = await page.evaluate(detectFace, tester?.name || font.name);
+  // a family overview page (Commercial Type's /catalog/graphik lists Graphik, Graphik Wide, …) often loads no webfont;
+  // its members' pages (/catalog/graphik/graphik) do, so try the member named like the family, else the first one
+  if (!found.length && !tester && !font.gf) {
+    const sub = await page.evaluate(memberPage, font.url).catch(() => null);
+    if (sub) {
+      await open(page, sub); await prepare(page);
+      for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
+      await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
+      found = await page.evaluate(detectFace, font.name);
+    }
+  }
   if (!found.length) return "no webfont for this font on its page";
   // never draw with a face that is plainly another design or font (a mono sibling, the site's font, another family);
   // on a type tester only a face named like the font counts (an unknown name shows some other font)
