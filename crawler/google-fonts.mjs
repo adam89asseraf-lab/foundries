@@ -33,13 +33,13 @@ export async function googleFamilies({ limit = 300, newDays = 30, include = [] }
   const picked = all.filter(f => want.has(f.family.toLowerCase()) && !popular.includes(f) && !fresh.includes(f));
   const unknown = [...want].filter(w => !all.some(f => f.family.toLowerCase() === w));
   if (unknown.length) console.warn("  google fonts: not found in Google's list:", unknown.join(", "));
-  return [...popular, ...fresh, ...picked].map(f => {
+  const out = [...popular, ...fresh, ...picked].map(f => {
     const weights = Object.keys(f.fonts).filter(k => !k.endsWith("i")).map(Number).sort((a, b) => a - b);
     // show a font's own script when it has one (Noto Sans JP in Japanese); Cyrillic/Greek-capable Latin fonts stay Latin
     const native = f.subsets.find(s => SAMPLES[s] && !["latin", "cyrillic", "greek"].includes(s));
     const script = native || (f.subsets.includes("latin") ? "latin" : (f.subsets.find(s => SAMPLES[s]) || "latin"));
     return {
-      u: "https://fonts.google.com/specimen/" + f.family.replace(/ /g, "+"),
+      u: specimenUrl(f.family),
       t: f.family,
       family: f.family,
       category: f.stroke === "Slab Serif" || (f.classifications || []).some(c => /slab/i.test(c)) ? "Slab" : (CAT[f.category] || null),
@@ -54,7 +54,11 @@ export async function googleFamilies({ limit = 300, newDays = 30, include = [] }
       picked: picked.includes(f),
     };
   });
+  // every family Google still serves, so a family that only slipped in popularity can be kept
+  out.served = new Set(all.map(f => specimenUrl(f.family)));
+  return out;
 }
+const specimenUrl = family => "https://fonts.google.com/specimen/" + family.replace(/ /g, "+");
 
 /** Specimen HTML in the index's own look: label, the family name huge, then sample lines in up to 3 weights. */
 export function specimenHtml(g) {

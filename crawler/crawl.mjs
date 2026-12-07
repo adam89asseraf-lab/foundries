@@ -230,8 +230,10 @@ async function discover(release = false) {
         // Google: top N by popularity (+ include list; new releases only with includeNew). Fontshare: the whole catalogue.
         const fams = src === "fontshare" ? await fontshareFamilies()
           : await googleFamilies({ limit: f.cfg.limit || 300, newDays: f.cfg.includeNew ? 30 : 0, include: f.cfg.include || [] });
-        // drop families that fell out of the list (or after lowering `limit`), with their screenshots
+        // drop families that left the catalogue, with their screenshots. A Google family stays once listed, even when
+        // it slips out of the top N: dropping it on a popularity reshuffle deleted pictures that open pages still showed.
         const keep = new Set(fams.map(g => g.u));
+        if (src === "google-fonts") for (const x of data.fonts) if (x.foundryId === f.id && fams.served.has(x.url) && !f.cfg?.fonts?.[slugify(x.name)]?.skip) keep.add(x.url);
         for (const x of data.fonts.filter(x => x.foundryId === f.id && !keep.has(x.url))) removeShot(x.shotId || `fonts/${x.id}`);
         data.fonts = data.fonts.filter(x => x.foundryId !== f.id || keep.has(x.url));
         const have = new Set(data.fonts.filter(x => x.foundryId === f.id).map(x => x.url));
