@@ -394,7 +394,7 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .fcard .fprops{gap:0}
 .fcard .fshot{position:relative}
 .examine{position:absolute;left:0;right:0;bottom:0;z-index:2;height:34px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:#121214;color:#fff;font:500 11px/1 var(--tagmono);text-transform:uppercase;letter-spacing:.06em;cursor:zoom-in;transform:translateY(101%);transition:transform .18s ease}
-.fcard:hover .examine,.examine:focus-visible{transform:none}
+.fcard:hover .examine,.examine:focus-visible,.fcard.hintshow .examine{transform:none}
 .examine:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (hover:none){.examine{transform:none;height:30px}}
 @media (prefers-reduced-motion:reduce){.examine{transition:none}}
@@ -631,7 +631,10 @@ select.ctl{height:38px}
   .examine span{display:none}
   .examine svg{width:14px;height:14px}
 }
-/* first-visit hints for the compare and like buttons */
+/* the title is the home link: clears every filter */
+.homelink{display:inline-block;color:inherit;text-decoration:none}
+.homelink:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* first-visit hints for the examine, compare and like buttons */
 .hint{position:absolute;z-index:30;width:max-content;max-width:min(280px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;background:var(--ink);color:var(--paper);font:400 13px/1.35 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.18);animation:hintin .18s ease}
 .hint[hidden]{display:none}
 .hint::before{content:"";position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:var(--ink);transform:rotate(45deg)}
@@ -647,7 +650,7 @@ select.ctl{height:38px}
 <body>
 <div class="wrap mastwrap">
   <header class="mast">
-    <div class="mleft"><div class="eyebrow erow">Type &amp; foundry index<button class="tplay" id="titlePlay" type="button" aria-pressed="true" aria-label="Pause title animation" title="Pause title animation" hidden><svg class="ipause" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><rect width="3" height="9"/><rect x="5" width="3" height="9"/></svg><svg class="iplay" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg></button></div><h1><span class="title" id="title">Found rizz</span></h1></div>
+    <div class="mleft"><div class="eyebrow erow">Type &amp; foundry index<button class="tplay" id="titlePlay" type="button" aria-pressed="true" aria-label="Pause title animation" title="Pause title animation" hidden><svg class="ipause" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><rect width="3" height="9"/><rect x="5" width="3" height="9"/></svg><svg class="iplay" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg></button></div><h1><a class="homelink" id="homeLink" href="./" aria-label="Foundrizz home"><span class="title" id="title">Found rizz</span></a></h1></div>
     <div class="mright">
       <div class="stats" id="stats" aria-live="polite"></div>
       <nav class="tabs-main" aria-label="Views">
@@ -1719,13 +1722,19 @@ select.ctl{height:38px}
   $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair")) closeLb(); };
   // ---- First visit: two short hints, on the compare (+) button and then the like (heart), shown once
   (() => {
-    let seen = false; try { seen = !!localStorage.getItem("fdx-hints"); } catch(e) {}
-    if (seen) return;
-    const steps = [{ sel: ".cmpbtn", text: "Add up to 6 fonts to compare them side by side." }];
-    if (votesOn) steps.push({ sel: ".vote", text: "Like the fonts you love. Likes decide what’s Most voted." });
+    // remembers which hints were seen ("1" from before the Examine hint means compare and like were)
+    let seen = []; try { const v = localStorage.getItem("fdx-hints"); seen = v === "1" ? ["cmp","vote"] : JSON.parse(v || "[]"); } catch(e) {}
+    const touch = matchMedia("(hover: none)").matches;
+    const steps = [
+      { id: "examine", sel: ".examine", text: "" },
+      { id: "cmp", sel: ".cmpbtn", text: "Add up to 6 fonts to compare them side by side." },
+      ...(votesOn ? [{ id: "vote", sel: ".vote", text: "Like the fonts you love. Likes decide what’s Most voted." }] : [])
+    ].filter(st => !seen.includes(st.id));
+    if (!steps.length) return;
     let at = 0, tip = null, target = null, raf = 0;
-    const done = () => { try { localStorage.setItem("fdx-hints", "1"); } catch(e) {} if (tip) tip.remove(); tip = null; at = steps.length; mo.disconnect(); };
-    const next = () => { target = null; if (++at >= steps.length) done(); else place(); };
+    const show = c => document.querySelectorAll(".fcard.hintshow").forEach(x => x !== c && x.classList.remove("hintshow"));
+    const done = () => { try { localStorage.setItem("fdx-hints", JSON.stringify([...new Set([...seen, ...steps.map(st => st.id)])])); } catch(e) {} if (tip) tip.remove(); tip = null; at = steps.length; show(null); mo.disconnect(); };
+    const next = () => { target = null; show(null); if (++at >= steps.length) done(); else place(); };
     const blocked = () => !window.fdxConsent || document.querySelector(".ck-bar") || document.body.classList.contains("cmpopen") || !$("#lb").hidden;
     const usable = b => { if (!b || !b.isConnected || !b.closest(".fcard")) return false; const r = b.getBoundingClientRect(), top = ($(".bar") || {}).offsetHeight || 0;
       return r.width > 0 && r.top > top + 8 && r.bottom < innerHeight - 140; };
@@ -1733,9 +1742,13 @@ select.ctl{height:38px}
       raf = 0; if (at >= steps.length) return;
       if (blocked()) { if (tip) tip.hidden = true; return; }
       if (!usable(target)) target = [...document.querySelectorAll(".fcard " + steps[at].sel)].find(usable) || null;
-      if (!target) { if (tip) tip.hidden = true; return; }
+      if (!target) { if (tip) tip.hidden = true; show(null); return; }
+      // the Examine bar only slides up on hover: keep it up on the card the hint points at
+      const card = target.closest(".fcard"); show(card); if (steps[at].id === "examine") card.classList.add("hintshow"); else card.classList.remove("hintshow");
       if (!tip) { tip = el("div","hint"); tip.setAttribute("role","note"); document.body.append(tip); }
-      if (tip.dataset.step !== String(at)) {
+      // on small screens Examine is the round ⤢ button in the specimen's corner, not the bar along its bottom
+      if (steps[at].id === "examine") steps[at].text = getComputedStyle(target).borderRadius !== "0px" ? "Tap ⤢ on a specimen to see it full screen." : touch ? "Tap Examine font to see a specimen full screen." : "Hover a specimen and click Examine font to see it full screen.";
+      if (tip.dataset.step !== String(at) || tip.dataset.text !== steps[at].text) { tip.dataset.text = steps[at].text;
         const last = at === steps.length - 1, p = el("p");
         if (steps.length > 1) p.append(el("span","hintpos", `${at + 1}/${steps.length}`));
         p.append(steps[at].text);
@@ -1743,9 +1756,11 @@ select.ctl{height:38px}
         tip.replaceChildren(p, b); tip.dataset.step = at;
       }
       tip.hidden = false;
+      // a button inside the specimen: put the hint under the specimen, never over it
       const r = target.getBoundingClientRect(), w = tip.offsetWidth, cx = r.left + r.width / 2;
+      const shot = target.closest(".fshot"), below = shot ? shot.getBoundingClientRect().bottom : r.bottom;
       const left = Math.max(12, Math.min(innerWidth - w - 12, cx + 22 - w));
-      tip.style.left = (left + scrollX) + "px"; tip.style.top = (r.bottom + scrollY + 10) + "px"; tip.style.setProperty("--ax", (cx - left) + "px");
+      tip.style.left = (left + scrollX) + "px"; tip.style.top = (below + scrollY + 10) + "px"; tip.style.setProperty("--ax", (cx - left) + "px");
     }
     const soon = () => { if (!raf && at < steps.length) raf = requestAnimationFrame(place); };
     // using the button the hint points at counts as reading it (capture: the buttons stop propagation)
@@ -1758,6 +1773,21 @@ select.ctl{height:38px}
     setTimeout(soon, 600);
   })();
   $("#cmpOpen").onclick = openCompare;
+  // header title: back to the Fonts home with every filter and search cleared (compare list, likes and grid size stay)
+  $("#homeLink").addEventListener("click", e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (!$("#lb").hidden) closeLb();
+    if (!$("#cmp").hidden) closeCompare();
+    Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
+    fstate.props.clear(); fstate.tags.clear(); wantFont = null;
+    Object.assign(state, { q:"", kind:null, onlyNew:false, sort:"order" }); state.tags.clear();
+    $("#fq").value = ""; $("#q").value = ""; $("#fSort").value = "popular"; $("#sort").value = "order"; $("#fBest").value = "";
+    document.querySelectorAll(".bar.open").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".filtersBtn").forEach(b => b.setAttribute("aria-expanded", "false"));
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    render(); window.scrollTo({ top: 0 });
+  });
   $("#cmpClose").onclick = closeCompare;
   $("#cmpClear").onclick = $("#cmpClear2").onclick = () => { cmp = []; saveCmp(); syncCmp(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#cmp").hidden && $("#lb").hidden) { closeCompare(); return; } });
