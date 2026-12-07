@@ -608,9 +608,11 @@ async function weightsOne(page, cdp, font, f, outDir) {
   const size = await page.evaluate(sizeForFrames, { frames: all, stacks, text, restAt: all.indexOf(regular) });
   // draw every frame; drop one that misses letters
   const shots = [];
+  // the Regular's baseline in each line, which every other weight is lined up to
+  const baseline = await page.evaluate(drawFrame, { frame: regular, stackOf: stacks[regular.fam], size, text });
   for (const [i, fr] of all.entries()) {
     if (size.tooWide.includes(i)) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: much wider than the Regular`); continue; }
-    await page.evaluate(drawFrame, { frame: fr, stackOf: stacks[fr.fam], size, text });
+    await page.evaluate(drawFrame, { frame: fr, stackOf: stacks[fr.fam], size, text, base: Array.isArray(baseline) ? baseline : null });
     await sleep(120);
     const fb = await fallbackGlyphs(cdp);
     if (fb !== 0) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: ${fb} letters missing`); continue; }

@@ -83,17 +83,29 @@ export function weightFaces({ fam, stack }) {
 }
 
 /** In page: draw one frame on the uniform layer (made by renderUniform) in this face; size: {hs, bs} to use. */
-export async function drawFrame({ frame, stackOf, size, text }) {
+export async function drawFrame({ frame, stackOf, size, text, base }) {
   const fams = (stackOf || [frame.fam]).map(f => `"${f}"`).join(",") + ",serif";
-  for (const id of ["__uni_h", "__uni_b"]) {
-    const el = document.getElementById(id); if (!el) return false;
+  const els = ["__uni_h", "__uni_b"].map(id => document.getElementById(id));
+  if (els.some(el => !el)) return false;
+  for (const el of els) {
     el.style.fontFamily = fams; el.style.fontWeight = frame.css; el.style.fontStyle = frame.style;
     el.style.fontVariationSettings = frame.vf ? `"wght" ${frame.w}` : "normal";
-    if (size) el.style.fontSize = (id === "__uni_h" ? size.hs : size.bs) + "px";
+    if (size) el.style.fontSize = (el.id === "__uni_h" ? size.hs : size.bs) + "px";
+    el.style.transform = "none";
   }
   try { await document.fonts.load(`${frame.style === "italic" ? "italic " : ""}${frame.css} 100px ${fams}`, text); } catch {}
   await document.fonts.ready;
-  return true;
+  // Each weight sits on the same baseline. Separate font files per weight can carry different vertical metrics, which
+  // would move the line up or down between frames (the words jump while scrubbing): measure where the baseline falls
+  // in its line (a zero-size marker sits on it) and shift the line to where the Regular's falls (`base`).
+  const at = [];
+  for (const el of els) {
+    let mk = el.querySelector(":scope > .__bl");
+    if (!mk) { mk = document.createElement("span"); mk.className = "__bl"; mk.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; el.prepend(mk); }
+    at.push(mk.getBoundingClientRect().bottom - el.getBoundingClientRect().top);
+  }
+  if (base) els.forEach((el, i) => { const d = base[i] - at[i]; if (Math.abs(d) > 0.25) el.style.transform = `translateY(${d.toFixed(2)}px)`; });
+  return at;
 }
 
 /** In page: one font size for every frame, so the words keep their place: the Regular fit, made smaller only when
@@ -102,22 +114,25 @@ export async function sizeForFrames({ frames, stacks, text, restAt = -1 }) {
   const h = document.getElementById("__uni_h"), b = document.getElementById("__uni_b");
   const hs0 = parseFloat(h.style.fontSize), bs0 = parseFloat(b.style.fontSize);
   const room = innerWidth * 0.86; // the same width renderUniform fits the Regular to (7% margins each side)
-  const widths = [];
+  const wh = [], wb = []; // how wide each frame's headline and sentence are; 1 = exactly fills the room
   for (const fr of frames) {
     const fams = (stacks[fr.fam] || [fr.fam]).map(f => `"${f}"`).join(",") + ",serif";
     try { await document.fonts.load(`${fr.style === "italic" ? "italic " : ""}${fr.css} 100px ${fams}`, text); } catch {}
     for (const el of [h, b]) { el.style.fontFamily = fams; el.style.fontWeight = fr.css; el.style.fontStyle = fr.style; el.style.fontVariationSettings = fr.vf ? `"wght" ${fr.w}` : "normal"; }
-    widths.push(Math.max(h.scrollWidth / room, b.scrollWidth / room)); // 1 = exactly fills the room
+    wh.push(h.scrollWidth / room); wb.push(b.scrollWidth / room);
   }
-  // all frames share one size so the words sit still while scrubbing. A weight much wider than the Regular (a family
-  // that also gets wider as it gets bolder, or a broken weight) would shrink every frame, the resting picture too, so
-  // it is left out instead: nothing is drawn smaller than MIN_FIT of the Regular's own fit.
-  const MIN_FIT = 0.75; // in here, not at module level: this function runs inside the page
+  // All frames share one size so the words sit still while scrubbing; the headline and the sentence are sized apart,
+  // so a sentence that already fills the width (condensed fonts, held back by their height) never shrinks the headline.
+  // A weight whose headline is far wider than the Regular's (a family that widens as it gets bolder, or a broken
+  // weight) would shrink every frame, the resting picture too, so it is left out instead (tooWide).
+  const MIN_FIT = 0.75, MIN_FIT_BODY = 0.5; // in here, not at module level: this function runs inside the page
   const tooWide = [];
-  let need = 1;
-  frames.forEach((fr, i) => { if (i === restAt || widths[i] <= 1 / MIN_FIT) need = Math.max(need, widths[i]); else tooWide.push(i); });
-  const k = Math.min(1, 1 / need);
-  return { hs: +(hs0 * k).toFixed(2), bs: +(bs0 * k).toFixed(2), tooWide };
+  let needH = 1, needB = 1;
+  frames.forEach((fr, i) => {
+    if (i !== restAt && (wh[i] > 1 / MIN_FIT || wb[i] > 1 / MIN_FIT_BODY)) { tooWide.push(i); return; }
+    needH = Math.max(needH, wh[i]); needB = Math.max(needB, wb[i]);
+  });
+  return { hs: +(hs0 / needH).toFixed(2), bs: +(bs0 / needB).toFixed(2), tooWide };
 }
 
 /** Up to 8 frames: keep the lightest and the heaviest, the rest spread evenly between. */
