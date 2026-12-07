@@ -604,9 +604,26 @@ select.ctl{height:38px}
 .hint button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes hintin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hint{animation:none}}
+/* ===== Loading: no jumps, and a gentle intro (Dec 2026) ===== */
+/* until the first data render, #out keeps a screen's height so the status line and "Cookie settings" don't start
+   under the header and then get shoved down by the cards */
+body.boot #out{min-height:100vh}
+/* the rotating title is a fixed-height block, so swapping faces can't change the header's height through the line box */
+.mast h1 .title{display:block}
+/* intro, once per page load (body.intro is removed after it plays): header, filter bar and the first cards rise in.
+   Thumbnails are never faded (they are what the browser measures as "page shown"); cards only move, their text fades. */
+@keyframes fdxRise{from{transform:translateY(10px)}to{transform:none}}
+@keyframes fdxFade{from{opacity:0}to{opacity:1}}
+body.intro .mleft,body.intro .mright,body.intro .bar:not([hidden]){animation:fdxRise .5s cubic-bezier(.2,.7,.2,1) backwards,fdxFade .5s ease-out backwards}
+body.intro .mright{animation-delay:.08s}
+body.intro .bar:not([hidden]){animation-delay:.16s}
+body.intro .fgrid > .fcard:nth-child(-n+9){animation:fdxRise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
+body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-out backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
+@media (prefers-reduced-motion:reduce){body.intro *{animation:none!important}}
 </style>
+<script>window.__dataReq = fetch("data/data.json", { cache: "no-cache" }); window.__dataReq.catch(() => {}); /* start the font list download before the page script is read */</script>
 </head>
-<body>
+<body class="boot intro">
 <div class="wrap mastwrap">
   <header class="mast">
     <div class="mleft"><div class="eyebrow erow">Type &amp; foundry index<button class="tplay" id="titlePlay" type="button" aria-pressed="true" aria-label="Pause title animation" title="Pause title animation" hidden><svg class="ipause" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><rect width="3" height="9"/><rect x="5" width="3" height="9"/></svg><svg class="iplay" width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><path d="M0 0l8 4.5L0 9z"/></svg></button></div><h1><a class="homelink" id="homeLink" href="./" aria-label="Foundrizz home"><span class="title" id="title">Found rizz</span></a></h1></div>
@@ -1362,13 +1379,13 @@ select.ctl{height:38px}
     if (!done.length) { out.append(el("p","empty", items.length ? "No font screenshots yet. They appear here as the crawl captures each foundry's catalogue." : "")); return; }
     if (!list.length) { out.append(el("p","empty","No fonts match. Clear the search or pick another foundry.")); return; }
     fontsVisible = list; lbList = list.filter(f => f.shotId);
-    const cardFor = f => {
+    const cardFor = (f, i = 99) => {
       const fd = byId.get(f.foundryId) || {};
-      const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel");
+      const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel"); if (i < 9) c.style.setProperty("--i", i);
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
       const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
-      if (f.shotId) { const img = el("img"); onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.loading = "lazy"; img.decoding = "async"; sh.append(img); }
+      if (f.shotId) { const img = el("img"); img.loading = i < 6 ? "eager" : "lazy"; if (i < 2) img.fetchPriority = "high"; onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
       const nm = el("div","fname", f.name); if (isRTL(f.name)) nm.dir = "rtl";
@@ -1396,7 +1413,7 @@ select.ctl{height:38px}
     const more = n => {
       const end = Math.min(list.length, shown + n);
       const frag = document.createDocumentFragment();
-      for (let i = shown; i < end; i++) frag.append(cardFor(list[i]));
+      for (let i = shown; i < end; i++) frag.append(cardFor(list[i], i));
       box.append(frag); shown = end; fstate.limit = Math.max(PAGE, shown);
       if (shown >= list.length) { if (io) io.disconnect(); io = null; pumpNow = null; sentinel.remove(); }
     };
@@ -1696,7 +1713,7 @@ select.ctl{height:38px}
     // using the button the hint points at counts as reading it (capture: the buttons stop propagation)
     document.addEventListener("click", e => { if (at < steps.length && e.target.closest && e.target.closest(steps[at].sel)) next(); }, true);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && tip && !tip.hidden) done(); });
-    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon); addEventListener("animationend", soon); // the intro moves cards a few px: place the tip again once it ends
     const mo = new MutationObserver(soon);
     mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ["class"] });
     mo.observe($("#out"), { childList: true }); mo.observe($("#lb"), { attributes: true, attributeFilter: ["hidden"] });
@@ -1733,7 +1750,7 @@ select.ctl{height:38px}
     try {
       // fixes made on admin.html (category, name, hidden), read alongside the data
       const ovReq = VOTES.url ? fetch(VOTES.url + "/rest/v1/font_overrides?select=font_id,category,name,hidden", { headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key } }).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]);
-      const r = await fetch("data/data.json", { cache: "no-cache" });
+      const r = await (window.__dataReq || fetch("data/data.json", { cache: "no-cache" }));
       if (!r.ok) throw new Error(r.status);
       const snap = await r.json();
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
@@ -1743,9 +1760,10 @@ select.ctl{height:38px}
       const d = snap.updatedAt ? new Date(snap.updatedAt) : null;
       $("#status").textContent = $("#status").dataset.base = d ? "Updated " + d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) : "";
       if (votesOn) { $("#optVotes").hidden = false; $("#optFVotes").hidden = false; }
-      render(); loadVotes(); loadTierScores(); syncCmp(); openFontParam();
+      render(); document.body.classList.remove("boot"); setTimeout(() => document.body.classList.remove("intro"), 1400);
+      loadVotes(); loadTierScores(); syncCmp(); openFontParam();
     } catch(e) {
-      $("#status").textContent = "The index couldn't load. Reload the page to try again.";
+      $("#status").textContent = "The index couldn't load. Reload the page to try again."; document.body.classList.remove("boot", "intro");
     }
   })();
 })();
