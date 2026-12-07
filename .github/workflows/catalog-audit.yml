@@ -6,6 +6,9 @@ on:
   push:
     branches: [claude/project-thread-fbgbuw]
 
+permissions:
+  contents: write
+
 concurrency:
   group: catalog-audit
   cancel-in-progress: true
@@ -35,8 +38,12 @@ jobs:
           node -e 'const d=require("./data/data.json");const ids=process.argv[1].split(",");console.log(d.fonts.filter(f=>ids.includes(f.foundryId)).map(f=>f.id).join("\n"))' "$IDS" > audit/font-ids.txt
           while read id; do cp public/shots/fonts/$id.* audit/shots/ 2>/dev/null || true; done < audit/font-ids.txt
           cp data/data.json audit/data.json
-      - uses: actions/upload-artifact@v4
+      - name: Save results on this branch (audit-out/, removed before merging)
         if: always()
-        with:
-          name: catalog-audit
-          path: audit
+        run: |
+          node -e 'for(const r of require("./audit/catalog-audit.json"))if(r.added&&r.added.length)console.log("ADDED",r.id,JSON.stringify(r.added.map(a=>a.u.replace(/^https?:\/\/[^/]+/,"")+" | "+a.t.slice(0,40))))'
+          rm -rf audit-out && mv audit audit-out
+          git config user.name "foundries-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f audit-out
+          git commit -qm "catalog audit results [skip ci]" && git push || true
