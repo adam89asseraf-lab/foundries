@@ -355,6 +355,14 @@ const UNIFORM_RETRY_DAYS = 30;
 /** A type tester to draw the specimen from, when the font's own page shows it only in pictures (foundries.yaml):
  *  `testerUrl` on the foundry is a template ("…/type-tester?font={name}") or on a font a full URL; `testerName` on a font
  *  is its name in the tester when ours differs; `testerUrl: false` on a font leaves it out. */
+/** In the page: the first link one level below the font's own URL, preferring one named like the font (runs in the browser). */
+function memberPage(base) {
+  const b = new URL(base), root = b.origin + b.pathname.replace(/\/$/, "") + "/";
+  const last = s => s.replace(/\/$/, "").split("/").pop().toLowerCase().replace(/[_-]+/g, "");
+  const subs = [...new Set([...document.querySelectorAll("a[href]")].map(a => { try { const u = new URL(a.href, location.href); return u.origin + u.pathname.replace(/\/$/, ""); } catch (e) { return ""; } })
+    .filter(u => u.startsWith(root) && !u.slice(root.length).includes("/") && !/trial|licen[cs]e|buy|cart|pdf|download|in-use/i.test(u.slice(root.length))))];
+  return subs.find(u => last(u) === last(base)) || subs[0] || null;
+}
 function testerFor(font, f) {
   const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
   const tpl = ov.testerUrl ?? f.cfg?.testerUrl;
@@ -373,7 +381,18 @@ async function uniformOne(ctx, page, cdp, font, f) {
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   }
-  const found = await page.evaluate(detectFace, tester?.name || font.name);
+  let found = await page.evaluate(detectFace, tester?.name || font.name);
+  // a family overview page (Commercial Type's /catalog/graphik lists Graphik, Graphik Wide, …) often loads no webfont;
+  // its members' pages (/catalog/graphik/graphik) do, so try the member named like the family, else the first one
+  if (!found.length && !tester && !font.gf) {
+    const sub = await page.evaluate(memberPage, font.url).catch(() => null);
+    if (sub) {
+      await open(page, sub); await prepare(page);
+      for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
+      await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
+      found = await page.evaluate(detectFace, font.name);
+    }
+  }
   if (!found.length) return "no webfont for this font on its page";
   // never draw with a face that is plainly another design or font (a mono sibling, the site's font, another family);
   // on a type tester only a face named like the font counts (an unknown name shows some other font)

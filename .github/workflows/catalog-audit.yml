@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Audit catalogues
+        if: hashFiles('.audit-uniform') == ''
         run: node scripts/catalog-audit.mjs --out audit $( [ -f .audit-only ] && echo --only $(cat .audit-only) )
       - name: Preview capture for the foundries listed in .audit-capture
         if: hashFiles('.audit-capture') != ''
@@ -36,6 +37,16 @@ jobs:
           node crawler/crawl.mjs --discover --capture --uniform --only "$IDS" --limit 800 --max-minutes 90
           mkdir -p audit/shots
           node -e 'const d=require("./data/data.json");const ids=process.argv[1].split(",");console.log(d.fonts.filter(f=>ids.includes(f.foundryId)).map(f=>f.id).join("\n"))' "$IDS" > audit/font-ids.txt
+          while read id; do cp public/shots/fonts/$id.* audit/shots/ 2>/dev/null || true; done < audit/font-ids.txt
+          cp data/data.json audit/data.json
+      - name: Redraw uniform specimens on the preview data (.audit-uniform lists foundry ids)
+        if: hashFiles('.audit-uniform') != ''
+        run: |
+          IDS=$(cat .audit-uniform)
+          cp audit-out/data.json data/data.json && cp audit-out/shots/* public/shots/fonts/
+          node -e 'const fs=require("fs");const ids=process.argv[1].split(",");const d=JSON.parse(fs.readFileSync("data/data.json"));for(const f of d.fonts)if(ids.includes(f.foundryId)&&f.uniformFail){delete f.uniformAt;delete f.uniformFail}fs.writeFileSync("data/data.json",JSON.stringify(d))' "$IDS"
+          node crawler/crawl.mjs --uniform --only "$IDS" --limit 800 --max-minutes 60
+          mkdir -p audit/shots && cp audit-out/font-ids.txt audit/
           while read id; do cp public/shots/fonts/$id.* audit/shots/ 2>/dev/null || true; done < audit/font-ids.txt
           cp data/data.json audit/data.json
       - name: Save results on this branch (audit-out/, removed before merging)

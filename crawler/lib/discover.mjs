@@ -39,15 +39,24 @@ export function pickFonts(r, cfg) {
 export const safeDecode = s => { try { return decodeURIComponent(s); } catch { return s; } };
 export const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
 export const CTA = /^(explore|view|buy|shop|more|discover|see|try|details|learn more|read more|open|go|font|fonts|typeface|new)$/i;
+// words that buttons put in front of a font name ("Go to Aeonik Soft", "TRY IT FREE Yapari", "Discover Ribes")
+const LEAD = /^(go|to|try|it|free|explore|view|buy|shop|more|discover|see|details|open|new|font|update|updated|learn|read|●)$/i;
 export function nameFor(text, slug) {
   const words = String(text || "").replace(/[→↗›»]/g, " ").trim().split(/\s+/).filter(Boolean);
   while (words.length > 1 && /^\d+$/.test(words[0])) words.shift(); // "6 Cyan Mono", catalogue ids
   slug = slug.replace(/^\d{4,}-/, "");
-  // shortest leading run of words whose slug ends with the URL slug ("ABC Areal Explore" + areal -> "ABC Areal")
-  for (let k = 1; k <= Math.min(words.length, 8); k++) {
-    const s = slugify(words.slice(0, k).join(" "));
-    if (s === slug || s.endsWith("-" + slug) || s === slug.replace(/\d+$/, "")) return words.slice(0, k).join(" ");
-  }
+  // shortest leading run of words whose slug ends with the URL slug ("ABC Areal Explore" + areal -> "ABC Areal").
+  // Also tried without button words in front ("Discover Ribes family" -> "Ribes"; "Shop Sans" stays, as nothing is dropped
+  // unless the rest still matches the URL) and without list punctuation after ("Graphik Arabic, Armenian" -> "Graphik Arabic").
+  const lead = words.findIndex(w => !LEAD.test(w));
+  const bare = lead > 0 ? words.slice(lead) : null;
+  const runsOf = ws => Array.from({ length: Math.min(ws.length, 8) }, (_, k) => ws.slice(0, k + 1).join(" ").replace(/[,;:]+$/, ""));
+  const hit = (ws, test) => ws && runsOf(ws).find(r => { const s = slugify(r), glued = s.replace(/-(\d+)$/, "$1"); return test(s, glued); });
+  // a trailing number in the URL is part of the name when the text has it too: "Heaven 09" for /fonts/heaven09, not "Heaven"
+  const full = (s, glued) => s === slug || s.endsWith("-" + slug) || glued === slug || glued.endsWith("-" + slug);
+  const loose = s => s === slug.replace(/\d+$/, "");
+  const exact = hit(bare, full) || hit(words, full) || hit(bare, loose) || hit(words, loose);
+  if (exact) return exact;
   const t = words.join(" ");
   // Hebrew/Arabic/Cyrillic names: use the link text when the URL isn't Latin, or when the text also carries
   // a Latin word from the URL ("ראפידה Rapida" for /rapidaheblatar). Skip glyph samples like "א".
