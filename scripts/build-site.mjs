@@ -25,7 +25,14 @@ const paused = new Set(data.foundries.filter(f => f.cfg?.skip).map(f => f.id));
 data.fonts = data.fonts.filter(f => !paused.has(f.foundryId));
 // the same font listed again by a platform (Fontshare, Future Fonts): show only its source (scripts/dedupe-fonts.mjs)
 const deduped = await dedupeFonts(data.fonts); data.fonts = deduped.fonts;
-fs.writeFileSync(path.join(out, "data/data.json"), dump(forSave(data)));
+// crawler bookkeeping (retry times, scan notes, catalogue checks) that no page reads: left out of the visitors' copy
+// so the font list downloads faster. The full record stays in data/data.json in the repo.
+const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
+  "italicsTry", "listText", "uniformFail", "failReason", "quality", "qualityNote", "scannedAt", "scannedUrl", "catalog", "catalogCheckedAt",
+  "catalogUrl", "discoverAttemptAt", "discoverFailed"];
+const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; return c; };
+const saved = forSave(data);
+fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(await specimenLooks(data.fonts)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
