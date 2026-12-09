@@ -346,6 +346,8 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .tags.joined{gap:0}
 .tags.joined .tag + .tag{margin-left:-1px}
 .tag.price{border-color:var(--ink)}
+/* a dark-edged tag sits on top of its neighbours in a joined strip, so its edge is never cut by the next tag's grey one */
+.tags.joined .tag.price,.tags.joined .tag.new,.tags.joined .tag[aria-pressed="true"]{position:relative;z-index:1}
 /* font card: no box; screenshot in its own rounded frame; small mono foundry above the name */
 .fcard{background:transparent;border:0;border-radius:0;overflow:visible}
 .fcard .fshot{border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -523,6 +525,7 @@ select.ctl{height:38px}
 .cgrid .chip:hover{z-index:1;border-color:var(--ink)}
 .cgrid .chip[aria-pressed="true"]{z-index:2}
 .cgrid .chip:focus-visible{z-index:3}
+.cgrid .cfill{margin:0 -1px -1px 0;align-self:stretch;border:1px solid var(--line)}
 /* grid size: label + 4 joined buttons (46 tall next to the chip block, 38 on the foundries bar) */
 .gsize{display:flex;align-items:center;gap:8px}
 .glabel{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
@@ -577,10 +580,16 @@ select.ctl{height:38px}
   .tabs-main .seg2 a .n{display:none}  /* the stats row above already shows the counts */
   #fontBar .bar-row:first-child,#foundryBar .bar-row:first-child{flex-wrap:wrap;padding:8px 0;gap:8px}
   #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#fontBar #fBest,#foundryBar #sort{flex:1 1 100%;max-width:none}
+  #fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:1 1 40%;min-width:0} /* language and sort share one line (Adam, 2026-12-09) */
   .filtersBtn{height:38px;padding:0 16px;gap:6px;border-color:var(--ink)}
   .filtersBtn .n{font:400 11px/1.3 var(--tagmono);padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
   .vsep{display:none}
   .frow2{gap:16px!important}
+  /* Styles and Price share one line; Reset filters is a full-width button under them (Adam, 2026-12-09) */
+  .frow2 .slider{flex:1 1 0;min-width:0;gap:8px}
+  .frow2 .slider input[type=range]:not(.range input),.frow2 .slider .range{flex:1 1 auto;width:auto;min-width:40px}
+  .frow2 .slider output{min-width:0;white-space:nowrap}
+  .frow2 #fReset{flex:1 1 100%;width:100%;justify-content:center}
   .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .fgrid{margin-top:18px}
   .grid{margin-top:18px}
@@ -706,7 +715,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   <div class="status" id="status"></div>
 </main>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbAdobe" target="_blank" rel="noopener noreferrer" hidden title="This font is also in the Adobe Fonts library, included with a Creative Cloud plan">On Adobe Fonts ↗</a><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="cmptray" id="cmpTray" hidden role="region" aria-label="Fonts to compare">
   <div class="cmpthumbs" id="cmpThumbs"></div>
@@ -906,9 +915,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
       const dl = el("dl");
-      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
+      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Adobe Fonts", f.adobe ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
       if (votesOn) rows.push(["Votes", String(voteCount.get(f.id) || 0)]);
-      for (const [k, v] of rows) dl.append(el("dt","",k), el("dd","",v));
+      for (const [k, v] of rows) { const dd = el("dd","",v); dl.append(el("dt","",k), dd);
+        // "Adobe Fonts: Yes ↗" links to the family on fonts.adobe.com
+        if (k === "Adobe Fonts" && f.adobe) { const ad = el("a","", "Yes ↗"); ad.href = adobeUrl(f); ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; dd.replaceChildren(ad); } }
       const acts = el("div","cacts");
       const a = el("a","", "Open site ↗"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       const rm = el("button","linkbtn","Remove"); rm.type = "button"; rm.onclick = () => toggleCmp(id);
@@ -1149,7 +1160,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (!tx.hidden) tx.replaceChildren(liveText(it, 220));
     else if (pv && pv.status === "done" && pv.image) { img.src = pv.image; img.alt = `“${pvKey()}” in ${name}`; }
     else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name; }
-    $("#lbName").textContent = name; $("#lbLink").href = it.url; $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
+    $("#lbName").textContent = name; $("#lbLink").href = it.url; { const ad = $("#lbAdobe"); ad.hidden = !it.adobe; if (it.adobe) ad.href = adobeUrl(it); } $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
     const slot = $("#lbVote"); slot.replaceChildren();
     if (votesOn) { const vb = voteBtn(it, it.foundryId ? it.id : fkey(it.id)); vb.title = "Like (L)"; vb.setAttribute("aria-keyshortcuts", "L"); slot.append(vb); }
     const cs = $("#lbCmp"); cs.replaceChildren();
@@ -1164,6 +1175,20 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
     b.onclick = e => { e.preventDefault(); e.stopPropagation(); lightbox(it); };
     return b;
+  }
+  // the empty block after the last chip: hidden when the chips fill their last row exactly (it would start a row of its own)
+  function fitChipFill(){
+    const ch = $("#fChips"), fill = ch && ch.querySelector(".cfill"); if (!fill) return;
+    const cols = getComputedStyle(ch).gridTemplateColumns.split(" ").length, rem = ch.querySelectorAll(".chip").length % cols;
+    fill.hidden = !rem; fill.style.gridColumn = rem ? `span ${cols - rem}` : "";
+  }
+  addEventListener("resize", fitChipFill);
+  // "Adobe Fonts": the font is also in Adobe's library (scripts/adobe-match.mjs pairs them at build time)
+  const adobeUrl = f => "https://fonts.adobe.com/fonts/" + encodeURIComponent(f.adobe);
+  function adobeTag(f){
+    const t = el("span","tag adobe","Adobe Fonts");
+    t.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan. Open the font to follow the link.";
+    return t;
   }
   // font cards: a bar that slides up from the bottom of the thumbnail on hover
   function examineBtn(it, name){
@@ -1299,7 +1324,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
     const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
-    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true };
+    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe };
     // order as in the design: All, Free, the categories, Variable (a 5-wide grid of joined cells)
     const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
       // italics are checked font by font by the crawler: say how far it has got
@@ -1311,6 +1336,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     CATS.forEach(c => { const n = done.filter(f => f.category === c).length; const b = mkc(c, n, fstate.cat === c, () => { fstate.cat = fstate.cat === c ? null : c; fstate.limit = PAGE; render(); }); b.classList.add("cat"); if (!n) b.disabled = true, b.style.opacity = .4; ch.append(b); });
     prop("Variable");
     prop("Italics");
+    prop("Adobe"); // short, so it fits one even cell of the grid
+    { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
     $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any";
@@ -1340,7 +1367,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
     const SHOW_NEW_CHIP = false;
     if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
-    { const k = ch.children.length, last = ch.lastElementChild; if (last) last.style.gridColumn = k % 5 ? `span ${5 - (k - 1) % 5}` : ""; }
+    // every chip is one even cell (Adam, 2026-12-09); the rest of a short last row is one empty block
+    { const fill = el("div","cfill"); fill.setAttribute("aria-hidden","true"); ch.append(fill); fitChipFill(); }
 
     const q = fstate.q.toLowerCase().trim();
     let list = done.filter(f => {
@@ -1403,7 +1431,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       { const hr = el("div","fheadrow"); const acts = el("div","facts"); acts.append(cmpBtn(f)); if (votesOn) acts.append(voteBtn(f)); hr.append(head, acts); body.append(hr); }
       const pr = [f.category, f.styles ? f.styles + (f.styles == 1 ? " style" : " styles") : null, f.variable ? "Variable" : null, f.italics ? "Italics" : null].filter(Boolean);
       const pt = fmtPrice(f.price);
-      if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
+      if (pr.length || pt || fIsNew(f) || f.adobe) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } if (f.adobe) pp.append(adobeTag(f)); body.append(pp); }
       { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
       if (f.shotId) sh.append(examineBtn(f, f.name + (foundryLabel(fd) ? " · " + foundryLabel(fd) : "")));
       if (f.shotId && !italicPic && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(c, sh, f);

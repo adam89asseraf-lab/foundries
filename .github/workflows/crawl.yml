@@ -9,7 +9,7 @@ on:
       mode:
         description: "nightly (incremental) or release-check"
         type: choice
-        options: [nightly, release-check]
+        options: [nightly, release-check, adobe-only]
         default: nightly
       limit:
         description: "Max fonts to capture"
@@ -69,6 +69,9 @@ jobs:
           FOUNDRIES_HAIKU: ${{ vars.FOUNDRIES_HAIKU }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # Adobe Fonts library, for the "Adobe Fonts" tag (about a minute; keeps yesterday's list if Adobe can't be read)
+          node crawler/adobe-fonts.mjs
+          [ "$MODE" = "adobe-only" ] && exit 0
           ARGS="--limit $LIMIT --max-minutes 38"
           [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
           if [ "$MODE" = "release-check" ]; then
@@ -109,7 +112,7 @@ jobs:
   # never write data.json at the same time. About 4 s per font; fonts are redrawn only when their specimen changes.
   weights:
     needs: crawl
-    if: always() && needs.crawl.result != 'cancelled'
+    if: always() && needs.crawl.result != 'cancelled' && inputs.mode != 'adobe-only'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
