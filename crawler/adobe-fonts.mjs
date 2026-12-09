@@ -26,30 +26,38 @@ async function fetchLibrary() {
         const f = c.match(/slot="foundry-name">\s*([\s\S]*?)\s*<\/span>/), k = c.match(/slot="font-count">\s*(\d+)/);
         return n && s ? { name: ent(n[1]), slug: s[1], foundry: f ? ent(f[1]) : "", fonts: k ? +k[1] : null } : null;
       }).filter(Boolean);
-      const get = async p => {
-        for (let i = 0; i < 3; i++) {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const get = async (p, tries = 3) => {
+        let why = "";
+        for (let i = 0; i < tries; i++) {
           try {
             const r = await fetch("/fonts/search.json?sort=alpha&page=" + p, { headers: { Accept: "application/json" } });
             if (r.ok) return await r.json();
-          } catch {}
-          await new Promise(r => setTimeout(r, 2000 * (i + 1)));
+            why = "HTTP " + r.status;
+          } catch (e) { why = String(e); }
+          await sleep(3000 * (i + 1));
         }
-        throw new Error("page " + p + " failed");
+        throw new Error("page " + p + ": " + why);
       };
       const first = await get(1);
       const total = first.totalFamilies, pages = first.totalPages;
       const all = parse(first.content.fontCards), todo = [...Array(pages - 1)].map((_, i) => i + 2);
       // three at a time with a short pause: about a minute for the whole library
+      const failed = [];
       await Promise.all([0, 1, 2].map(async () => {
-        while (todo.length) { const p = todo.shift(); all.push(...parse((await get(p)).content.fontCards)); await new Promise(r => setTimeout(r, 300)); }
+        while (todo.length) { const p = todo.shift(); try { all.push(...parse((await get(p)).content.fontCards)); } catch { failed.push(p); } await sleep(300); }
       }));
-      return { total, families: all };
+      // a page that failed gets another go at the end, one at a time and slower
+      const errors = [];
+      for (const p of failed) { await sleep(5000); try { all.push(...parse((await get(p, 4)).content.fontCards)); } catch (e) { errors.push(e.message); } }
+      return { total, families: all, errors };
     });
   } finally { await browser.close(); }
 }
 
 try {
-  const { total, families } = await fetchLibrary();
+  const { total, families, errors } = await fetchLibrary();
+  if (errors.length) log(`${errors.length} pages couldn't be read:`, errors.join("; "));
   const bySlug = new Map(families.map(f => [f.slug, f]));
   const list = [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name) || a.slug.localeCompare(b.slug));
   const old = loadAdobe();

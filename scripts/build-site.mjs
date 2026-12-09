@@ -6,6 +6,7 @@ import path from "node:path";
 import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "../crawler/lib/store.mjs";
 import { specimenLooks } from "./specimen-looks.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
+import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
 const out = path.join(ROOT, "_site");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "data"), { recursive: true });
@@ -25,6 +26,9 @@ const paused = new Set(data.foundries.filter(f => f.cfg?.skip).map(f => f.id));
 data.fonts = data.fonts.filter(f => !paused.has(f.foundryId));
 // the same font listed again by a platform (Fontshare, Future Fonts): show only its source (scripts/dedupe-fonts.mjs)
 const deduped = await dedupeFonts(data.fonts); data.fonts = deduped.fonts;
+// "Adobe Fonts" tag: the slug of the font's family on fonts.adobe.com, where it is safely the same font (scripts/adobe-match.mjs)
+const adobe = matchAdobe(data.fonts, data.foundries, loadAdobe());
+for (const f of data.fonts) { delete f.adobe; const m = adobe.get(f.id); if (m) f.adobe = m.slug; }
 // crawler bookkeeping (retry times, scan notes, catalogue checks) that no page reads: left out of the visitors' copy
 // so the font list downloads faster. The full record stays in data/data.json in the repo.
 const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
@@ -37,4 +41,4 @@ fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, fonts: saved
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(await specimenLooks(data.fonts)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden)`);
+console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts)`);
