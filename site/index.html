@@ -1307,7 +1307,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
     const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
-    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, "Adobe Fonts": f => !!f.adobe };
+    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe };
     // order as in the design: All, Free, the categories, Variable (a 5-wide grid of joined cells)
     const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
       // italics are checked font by font by the crawler: say how far it has got
@@ -1319,8 +1319,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     CATS.forEach(c => { const n = done.filter(f => f.category === c).length; const b = mkc(c, n, fstate.cat === c, () => { fstate.cat = fstate.cat === c ? null : c; fstate.limit = PAGE; render(); }); b.classList.add("cat"); if (!n) b.disabled = true, b.style.opacity = .4; ch.append(b); });
     prop("Variable");
     prop("Italics");
-    prop("Adobe Fonts");
-    { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe Fonts"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
+    prop("Adobe"); // short, so it fits one even cell of the grid
+    { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
     $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any";
@@ -1350,7 +1350,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
     const SHOW_NEW_CHIP = false;
     if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
-    { const k = ch.children.length, last = ch.lastElementChild; if (last) last.style.gridColumn = k % 5 ? `span ${5 - (k - 1) % 5}` : ""; }
+    // every chip is one even cell (Adam, 2026-12-09): a short last row stays short instead of one chip stretching across it
 
     const q = fstate.q.toLowerCase().trim();
     let list = done.filter(f => {
