@@ -167,14 +167,16 @@ export function blockCheck() {
   // big enough to be the page's main content (the small reCAPTCHA v3 badge on normal sites doesn't count)
   const hit = [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(); return r.width > 250 && r.height > 120 && !/recaptcha/i.test(e.getAttribute("src") || "") ; });
   if (hit) return "challenge element " + (hit.id || hit.tagName.toLowerCase());
-  const body = (document.body?.innerText || "").trim();
+  // "This site is protected by hCaptcha/reCAPTCHA …" footer notices (newsletter forms) aren't challenges
+  const notice = /[^.\n]*protected by (h|re)captcha[^.\n]*\.?/gi;
+  const body = (document.body?.innerText || "").replace(notice, "").trim();
   const head = document.title + "\n" + body.slice(0, 3000);
   if (body.length < 4000 && RE.test(head)) return "block text: " + (head.match(RE) || [""])[0];
   // an overlay in the middle of the screen that says we're blocked
   const W = innerWidth, H = innerHeight;
   for (const [x, y] of [[W / 2, H / 2], [W / 2, H / 3]]) {
     for (let n = document.elementFromPoint(x, y), d = 0; n && d < 8; n = n.parentElement, d++) {
-      const t = (n.innerText || "").slice(0, 2000);
+      const t = (n.innerText || "").replace(notice, "").slice(0, 2000);
       if (t.length < 1500 && RE.test(t)) return "block overlay: " + (t.match(RE) || [""])[0];
     }
   }
