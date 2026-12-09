@@ -102,7 +102,7 @@ export async function renderUniform({ face, sample, colors }) {
   box.dir = sample.dir || "ltr";
   // every font in its regular upright style (the closest real one if it has none; never faked)
   const fams = (face.stack || [face.fam]).map(f => `"${f}"`).join(",");
-  const font = `font-family:${fams},serif;font-weight:400;font-style:normal;font-synthesis:none;font-variation-settings:normal;font-stretch:normal;font-feature-settings:normal;text-transform:none;letter-spacing:0;word-spacing:normal;margin:0;white-space:nowrap;font-kerning:normal`;
+  const font = `font-family:${fams},serif;font-weight:400;font-style:normal;font-synthesis:none;font-variation-settings:${face.axes || "normal"};font-stretch:normal;font-feature-settings:normal;text-transform:none;letter-spacing:0;word-spacing:normal;margin:0;white-space:nowrap;font-kerning:normal`;
   const fitTo = "align-self:flex-start;width:max-content;max-width:none";
   const head = document.createElement("div"); head.id = "__uni_h"; head.textContent = sample.head; head.style.cssText = font + `;${fitTo};line-height:1.05;font-size:100px`;
   const body = document.createElement("div"); body.id = "__uni_b"; body.textContent = sample.body; body.style.cssText = font + `;${fitTo};line-height:1.2;font-size:40px`;
@@ -115,6 +115,21 @@ export async function renderUniform({ face, sample, colors }) {
   const bs = Math.min(hs * (sample.bodyScale || 0.22), 40 * W / body.scrollWidth);
   body.style.fontSize = bs + "px";
   return { hs: Math.round(hs), bs: Math.round(bs) };
+}
+
+/** Node side: variable-font axes a font's name asks for, as font-variation-settings ("" = none).
+ *  Width siblings ("Zed Display Compressed", "Greta Sans Extended") often share one variable font with their
+ *  regular; without this every sibling is drawn at the default width and the cards look identical. A face
+ *  without the axis ignores it, and values outside the font's range are clamped to its nearest width. */
+export function axesFor(name) {
+  const n = " " + String(name || "").toLowerCase().replace(/[-_]+/g, " ") + " ";
+  const W = [[/ (extra|ultra) (compressed|condensed) /, 50], [/ compressed /, 62.5], [/ (semi|demi) (condensed|compressed) /, 87.5],
+    [/ condensed | cond /, 75], [/ compact /, 81], [/ narrow /, 87.5], [/ (semi|demi) (wide|extended|expanded) /, 112.5],
+    [/ (extra|ultra) (wide|extended|expanded) /, 150], [/ wide | extended | expanded /, 125]];
+  const out = [];
+  const w = W.find(([re]) => re.test(n)); if (w) out.push(`"wdth" ${w[1]}`);
+  if (/ round(ed)? /.test(n)) out.push(`"ROND" 100`, `"rond" 100`);
+  return out.join(", ");
 }
 
 /** Node side: which fonts Chrome actually used to draw the specimen (from the DevTools protocol).

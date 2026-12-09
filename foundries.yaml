@@ -15,6 +15,7 @@
 #   fonts:                per-font overrides, keyed by font slug (the part after "<id>--")
 #     some-font: { category: Serif, styles: 12, variable: true, free: false, name: "Some Font", price: "40 EUR", skip: true }
 #     uniform: false      (per font) never draw a uniform specimen; keep the page screenshot (its page only offers the wrong face)
+#     axes: "\"wdth\" 75"  (per font) variable-font axes for the uniform specimen; by default width words in the name set wdth
 
 foundries:
   - id: space-grotesk
@@ -1520,6 +1521,100 @@ foundries:
       - { url: "https://www.typotheque.com/fonts/jigsaw", name: "Jigsaw" }
       - { url: "https://www.typotheque.com/fonts/fedra-mono", name: "Fedra Mono" }
       - { url: "https://www.typotheque.com/fonts/fedra-sans", name: "Fedra Sans" }
+    fonts:
+      pristine: { category: Sans }
+      chairman-display: { category: Sans }
+      zed-text-semi-wide: { category: Sans }
+      zed-round-wide: { category: Sans }
+      zed-round-semi-wide: { category: Sans }
+      zed-round-semi-condensed: { category: Sans }
+      zed-round-extra-wide: { category: Sans }
+      zed-round-extra-compressed: { category: Sans }
+      zed-round-condensed: { category: Sans }
+      zed-round-compressed: { category: Sans }
+      zed-round-compact: { category: Sans }
+      zed-round: { category: Sans }
+      zed-display-wide: { category: Sans }
+      zed-display-semi-wide: { category: Sans }
+      zed-display-semi-condensed: { category: Sans }
+      zed-display-extra-wide: { category: Sans }
+      zed-display-extra-compressed: { category: Sans }
+      zed-display-condensed: { category: Sans }
+      zed-display-compressed: { category: Sans }
+      zed-display-compact: { category: Sans }
+      zed-text-wide: { category: Sans }
+      zed-text-extra-wide: { category: Sans }
+      zed-text: { category: Sans }
+      zed-display: { category: Sans }
+      munchenstein-text: { category: Sans }
+      munchenstein-display: { category: Sans }
+      ping-round: { category: Sans }
+      rapida: { category: Sans }
+      maro: { category: Serif }
+      riggs-condensed: { category: Sans }
+      mississippi: { category: Display }
+      marlene-display: { category: Serif }
+      halte: { category: Sans }
+      gordian-kapitalen: { category: Display }
+      brenner: { category: Serif }
+      wind: { category: Display }
+      plotter-wave: { category: Display }
+      plotter-liner: { category: Sans }
+      plotter-hand: { category: Sans }
+      plotter: { category: Sans }
+      calcula: { category: Display }
+      william-text: { category: Serif }
+      william-subhead: { category: Serif }
+      william-display: { category: Serif }
+      vita-condensed: { category: Sans }
+      october-condensed: { category: Sans }
+      october: { category: Sans }
+      francis-gradient: { category: Display }
+      francis: { category: Display }
+      bara-grande: { category: Serif }
+      bara-display: { category: Serif }
+      bara: { category: Serif }
+      november-condensed: { category: Sans }
+      november: { category: Sans }
+      tesla-caps: { category: Display }
+      woodkit-reprint: { category: Display }
+      woodkit-print: { category: Display }
+      parmigiano-text: { category: Serif }
+      parmigiano-piccolo: { category: Serif }
+      parmigiano-headline: { category: Serif }
+      parmigiano-caption: { category: Serif }
+      identitet: { category: Sans }
+      tribunal: { category: Serif }
+      nocturno-display: { category: Serif }
+      nocturno: { category: Serif }
+      lumin: { category: Serif }
+      lava: { category: Serif }
+      thema-moderato: { category: Serif }
+      thema: { category: Serif }
+      karloff-negative: { category: Display }
+      body-type: { category: Display }
+      irma-text-narrow: { category: Sans }
+      irma-text: { category: Sans }
+      delvard-display: { category: Sans }
+      marlene-grande: { category: Serif }
+      delvard-gradient: { category: Display }
+      charlie: { category: Sans }
+      nota: { category: Sans }
+      nara: { category: Serif }
+      klimax: { category: Sans }
+      history: { category: Display }
+      marlene: { category: Serif }
+      brioni-text: { category: Serif }
+      brioni: { category: Serif }
+      greta-text-narrow: { category: Serif }
+      greta-text: { category: Serif }
+      greta-grande-narrow: { category: Serif }
+      greta-grande: { category: Serif }
+      greta-display-narrow: { category: Serif }
+      greta-display: { category: Serif }
+      tempera-biblio: { category: Serif }
+      neutral: { category: Sans }
+      amalia: { category: Serif }
   - id: google-fonts
     name: Google Fonts
     by: Google
