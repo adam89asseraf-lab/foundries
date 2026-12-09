@@ -522,6 +522,7 @@ select.ctl{height:38px}
 .cgrid .chip:hover{z-index:1;border-color:var(--ink)}
 .cgrid .chip[aria-pressed="true"]{z-index:2}
 .cgrid .chip:focus-visible{z-index:3}
+.cgrid .cfill{margin:0 -1px -1px 0;align-self:stretch;border:1px solid var(--line)}
 /* grid size: label + 4 joined buttons (46 tall next to the chip block, 38 on the foundries bar) */
 .gsize{display:flex;align-items:center;gap:8px}
 .glabel{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
@@ -576,10 +577,16 @@ select.ctl{height:38px}
   .tabs-main .seg2 a .n{display:none}  /* the stats row above already shows the counts */
   #fontBar .bar-row:first-child,#foundryBar .bar-row:first-child{flex-wrap:wrap;padding:8px 0;gap:8px}
   #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#fontBar #fBest,#foundryBar #sort{flex:1 1 100%;max-width:none}
+  #fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:1 1 40%;min-width:0} /* language and sort share one line (Adam, 2026-12-09) */
   .filtersBtn{height:38px;padding:0 16px;gap:6px;border-color:var(--ink)}
   .filtersBtn .n{font:400 11px/1.3 var(--tagmono);padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
   .vsep{display:none}
   .frow2{gap:16px!important}
+  /* Styles and Price share one line; Reset filters is a full-width button under them (Adam, 2026-12-09) */
+  .frow2 .slider{flex:1 1 0;min-width:0;gap:8px}
+  .frow2 .slider input[type=range]:not(.range input),.frow2 .slider .range{flex:1 1 auto;width:auto;min-width:40px}
+  .frow2 .slider output{min-width:0;white-space:nowrap}
+  .frow2 #fReset{flex:1 1 100%;width:100%;justify-content:center}
   .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .fgrid{margin-top:18px}
   .grid{margin-top:18px}
@@ -1166,6 +1173,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     b.onclick = e => { e.preventDefault(); e.stopPropagation(); lightbox(it); };
     return b;
   }
+  // the empty block after the last chip: hidden when the chips fill their last row exactly (it would start a row of its own)
+  function fitChipFill(){
+    const ch = $("#fChips"), fill = ch && ch.querySelector(".cfill"); if (!fill) return;
+    const cols = getComputedStyle(ch).gridTemplateColumns.split(" ").length, rem = ch.querySelectorAll(".chip").length % cols;
+    fill.hidden = !rem; fill.style.gridColumn = rem ? `span ${cols - rem}` : "";
+  }
+  addEventListener("resize", fitChipFill);
   // "Adobe Fonts": the font is also in Adobe's library (scripts/adobe-match.mjs pairs them at build time)
   const adobeUrl = f => "https://fonts.adobe.com/fonts/" + encodeURIComponent(f.adobe);
   function adobeTag(f){
@@ -1350,7 +1364,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
     const SHOW_NEW_CHIP = false;
     if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
-    // every chip is one even cell (Adam, 2026-12-09): a short last row stays short instead of one chip stretching across it
+    // every chip is one even cell (Adam, 2026-12-09); the rest of a short last row is one empty block
+    { const fill = el("div","cfill"); fill.setAttribute("aria-hidden","true"); ch.append(fill); fitChipFill(); }
 
     const q = fstate.q.toLowerCase().trim();
     let list = done.filter(f => {
