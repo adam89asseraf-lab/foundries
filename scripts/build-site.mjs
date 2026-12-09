@@ -31,7 +31,7 @@ const adobe = matchAdobe(data.fonts, data.foundries, loadAdobe());
 for (const f of data.fonts) { delete f.adobe; const m = adobe.get(f.id); if (m) f.adobe = m.slug; }
 // crawler bookkeeping (retry times, scan notes, catalogue checks) that no page reads: left out of the visitors' copy
 // so the font list downloads faster. The full record stays in data/data.json in the repo.
-const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
+const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformBody", "sampleTry", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
   "italicsTry", "listText", "uniformFail", "failReason", "quality", "qualityNote", "scannedAt", "scannedUrl", "catalog", "catalogCheckedAt",
   "catalogUrl", "discoverAttemptAt", "discoverFailed"];
 const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; return c; };

@@ -1,12 +1,14 @@
 // Uniform specimens: every font shown the same way — same background, same ink, same sentence.
 // Runs inside the font's own page (its webfont is already loaded there); nothing is downloaded.
 
+// The sentence under the headline is a short paragraph of three lines, broken by hand ("\n") so every font and every
+// weight shows the same lines (a line that rewraps between weights would jump while scrubbing).
 export const SAMPLE = {
-  latin: { head: "Quirky swamp tigers", body: "The quick brown fox jumps over the lazy dog 0123" },
+  latin: { head: "Quirky swamp tigers", body: "Jackdaws love my big sphinx of quartz, and five\nboxing wizards jump quickly over the lazy dog\nas the brown fox vexes 23 owls in June." },
   // Hebrew headline: short, with the telling letters א פ ש ק ל ט ס ג ו י ע ח ב מ. It is longer than the Latin one, so the
   // sentence under it is scaled up to stay about as big as the Latin sentence.
-  hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה", dir: "rtl", bodyScale: 0.36 },
-  cyrillic: { head: "Шрифтология", body: "Съешь же ещё этих мягких французских булок 0123" },
+  hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה.\nעטלף אבק נס דרך מזגן שהתפוצץ כי חם,\nוצייר זקן צבע את הגלים בכחול וזהב.", dir: "rtl", bodyScale: 0.36 },
+  cyrillic: { head: "Шрифтология", body: "Съешь же ещё этих мягких\nфранцузских булок, да выпей\nже чаю 0123." },
 };
 
 /** Test strings per script: a script counts when the face draws every character of its string. */
@@ -105,10 +107,10 @@ export async function renderUniform({ face, sample, colors }) {
   const font = `font-family:${fams},serif;font-weight:400;font-style:normal;font-synthesis:none;font-variation-settings:normal;font-stretch:normal;font-feature-settings:normal;text-transform:none;letter-spacing:0;word-spacing:normal;margin:0;white-space:nowrap;font-kerning:normal`;
   const fitTo = "align-self:flex-start;width:max-content;max-width:none";
   const head = document.createElement("div"); head.id = "__uni_h"; head.textContent = sample.head; head.style.cssText = font + `;${fitTo};line-height:1.05;font-size:100px`;
-  const body = document.createElement("div"); body.id = "__uni_b"; body.textContent = sample.body; body.style.cssText = font + `;${fitTo};line-height:1.2;font-size:40px`;
+  const body = document.createElement("div"); body.id = "__uni_b"; body.textContent = sample.body; body.style.cssText = font + `;${fitTo};line-height:1.3;font-size:40px;white-space:pre`;
   box.append(head, body); document.documentElement.append(box);
   await document.fonts.ready;
-  // fit: the big word fills the width (but never taller than ~42% of the screen); the sentence fits on one line
+  // fit: the big word fills the width (but never taller than ~42% of the screen); the paragraph's longest line fits the width
   const W = innerWidth * 0.86;
   const hs = Math.min(100 * W / head.scrollWidth, innerHeight * 0.5);
   head.style.fontSize = hs + "px";
