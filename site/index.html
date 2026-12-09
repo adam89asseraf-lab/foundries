@@ -905,9 +905,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const dl = el("dl");
       const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Adobe Fonts", f.adobe ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
       if (votesOn) rows.push(["Votes", String(voteCount.get(f.id) || 0)]);
-      for (const [k, v] of rows) dl.append(el("dt","",k), el("dd","",v));
+      for (const [k, v] of rows) { const dd = el("dd","",v); dl.append(el("dt","",k), dd);
+        // "Adobe Fonts: Yes ↗" links to the family on fonts.adobe.com
+        if (k === "Adobe Fonts" && f.adobe) { const ad = el("a","", "Yes ↗"); ad.href = adobeUrl(f); ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; dd.replaceChildren(ad); } }
       const acts = el("div","cacts");
-      if (f.adobe) { const ad = el("a","", "Adobe Fonts ↗"); ad.href = adobeUrl(f); ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; acts.append(ad); }
       const a = el("a","", "Open site ↗"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       const rm = el("button","linkbtn","Remove"); rm.type = "button"; rm.onclick = () => toggleCmp(id);
       acts.append(a, rm);

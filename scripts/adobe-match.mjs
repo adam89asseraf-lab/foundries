@@ -33,7 +33,7 @@ export function nameKey(s) {
 }
 /** "Rosetta Type Foundry" → "rosetta", "OH no Type Co." → "ohno" */
 export const foundryKey = s => words(s).filter(x => !/^(type|types|typeface|typefaces|foundry|fonts?|studio|co|inc|ltd)$/.test(x)).join("") || words(s).join("");
-const FAMILY_WORDS = /^(sans|serif|text|display|mono|pro|headline|condensed|compressed|extended|wide|narrow|rounded|slab|script|\d+)+$/;
+const FAMILY_WORDS = /^(sans|serif|text|display|monospace|mono|pro|headline|condensed|compressed|extended|wide|narrow|rounded|slab|script|\d+)+$/;
 const OPEN = new Set(["google", "opensource"]);
 const PLATFORMS = new Set(["google-fonts", "future"]);
 
