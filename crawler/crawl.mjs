@@ -147,7 +147,7 @@ async function discover(release = false) {
       try {
         // Google: top N by popularity (+ include list; new releases only with includeNew). Fontshare: the whole catalogue.
         const fams = src === "fontshare" ? await fontshareFamilies()
-          : await googleFamilies({ limit: f.cfg.limit || 300, newDays: f.cfg.includeNew ? 30 : 0, include: f.cfg.include || [] });
+          : await googleFamilies({ limit: f.cfg.limit || 300, newDays: f.cfg.includeNew ? 30 : 0, include: f.cfg.include || [], subsets: f.cfg.includeSubsets || [], subsetsSkip: f.cfg.includeSubsetsSkip || null });
         // drop families that left the catalogue, with their screenshots. A Google family stays once listed, even when
         // it slips out of the top N: dropping it on a popularity reshuffle deleted pictures that open pages still showed.
         const keep = new Set(fams.map(g => g.u));
