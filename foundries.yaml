@@ -1296,6 +1296,230 @@ foundries:
       neue-machina-collection: { category: Sans }
       nikkei: { category: Sans }
       watch: { category: Sans }
+  - id: typotheque
+    name: Typotheque
+    url: https://www.typotheque.com/
+    kind: Foundry
+    tags: [ Netherlands ]
+    order: 112
+    addedAt: 2026-12-09T09:00:00Z
+    catalogUrl: https://www.typotheque.com/fonts
+    # /fonts server-renders only the 18 newest families; the rest load by script. This list is every family page
+    # in typotheque.com/sitemap.xml (2026-12-09), minus Zed Icons and Greta Symbol. Re-check the sitemap for new releases.
+    fontUrls:
+      - { url: "https://www.typotheque.com/fonts/nara-slab", name: "Nara Slab" }
+      - { url: "https://www.typotheque.com/fonts/chairman-semi-mono", name: "Chairman Semi-Mono" }
+      - { url: "https://www.typotheque.com/fonts/chairman-text", name: "Chairman Text" }
+      - { url: "https://www.typotheque.com/fonts/chairman-mono", name: "Chairman Mono" }
+      - { url: "https://www.typotheque.com/fonts/chairman-display", name: "Chairman Display" }
+      - { url: "https://www.typotheque.com/fonts/terrassa-gradient", name: "Terrassa Gradient" }
+      - { url: "https://www.typotheque.com/fonts/terrassa-display", name: "Terrassa Display" }
+      - { url: "https://www.typotheque.com/fonts/terrassa", name: "Terrassa" }
+      - { url: "https://www.typotheque.com/fonts/pristine", name: "Pristine" }
+      - { url: "https://www.typotheque.com/fonts/zed-text-semi-wide", name: "Zed Text Semi-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-wide", name: "Zed Round Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-semi-wide", name: "Zed Round Semi-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-semi-condensed", name: "Zed Round Semi-Condensed" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-extra-wide", name: "Zed Round Extra-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-extra-compressed", name: "Zed Round Extra-Compressed" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-condensed", name: "Zed Round Condensed" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-compressed", name: "Zed Round Compressed" }
+      - { url: "https://www.typotheque.com/fonts/zed-round-compact", name: "Zed Round Compact" }
+      - { url: "https://www.typotheque.com/fonts/zed-round", name: "Zed Round" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-wide", name: "Zed Display Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-semi-wide", name: "Zed Display Semi-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-semi-condensed", name: "Zed Display Semi-Condensed" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-extra-wide", name: "Zed Display Extra-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-extra-compressed", name: "Zed Display Extra-Compressed" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-condensed", name: "Zed Display Condensed" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-compressed", name: "Zed Display Compressed" }
+      - { url: "https://www.typotheque.com/fonts/zed-display-compact", name: "Zed Display Compact" }
+      - { url: "https://www.typotheque.com/fonts/zed-text-wide", name: "Zed Text Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-text-extra-wide", name: "Zed Text Extra-Wide" }
+      - { url: "https://www.typotheque.com/fonts/zed-text", name: "Zed Text" }
+      - { url: "https://www.typotheque.com/fonts/zed-display", name: "Zed Display" }
+      - { url: "https://www.typotheque.com/fonts/dash-slow", name: "Dash Slow" }
+      - { url: "https://www.typotheque.com/fonts/dash-fastest", name: "Dash Fastest" }
+      - { url: "https://www.typotheque.com/fonts/dash-fast", name: "Dash Fast" }
+      - { url: "https://www.typotheque.com/fonts/dash-casual", name: "Dash Casual" }
+      - { url: "https://www.typotheque.com/fonts/munchenstein-text", name: "Munchenstein Text" }
+      - { url: "https://www.typotheque.com/fonts/munchenstein-slab", name: "Munchenstein Slab" }
+      - { url: "https://www.typotheque.com/fonts/munchenstein-display", name: "Munchenstein Display" }
+      - { url: "https://www.typotheque.com/fonts/ping-round", name: "Ping Round" }
+      - { url: "https://www.typotheque.com/fonts/diurnal-mono", name: "Diurnal Mono" }
+      - { url: "https://www.typotheque.com/fonts/delvard-serif-text", name: "Delvard Serif Text" }
+      - { url: "https://www.typotheque.com/fonts/delvard-serif-subhead", name: "Delvard Serif Subhead" }
+      - { url: "https://www.typotheque.com/fonts/delvard-serif-display", name: "Delvard Serif Display" }
+      - { url: "https://www.typotheque.com/fonts/rapidissima", name: "Rapidissima" }
+      - { url: "https://www.typotheque.com/fonts/rapida", name: "Rapida" }
+      - { url: "https://www.typotheque.com/fonts/maro", name: "Maro" }
+      - { url: "https://www.typotheque.com/fonts/edge", name: "Edge" }
+      - { url: "https://www.typotheque.com/fonts/tremolo-sans", name: "Tremolo Sans" }
+      - { url: "https://www.typotheque.com/fonts/riggs-extended", name: "Riggs Extended" }
+      - { url: "https://www.typotheque.com/fonts/riggs-condensed", name: "Riggs Condensed" }
+      - { url: "https://www.typotheque.com/fonts/riggs", name: "Riggs" }
+      - { url: "https://www.typotheque.com/fonts/q-project", name: "Q Project" }
+      - { url: "https://www.typotheque.com/fonts/murtaugh-condensed", name: "Murtaugh Condensed" }
+      - { url: "https://www.typotheque.com/fonts/murtaugh", name: "Murtaugh" }
+      - { url: "https://www.typotheque.com/fonts/ping", name: "Ping" }
+      - { url: "https://www.typotheque.com/fonts/oli-grotesk", name: "Oli Grotesk" }
+      - { url: "https://www.typotheque.com/fonts/nocturno-stencil", name: "Nocturno Stencil" }
+      - { url: "https://www.typotheque.com/fonts/mississippi", name: "Mississippi" }
+      - { url: "https://www.typotheque.com/fonts/edge-sans", name: "Edge Sans" }
+      - { url: "https://www.typotheque.com/fonts/marlene-display", name: "Marlene Display" }
+      - { url: "https://www.typotheque.com/fonts/halte", name: "Halte" }
+      - { url: "https://www.typotheque.com/fonts/gordian-kapitalen", name: "Gordian Kapitalen" }
+      - { url: "https://www.typotheque.com/fonts/gordian", name: "Gordian" }
+      - { url: "https://www.typotheque.com/fonts/brenner-slab", name: "Brenner Slab" }
+      - { url: "https://www.typotheque.com/fonts/brenner-script", name: "Brenner Script" }
+      - { url: "https://www.typotheque.com/fonts/brenner-sans-condensed", name: "Brenner Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/brenner-sans", name: "Brenner Sans" }
+      - { url: "https://www.typotheque.com/fonts/brenner-mono", name: "Brenner Mono" }
+      - { url: "https://www.typotheque.com/fonts/brenner-display", name: "Brenner Display" }
+      - { url: "https://www.typotheque.com/fonts/brenner", name: "Brenner" }
+      - { url: "https://www.typotheque.com/fonts/november-stencil", name: "November Stencil" }
+      - { url: "https://www.typotheque.com/fonts/november-slab-condensed", name: "November Slab Condensed" }
+      - { url: "https://www.typotheque.com/fonts/november-slab-compressed", name: "November Slab Compressed" }
+      - { url: "https://www.typotheque.com/fonts/november-slab", name: "November Slab" }
+      - { url: "https://www.typotheque.com/fonts/zico-sans-condensed", name: "Zico Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/zico-sans", name: "Zico Sans" }
+      - { url: "https://www.typotheque.com/fonts/wind", name: "Wind" }
+      - { url: "https://www.typotheque.com/fonts/plotter-wave", name: "Plotter Wave" }
+      - { url: "https://www.typotheque.com/fonts/plotter-stencil", name: "Plotter Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plotter-mono-stencil", name: "Plotter Mono Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plotter-mono", name: "Plotter Mono" }
+      - { url: "https://www.typotheque.com/fonts/plotter-liner-stencil", name: "Plotter Liner Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plotter-liner-mono-stencil", name: "Plotter Liner Mono Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plotter-liner-mono", name: "Plotter Liner Mono" }
+      - { url: "https://www.typotheque.com/fonts/plotter-liner-display", name: "Plotter Liner Display" }
+      - { url: "https://www.typotheque.com/fonts/plotter-liner", name: "Plotter Liner" }
+      - { url: "https://www.typotheque.com/fonts/plotter-hand", name: "Plotter Hand" }
+      - { url: "https://www.typotheque.com/fonts/plotter-display", name: "Plotter Display" }
+      - { url: "https://www.typotheque.com/fonts/plotter", name: "Plotter" }
+      - { url: "https://www.typotheque.com/fonts/nara-sans", name: "Nara Sans" }
+      - { url: "https://www.typotheque.com/fonts/diurnal-display", name: "Diurnal Display" }
+      - { url: "https://www.typotheque.com/fonts/diurnal", name: "Diurnal" }
+      - { url: "https://www.typotheque.com/fonts/calcula", name: "Calcula" }
+      - { url: "https://www.typotheque.com/fonts/zico-slab", name: "Zico Slab" }
+      - { url: "https://www.typotheque.com/fonts/zico-display", name: "Zico Display" }
+      - { url: "https://www.typotheque.com/fonts/william-text", name: "William Text" }
+      - { url: "https://www.typotheque.com/fonts/william-subhead", name: "William Subhead" }
+      - { url: "https://www.typotheque.com/fonts/william-display", name: "William Display" }
+      - { url: "https://www.typotheque.com/fonts/vita-condensed", name: "Vita Condensed" }
+      - { url: "https://www.typotheque.com/fonts/vita", name: "Vita" }
+      - { url: "https://www.typotheque.com/fonts/uni-grotesk-condensed", name: "Uni Grotesk Condensed" }
+      - { url: "https://www.typotheque.com/fonts/uni-grotesk", name: "Uni Grotesk" }
+      - { url: "https://www.typotheque.com/fonts/october-condensed", name: "October Condensed" }
+      - { url: "https://www.typotheque.com/fonts/october-compressed", name: "October Compressed" }
+      - { url: "https://www.typotheque.com/fonts/october", name: "October" }
+      - { url: "https://www.typotheque.com/fonts/manu", name: "Manu" }
+      - { url: "https://www.typotheque.com/fonts/francis-gradient", name: "Francis Gradient" }
+      - { url: "https://www.typotheque.com/fonts/francis", name: "Francis" }
+      - { url: "https://www.typotheque.com/fonts/bara-grande", name: "Bara Grande" }
+      - { url: "https://www.typotheque.com/fonts/bara-display", name: "Bara Display" }
+      - { url: "https://www.typotheque.com/fonts/bara", name: "Bara" }
+      - { url: "https://www.typotheque.com/fonts/november-condensed", name: "November Condensed" }
+      - { url: "https://www.typotheque.com/fonts/november-compressed", name: "November Compressed" }
+      - { url: "https://www.typotheque.com/fonts/november", name: "November" }
+      - { url: "https://www.typotheque.com/fonts/tremolo-shadow", name: "Tremolo Shadow" }
+      - { url: "https://www.typotheque.com/fonts/tremolo-gradient", name: "Tremolo Gradient" }
+      - { url: "https://www.typotheque.com/fonts/tremolo", name: "Tremolo" }
+      - { url: "https://www.typotheque.com/fonts/tesla-stencil", name: "Tesla Stencil" }
+      - { url: "https://www.typotheque.com/fonts/tesla-slab", name: "Tesla Slab" }
+      - { url: "https://www.typotheque.com/fonts/tesla-mono", name: "Tesla Mono" }
+      - { url: "https://www.typotheque.com/fonts/tesla-caps", name: "Tesla Caps" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-stencil", name: "Parmigiano Stencil" }
+      - { url: "https://www.typotheque.com/fonts/greta-mono-condensed", name: "Greta Mono Condensed" }
+      - { url: "https://www.typotheque.com/fonts/greta-mono", name: "Greta Mono" }
+      - { url: "https://www.typotheque.com/fonts/echo", name: "Echo" }
+      - { url: "https://www.typotheque.com/fonts/woodkit-solid", name: "Woodkit Solid" }
+      - { url: "https://www.typotheque.com/fonts/woodkit-reprint", name: "Woodkit Reprint" }
+      - { url: "https://www.typotheque.com/fonts/woodkit-print", name: "Woodkit Print" }
+      - { url: "https://www.typotheque.com/fonts/valter", name: "Valter" }
+      - { url: "https://www.typotheque.com/fonts/surogat-condensed", name: "Surogat Condensed" }
+      - { url: "https://www.typotheque.com/fonts/surogat-compressed", name: "Surogat Compressed" }
+      - { url: "https://www.typotheque.com/fonts/surogat", name: "Surogat" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-text", name: "Parmigiano Text" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-sans", name: "Parmigiano Sans" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-piccolo", name: "Parmigiano Piccolo" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-headline", name: "Parmigiano Headline" }
+      - { url: "https://www.typotheque.com/fonts/parmigiano-caption", name: "Parmigiano Caption" }
+      - { url: "https://www.typotheque.com/fonts/identitet", name: "Identitet" }
+      - { url: "https://www.typotheque.com/fonts/tribunal", name: "Tribunal" }
+      - { url: "https://www.typotheque.com/fonts/nocturno-display", name: "Nocturno Display" }
+      - { url: "https://www.typotheque.com/fonts/nocturno", name: "Nocturno" }
+      - { url: "https://www.typotheque.com/fonts/mote", name: "Mote" }
+      - { url: "https://www.typotheque.com/fonts/lumin-sans-condensed", name: "Lumin Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/lumin-sans", name: "Lumin Sans" }
+      - { url: "https://www.typotheque.com/fonts/lumin-display", name: "Lumin Display" }
+      - { url: "https://www.typotheque.com/fonts/lumin", name: "Lumin" }
+      - { url: "https://www.typotheque.com/fonts/lava", name: "Lava" }
+      - { url: "https://www.typotheque.com/fonts/audree", name: "Audree" }
+      - { url: "https://www.typotheque.com/fonts/thema-moderato-stencil", name: "Thema Moderato Stencil" }
+      - { url: "https://www.typotheque.com/fonts/thema-moderato", name: "Thema Moderato" }
+      - { url: "https://www.typotheque.com/fonts/thema", name: "Thema" }
+      - { url: "https://www.typotheque.com/fonts/karloff-positive", name: "Karloff Positive" }
+      - { url: "https://www.typotheque.com/fonts/karloff-neutral", name: "Karloff Neutral" }
+      - { url: "https://www.typotheque.com/fonts/karloff-negative", name: "Karloff Negative" }
+      - { url: "https://www.typotheque.com/fonts/greta-sans-extended", name: "Greta Sans Extended" }
+      - { url: "https://www.typotheque.com/fonts/greta-sans-condensed", name: "Greta Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/greta-sans-compressed", name: "Greta Sans Compressed" }
+      - { url: "https://www.typotheque.com/fonts/greta-sans", name: "Greta Sans" }
+      - { url: "https://www.typotheque.com/fonts/balkan-sans-stencil", name: "Balkan Sans Stencil" }
+      - { url: "https://www.typotheque.com/fonts/balkan-sans", name: "Balkan Sans" }
+      - { url: "https://www.typotheque.com/fonts/body-type", name: "Body Type" }
+      - { url: "https://www.typotheque.com/fonts/julien", name: "Julien" }
+      - { url: "https://www.typotheque.com/fonts/irma-text-slab", name: "Irma Text Slab" }
+      - { url: "https://www.typotheque.com/fonts/irma-text-round", name: "Irma Text Round" }
+      - { url: "https://www.typotheque.com/fonts/irma-text-narrow", name: "Irma Text Narrow" }
+      - { url: "https://www.typotheque.com/fonts/irma-text", name: "Irma Text" }
+      - { url: "https://www.typotheque.com/fonts/delvard-display", name: "Delvard Display" }
+      - { url: "https://www.typotheque.com/fonts/plan-grotesque-stencil", name: "Plan Grotesque Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plan-grotesque-condensed-stencil", name: "Plan Grotesque Condensed Stencil" }
+      - { url: "https://www.typotheque.com/fonts/plan-grotesque-condensed", name: "Plan Grotesque Condensed" }
+      - { url: "https://www.typotheque.com/fonts/plan-grotesque", name: "Plan Grotesque" }
+      - { url: "https://www.typotheque.com/fonts/marlene-grande", name: "Marlene Grande" }
+      - { url: "https://www.typotheque.com/fonts/delvard-sans-condensed", name: "Delvard Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/delvard-sans", name: "Delvard Sans" }
+      - { url: "https://www.typotheque.com/fonts/delvard-gradient", name: "Delvard Gradient" }
+      - { url: "https://www.typotheque.com/fonts/charlie", name: "Charlie" }
+      - { url: "https://www.typotheque.com/fonts/brioni-sans", name: "Brioni Sans" }
+      - { url: "https://www.typotheque.com/fonts/typonine-hairline", name: "Typonine Hairline" }
+      - { url: "https://www.typotheque.com/fonts/nota", name: "Nota" }
+      - { url: "https://www.typotheque.com/fonts/nara", name: "Nara" }
+      - { url: "https://www.typotheque.com/fonts/marlene-stencil", name: "Marlene Stencil" }
+      - { url: "https://www.typotheque.com/fonts/klimax", name: "Klimax" }
+      - { url: "https://www.typotheque.com/fonts/irma-display-slab", name: "Irma Display Slab" }
+      - { url: "https://www.typotheque.com/fonts/irma-display", name: "Irma Display" }
+      - { url: "https://www.typotheque.com/fonts/history", name: "History" }
+      - { url: "https://www.typotheque.com/fonts/typonine-sans-condensed", name: "Typonine Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/typonine-sans", name: "Typonine Sans" }
+      - { url: "https://www.typotheque.com/fonts/typonine-mono", name: "Typonine Mono" }
+      - { url: "https://www.typotheque.com/fonts/marlene", name: "Marlene" }
+      - { url: "https://www.typotheque.com/fonts/brioni-text", name: "Brioni Text" }
+      - { url: "https://www.typotheque.com/fonts/brioni", name: "Brioni" }
+      - { url: "https://www.typotheque.com/fonts/greta-text-narrow", name: "Greta Text Narrow" }
+      - { url: "https://www.typotheque.com/fonts/greta-text", name: "Greta Text" }
+      - { url: "https://www.typotheque.com/fonts/greta-grande-narrow", name: "Greta Grande Narrow" }
+      - { url: "https://www.typotheque.com/fonts/greta-grande", name: "Greta Grande" }
+      - { url: "https://www.typotheque.com/fonts/greta-display-narrow", name: "Greta Display Narrow" }
+      - { url: "https://www.typotheque.com/fonts/greta-display", name: "Greta Display" }
+      - { url: "https://www.typotheque.com/fonts/fedra-serif-display", name: "Fedra Serif Display" }
+      - { url: "https://www.typotheque.com/fonts/comb", name: "Comb" }
+      - { url: "https://www.typotheque.com/fonts/typonine-stencil", name: "Typonine Stencil" }
+      - { url: "https://www.typotheque.com/fonts/tempera-biblio", name: "Tempera Biblio" }
+      - { url: "https://www.typotheque.com/fonts/tempera", name: "Tempera" }
+      - { url: "https://www.typotheque.com/fonts/neutral", name: "Neutral" }
+      - { url: "https://www.typotheque.com/fonts/amalia", name: "Amalia" }
+      - { url: "https://www.typotheque.com/fonts/fedra-sans-display", name: "Fedra Sans Display" }
+      - { url: "https://www.typotheque.com/fonts/fedra-sans-condensed-alt", name: "Fedra Sans Condensed Alt" }
+      - { url: "https://www.typotheque.com/fonts/fedra-sans-condensed", name: "Fedra Sans Condensed" }
+      - { url: "https://www.typotheque.com/fonts/fedra-sans-alt", name: "Fedra Sans Alt" }
+      - { url: "https://www.typotheque.com/fonts/fedra-serif", name: "Fedra Serif" }
+      - { url: "https://www.typotheque.com/fonts/jigsaw-stencil", name: "Jigsaw Stencil" }
+      - { url: "https://www.typotheque.com/fonts/jigsaw", name: "Jigsaw" }
+      - { url: "https://www.typotheque.com/fonts/fedra-mono", name: "Fedra Mono" }
+      - { url: "https://www.typotheque.com/fonts/fedra-sans", name: "Fedra Sans" }
   - id: google-fonts
     name: Google Fonts
     by: Google
