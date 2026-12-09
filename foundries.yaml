@@ -1302,12 +1302,14 @@ foundries:
     url: https://fonts.google.com/
     kind: Foundry
     tags: [ Free ]
-    note: Top 50 by popularity, plus hand-picked families
+    note: Top 50 by popularity, every family with Hebrew, plus hand-picked families
     order: 92
     addedAt: 2026-11-22T18:24:47Z
     source: google-fonts
     limit: 50
     price: free
+    includeSubsets: [ hebrew ]   # every Google family that draws Hebrew, including future ones
+    includeSubsetsSkip: "^Rubik "   # ...except the one-style Rubik novelty fonts (Rubik Glitch, Rubik Puddles…); Rubik itself stays
     include:
       - Instrument Sans
       - Instrument Serif
@@ -1364,3 +1366,5 @@ foundries:
       - Assistant
     fonts:
       rubik-mono-one: { category: Mono }
+      cascadia-code: { category: Mono }
+      cascadia-mono: { category: Mono }

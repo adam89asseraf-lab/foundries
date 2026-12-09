@@ -20,7 +20,7 @@ export async function googleSubsets() {
   return new Map(JSON.parse(txt.slice(txt.indexOf("{"))).familyMetadataList.map(f => [f.family.toLowerCase(), f.subsets || []]));
 }
 
-export async function googleFamilies({ limit = 300, newDays = 30, include = [] } = {}) {
+export async function googleFamilies({ limit = 300, newDays = 30, include = [], subsets = [], subsetsSkip = null } = {}) {
   const res = await fetch(META, { headers: { "user-agent": "Mozilla/5.0 (foundries index)" } });
   if (!res.ok) throw new Error("Google Fonts metadata HTTP " + res.status);
   const txt = await res.text();
@@ -30,14 +30,18 @@ export async function googleFamilies({ limit = 300, newDays = 30, include = [] }
   const fresh = all.filter(f => Date.parse(f.dateAdded) > cutoff && !popular.includes(f));
   // hand-picked families (foundries.yaml `include:`), whatever their popularity
   const want = new Set(include.map(x => String(x).toLowerCase()));
-  const picked = all.filter(f => want.has(f.family.toLowerCase()) && !popular.includes(f) && !fresh.includes(f));
+  // every family drawing one of these scripts (foundries.yaml `includeSubsets:`, e.g. all Hebrew fonts), now and later
+  // `includeSubsetsSkip:` a pattern of family names left out of that (the one-style Rubik novelty fonts)
+  const skipRe = subsetsSkip ? new RegExp(subsetsSkip) : null;
+  const bySubset = f => skipRe?.test(f.family) ? undefined : subsets.find(s => (f.subsets || []).includes(s));
+  const picked = all.filter(f => (want.has(f.family.toLowerCase()) || bySubset(f)) && !popular.includes(f) && !fresh.includes(f));
   const unknown = [...want].filter(w => !all.some(f => f.family.toLowerCase() === w));
   if (unknown.length) console.warn("  google fonts: not found in Google's list:", unknown.join(", "));
   const out = [...popular, ...fresh, ...picked].map(f => {
     const weights = Object.keys(f.fonts).filter(k => !k.endsWith("i")).map(Number).sort((a, b) => a - b);
     // show a font's own script when it has one (Noto Sans JP in Japanese); Cyrillic/Greek-capable Latin fonts stay Latin
     const native = f.subsets.find(s => SAMPLES[s] && !["latin", "cyrillic", "greek"].includes(s));
-    const script = native || (f.subsets.includes("latin") ? "latin" : (f.subsets.find(s => SAMPLES[s]) || "latin"));
+    const script = (SAMPLES[bySubset(f)] && bySubset(f)) || native || (f.subsets.includes("latin") ? "latin" : (f.subsets.find(s => SAMPLES[s]) || "latin"));
     return {
       u: specimenUrl(f.family),
       t: f.family,
