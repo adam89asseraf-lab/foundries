@@ -165,5 +165,5 @@ jobs:
 
   deploy:
     needs: [crawl, weights]
-    if: always() && needs.crawl.result != 'cancelled' && inputs.mode != 'adobe-only'
+    if: always() && needs.crawl.result != 'cancelled'
     uses: ./.github/workflows/pages.yml
