@@ -343,6 +343,8 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .tags.joined{gap:0}
 .tags.joined .tag + .tag{margin-left:-1px}
 .tag.price{border-color:var(--ink)}
+/* a dark-edged tag sits on top of its neighbours in a joined strip, so its edge is never cut by the next tag's grey one */
+.tags.joined .tag.price,.tags.joined .tag.new,.tags.joined .tag[aria-pressed="true"]{position:relative;z-index:1}
 /* font card: no box; screenshot in its own rounded frame; small mono foundry above the name */
 .fcard{background:transparent;border:0;border-radius:0;overflow:visible}
 .fcard .fshot{border:1px solid var(--line);border-radius:8px;overflow:hidden}
