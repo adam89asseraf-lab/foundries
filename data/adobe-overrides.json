@@ -1,0 +1,6 @@
+{
+  "_help": "Fixes for the Adobe Fonts tag (scripts/adobe-match.mjs). yes: font id -> the family's slug in its fonts.adobe.com/fonts/<slug> link. no: font ids that must not get the tag. foundryAliases: our foundry id -> its foundry name on Adobe Fonts.",
+  "foundryAliases": { "font-of-the-month-club": "DJR" },
+  "yes": {},
+  "no": []
+}
