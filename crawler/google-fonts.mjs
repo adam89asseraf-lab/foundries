@@ -56,6 +56,7 @@ export async function googleFamilies({ limit = 300, newDays = 30, include = [], 
       dateAdded: f.dateAdded,
       fresh: Date.parse(f.dateAdded) > cutoff,
       picked: picked.includes(f),
+      popular: popular.includes(f),
     };
   });
   // every family Google still serves, so a family that only slipped in popularity can be kept
