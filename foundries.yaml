@@ -1296,6 +1296,40 @@ foundries:
       neue-machina-collection: { category: Sans }
       nikkei: { category: Sans }
       watch: { category: Sans }
+  - id: elad-type
+    name: Elad Type
+    by: Elad Elyakim
+    url: https://type.elad-art.com/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 114
+    addedAt: 2026-12-10T12:00:00Z
+    # One-page app with #/ routes, so the 11 fonts are listed by hand (as on the home page).
+    # Ids come from the route: Maccabim = maccabiah24, Zavat Halav = zavathalav, Franksi-Tsi = franksitsi.
+    fontUrls:
+      - { url: "https://type.elad-art.com/#/caspomat", name: "Caspomat" }
+      - { url: "https://type.elad-art.com/#/franksi", name: "Franksi" }
+      - { url: "https://type.elad-art.com/#/oselka", name: "Oselka" }
+      - { url: "https://type.elad-art.com/#/maccabiah24", name: "Maccabim" }
+      - { url: "https://type.elad-art.com/#/zaidner", name: "Zaidner" }
+      - { url: "https://type.elad-art.com/#/argazim", name: "Argazim" }
+      - { url: "https://type.elad-art.com/#/zavathalav", name: "Zavat Halav" }
+      - { url: "https://type.elad-art.com/#/morgan", name: "Morgan" }
+      - { url: "https://type.elad-art.com/#/tetra", name: "Tetra" }
+      - { url: "https://type.elad-art.com/#/curcum", name: "Curcum" }
+      - { url: "https://type.elad-art.com/#/franksitsi", name: "Franksi-Tsi" }
+    fonts:
+      caspomat: { category: Sans }
+      franksi: { category: Serif }
+      oselka: { category: Display }
+      maccabiah24: { category: Display }
+      zaidner: { category: Serif }
+      argazim: { category: Display }
+      zavathalav: { category: Sans }
+      morgan: { category: Sans }
+      tetra: { category: Display }
+      curcum: { category: Display }
+      franksitsi: { category: Serif }
   - id: google-fonts
     name: Google Fonts
     by: Google
