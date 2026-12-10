@@ -10,6 +10,9 @@ export const SAMPLE = {
   hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה. עטלף אבק נס דרך מזגן שהתפוצץ כי חם,\nוצייר זקן צבע את הגלים בכחול וזהב, בזמן שהילדים בנו ארמון חול גדול על החוף.\nבערב ישבו כולם סביב המדורה, שרו שירים ישנים וחיכו לשקיעה האדומה של הקיץ.", dir: "rtl", bodyScale: 0.28, gap: "4vh" },
   cyrillic: { head: "Шрифтология", body: "Съешь же ещё этих мягких\nфранцузских булок, да выпей\nже чаю 0123." },
 };
+// letters-only Hebrew fonts (Elad Type's Tetra: 27 letters, no punctuation or digits): the same text without punctuation,
+// tried last and only with a face named like the font
+SAMPLE["hebrew-letters"] = { ...SAMPLE.hebrew, head: SAMPLE.hebrew.head.replace(/[\p{P}\p{N}]/gu, ""), body: SAMPLE.hebrew.body.replace(/[\p{P}\p{N}]/gu, "") };
 
 /** Test strings per script: a script counts when the face draws every character of its string. */
 export const SCRIPT_TESTS = {

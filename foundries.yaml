@@ -1304,6 +1304,7 @@ foundries:
     tags: [ Hebrew ]
     order: 114
     addedAt: 2026-12-10T12:00:00Z
+    rescan: true
     # One-page app with #/ routes, so the 11 fonts are listed by hand (as on the home page).
     # Opened directly, #/morgan, #/tetra, #/curcum and #/franksitsi fall back to the home page, so those four are drawn
     # from the Franksi page, which loads every face (named <Font>Font). Ids come from the route: Maccabim = maccabiah24, Zavat Halav = zavathalav, Franksi-Tsi = franksitsi.
