@@ -377,7 +377,7 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .wticks i{flex:1;height:3px;border-radius:2px;background:rgba(18,18,20,.15)}
 .wticks i.on{background:#121214}
 .wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
-.fshot.scrub .wticks,.fshot.scrub .wlabel{opacity:1}
+.fshot.scrub .wticks,.fshot.scrub .wlabel,.cshot.scrub .wticks,.cshot.scrub .wlabel{opacity:1}
 @media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
 /* phones: a quiet weight slider along the bottom of the thumbnail (a hairline and a small dot that only firm up while
    dragging); drag sideways to step through weights, scroll stays vertical */
@@ -478,9 +478,11 @@ body.tray{padding-bottom:80px}
 .cmptext input{flex:1 1 min(360px,100%);min-width:0;max-width:100%;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 20px/1 var(--body);padding:0 2px;outline:none}
 .cmptext input:focus-visible{border-bottom-width:2px}
 .cmptextnote{flex-basis:100%;font:400 12px/1.4 var(--mono);color:var(--muted)}
-.cmpcol .cshot{position:relative;display:block;width:100%;padding:0;margin:0;font:inherit;color:inherit;cursor:zoom-in;text-align:left}
+.cmpcol .cshot{position:relative;display:block;width:100%}
+.cmpcol .cshot .hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;cursor:zoom-in}
 .cmpcol .cshot:hover{border-color:var(--ink)}
-.cmpcol .cshot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmpcol .cshot:has(.hit:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.cmpcol .cshot .ptag{z-index:2}.cmpcol .cshot .pbusy{z-index:2;pointer-events:none}
 .clive{position:absolute;inset:0;display:flex;align-items:center;padding:6% 7%;background:#fff;color:#121214;line-height:1.05;overflow:hidden;overflow-wrap:anywhere;font-size:64px}
 .cmpcol .cshot.busy img{opacity:.35}
 .cmpcol .cshot .pbusy{position:absolute;inset:0;display:grid;place-items:center;font:500 11px/1.4 var(--tagmono);text-transform:uppercase;letter-spacing:.04em;color:#121214;text-align:center;padding:0 16px}
@@ -916,12 +918,15 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const f = fonts.find(x => x.id === id); if (!f) continue;
       const fd = items.find(i => i.id === f.foundryId) || {};
       const col = el("article","cmpcol");
-      const sh = el("button","cshot"); sh.type = "button"; sh.title = "View full screen (← → to move between fonts)";
-      sh.setAttribute("aria-label", "View " + f.name + " full screen"); sh.onclick = () => openCmpViewer(f.id);
+      const sh = el("div","cshot"), hit = el("button","hit"); hit.type = "button"; hit.title = "View full screen (← → to move between fonts)";
+      hit.setAttribute("aria-label", "View " + f.name + " full screen"); hit.onclick = () => openCmpViewer(f.id); sh.append(hit);
       const pv = cmpText && !f.gf ? paidPv(f.id) : null;
       if (cmpText && f.gf) { sh.append(liveText(f)); }
       else if (pv && pv.status === "done" && pv.image) { const img = el("img"); img.src = pv.image; img.alt = `“${pvKey()}” in ${f.name}`; sh.append(img); }
-      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img); } else sh.append(el("div","fallback", f.name));
+      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img);
+        // the font's own specimen: hover (or on phones, the slider along the bottom) steps through its weights, as in the grid
+        if (!cmpText && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(col, sh, f, { zone: 0, key: "cmp:" + f.id }); }
+      else sh.append(el("div","fallback", f.name));
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
       const dl = el("dl");
@@ -1069,7 +1074,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   /** Weight scrub on a font card: on desktop the thumbnail is split into one zone per weight and leaving goes back to the
    *  resting picture (the Regular, which is the thumbnail itself); on phones a slim slider along the bottom steps through
    *  them instead. The strip loads the first time it is needed. */
-  function weightScrub(card, sh, f){
+  function weightScrub(card, sh, f, opt = {}){
+    const zone = opt.zone ?? 34, key = opt.key || f.id; // zone: px kept free at the bottom (the grid's Examine bar)
     const ws = f.weights, n = ws.length;
     const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
     const wname = i => (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
@@ -1103,7 +1109,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     card.addEventListener("pointermove", e => {
       if (!canHover.matches || e.pointerType !== "mouse" || stale) return;
       const r = sh.getBoundingClientRect();
-      if (e.clientY < r.top || e.clientY > r.bottom - 34) return leave(); // the Examine bar at the bottom keeps its own job
+      if (e.clientY < r.top || e.clientY > r.bottom - zone) return leave(); // the Examine bar at the bottom keeps its own job
       build(); load();
       sh.classList.add("scrub");
       show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
@@ -1127,9 +1133,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         const tw = track.getBoundingClientRect().width || 300, px = 28 + (n > 1 ? i / (n - 1) : 0) * tw, half = (pill.offsetWidth || 70) / 2 + 6, bw = band.offsetWidth || tw + 56;
         pill.style.left = Math.min(bw - half, Math.max(half, px)) + "px";
       };
-      const start = pickW.has(f.id) ? pickW.get(f.id) : rest;
+      const start = pickW.has(key) ? pickW.get(key) : rest;
       show(start); if (start !== rest) load();
-      const pick = i => { if (i === at) return; show(i); pickW.set(f.id, i); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
+      const pick = i => { if (i === at) return; show(i); pickW.set(key, i); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
       const idxAt = x => { const r = track.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.round((x - r.left) / r.width * (n - 1)))); };
       let x0 = 0, y0 = 0, before = -1, drag = false, moved = false, id = null, peekT = 0;
       band.addEventListener("pointerdown", e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; before = at; drag = moved = false; load(); });
@@ -1145,8 +1151,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         if (drag) { band.classList.remove("drag"); band.classList.add("peek"); clearTimeout(peekT); peekT = setTimeout(() => band.classList.remove("peek"), 1000); }
       };
       band.addEventListener("pointerup", end);
-      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(f.id, before); } end(e); }); // the page took over to scroll
-      band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector("a.hit")?.click(); drag = false; });
+      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(key, before); } end(e); }); // the page took over to scroll
+      band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector(".hit")?.click(); drag = false; });
       band.addEventListener("contextmenu", e => e.preventDefault());
       rng.addEventListener("input", () => { load(); pick(+rng.value); });
     }
