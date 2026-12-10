@@ -157,15 +157,21 @@ async function discover(release = false) {
         const have = new Set(data.fonts.filter(x => x.foundryId === f.id).map(x => x.url));
         let order = Math.max(0, ...data.fonts.filter(x => x.foundryId === f.id).map(x => x.order || 0));
         const wasChecked = !!f.catalogCheckedAt, added = [];
+        // Google `limit:` raised in foundries.yaml (top 50 -> top 300): this one check also takes the newly covered
+        // popular families. They count as part of the existing list, so they get its date, not a "new" one.
+        const limit = f.cfg.limit || 300, grew = src === "google-fonts" && limit > (f.listedLimit || 0);
         for (const g of fams) {
           if (have.has(g.u)) continue;
           // weekly check: only genuinely new families; popularity reshuffles shouldn't keep growing the list
-          if (release && wasChecked && !g.fresh && !g.picked) continue;
+          const widened = grew && g.popular && !g.fresh && !g.picked;
+          if (release && wasChecked && !g.fresh && !g.picked && !widened) continue;
           const id = `${f.id}--${slugify(g.family)}`;
           if (f.cfg?.fonts?.[slugify(g.family)]?.skip) continue;
           const rec = googleFontRecord(f, g, id, ++order, release && wasChecked);
+          if (widened && wasChecked && f.addedAt) rec.addedAt = f.addedAt; // not new releases: keep them off the top of "Newest"
           data.fonts.push(rec); added.push(rec);
         }
+        if (src === "google-fonts") f.listedLimit = limit;
         Object.assign(f, { catalog: "listed", catalogUrl: src === "fontshare" ? "https://api.fontshare.com/v2/fonts" : "https://fonts.google.com/metadata/fonts", catalogCheckedAt: now(), discoverAttemptAt: now() });
         f.typefaces = data.fonts.filter(x => x.foundryId === f.id).map(x => x.name);
         const fresh = added.filter(x => x.newSince);
