@@ -1371,3 +1371,7 @@ foundries:
       cascadia-mono: { category: Mono }
       fragment-mono: { category: Mono }   # Google files it as Sans first
       noto-color-emoji: { skip: true }   # emoji, not a typeface
+      libre-barcode-39: { skip: true }   # barcode, not a typeface
+      noto-sans-mono: { category: Mono }
+      nanum-gothic-coding: { category: Mono }
+      zilla-slab: { category: Slab }
