@@ -7,7 +7,7 @@ export const SAMPLE = {
   latin: { head: "Quirky swamp tigers", body: "Jackdaws love my big sphinx of quartz, and five boxing wizards jump quickly\nover the lazy dog as the brown fox vexes 23 owls in June. Pack my box with\nfive dozen liquor jugs, then watch the quick zebra waltz past grumpy elves." },
   // Hebrew headline: short, with the telling letters א פ ש ק ל ט ס ג ו י ע ח ב מ. It is longer than the Latin one, so the
   // sentence under it is scaled up to stay about as big as the Latin sentence.
-  hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה. עטלף אבק נס דרך מזגן שהתפוצץ כי חם,\nוצייר זקן צבע את הגלים בכחול וזהב, בזמן שהילדים בנו ארמון חול גדול על החוף.\nבערב ישבו כולם סביב המדורה, שרו שירים ישנים וחיכו לשקיעה האדומה של הקיץ.", dir: "rtl", bodyScale: 0.28 },
+  hebrew: { head: "ספגטי שום קלוי בעשבים וחמאה", body: "דג סקרן שט בים מאוכזב ולפתע מצא חברה. עטלף אבק נס דרך מזגן שהתפוצץ כי חם,\nוצייר זקן צבע את הגלים בכחול וזהב, בזמן שהילדים בנו ארמון חול גדול על החוף.\nבערב ישבו כולם סביב המדורה, שרו שירים ישנים וחיכו לשקיעה האדומה של הקיץ.", dir: "rtl", bodyScale: 0.28, gap: "4vh" },
   cyrillic: { head: "Шрифтология", body: "Съешь же ещё этих мягких\nфранцузских булок, да выпей\nже чаю 0123." },
 };
 
@@ -100,7 +100,7 @@ export async function renderUniform({ face, sample, colors }) {
     document.scrollingElement.scrollTop = 0; document.scrollingElement.scrollLeft = 0;
   }
   const box = document.createElement("div"); box.id = "__uni";
-  box.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:${colors.bg};color:${colors.ink};display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:0 7vw;box-sizing:border-box;overflow:hidden`;
+  box.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:${colors.bg};color:${colors.ink};display:flex;flex-direction:column;justify-content:center;gap:${sample.gap || "6vh"};padding:0 7vw;box-sizing:border-box;overflow:hidden`;
   box.dir = sample.dir || "ltr";
   // every font in its regular upright style (the closest real one if it has none; never faked)
   const fams = (face.stack || [face.fam]).map(f => `"${f}"`).join(",");
