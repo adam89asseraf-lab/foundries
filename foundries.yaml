@@ -71,15 +71,6 @@ foundries:
     price: 50 USD
     fonts:
       trust: { category: Sans }
-  - id: avantt
-    name: Avantt
-    by: Displaay
-    url: https://displaay.net/typeface/avantt/#glyphs
-    kind: Typeface
-    tags: [ Sans ]
-    order: 7
-    addedAt: 2026-11-22T08:00:00Z
-    price: 75 EUR
   - id: font-brief
     name: Font Brief
     url: https://www.fontbrief.com/fontbrief
@@ -522,15 +513,6 @@ foundries:
     addedAt: 2026-11-22T08:00:00Z
     fonts:
       orbikular: { category: Serif }
-  - id: booton
-    name: Booton
-    by: Displaay
-    url: https://displaay.net/typeface/booton/#buy
-    kind: Typeface
-    tags: [ Sans ]
-    order: 42
-    addedAt: 2026-11-22T08:00:00Z
-    price: 55 EUR
   - id: advercase
     name: Advercase
     by: Indieground
@@ -1368,3 +1350,83 @@ foundries:
       rubik-mono-one: { category: Mono }
       cascadia-code: { category: Mono }
       cascadia-mono: { category: Mono }
+  - id: displaay
+    name: Displaay
+    url: https://displaay.net/
+    kind: Foundry
+    tags: [ Czechia ]
+    order: 113
+    addedAt: 2026-12-10T12:00:00Z
+    catalogUrl: https://displaay.net/typefaces
+    # Every family on displaay.net/typefaces (2026-12-10): 21 Sans, 8 Serif, 5 Other. One card per family page;
+    # sub-families (Matter Mono, Azeret Mono…) live on the same page. Prices: "Starting X €" per page, one upright or italic style.
+    fontUrls:
+      - { url: "https://displaay.net/typeface/aguzzo", name: "Aguzzo" }
+      - { url: "https://displaay.net/typeface/avantt", name: "Avantt" }
+      - { url: "https://displaay.net/typeface/azeret", name: "Azeret" }
+      - { url: "https://displaay.net/typeface/bagoss", name: "Bagoss" }
+      - { url: "https://displaay.net/typeface/booton", name: "Booton" }
+      - { url: "https://displaay.net/typeface/cassette", name: "Cassette" }
+      - { url: "https://displaay.net/typeface/concrette", name: "Concrette" }
+      - { url: "https://displaay.net/typeface/coolkit", name: "Coolkit" }
+      - { url: "https://displaay.net/typeface/coxx", name: "Coxx" }
+      - { url: "https://displaay.net/typeface/dazzed", name: "Dazzed" }
+      - { url: "https://displaay.net/typeface/denim", name: "Denim" }
+      - { url: "https://displaay.net/typeface/documan", name: "Documan" }
+      - { url: "https://displaay.net/typeface/fellix", name: "Fellix" }
+      - { url: "https://displaay.net/typeface/fenul", name: "Fenul" }
+      - { url: "https://displaay.net/typeface/gellix", name: "Gellix" }
+      - { url: "https://displaay.net/typeface/greed", name: "Greed" }
+      - { url: "https://displaay.net/typeface/haffer", name: "Haffer" }
+      - { url: "https://displaay.net/typeface/hellix", name: "Hellix" }
+      - { url: "https://displaay.net/typeface/jokker", name: "Jokker" }
+      - { url: "https://displaay.net/typeface/lazzer", name: "Lazzer" }
+      - { url: "https://displaay.net/typeface/matter", name: "Matter" }
+      - { url: "https://displaay.net/typeface/ofform", name: "Ofform" }
+      - { url: "https://displaay.net/typeface/panell", name: "Panell" }
+      - { url: "https://displaay.net/typeface/perfektta", name: "Perfektta" }
+      - { url: "https://displaay.net/typeface/post", name: "Post" }
+      - { url: "https://displaay.net/typeface/reckless", name: "Reckless" }
+      - { url: "https://displaay.net/typeface/roobert", name: "Roobert" }
+      - { url: "https://displaay.net/typeface/saans", name: "Saans" }
+      - { url: "https://displaay.net/typeface/season", name: "Season" }
+      - { url: "https://displaay.net/typeface/serrif", name: "Serrif" }
+      - { url: "https://displaay.net/typeface/teodor", name: "Teodor" }
+      - { url: "https://displaay.net/typeface/tobias", name: "Tobias" }
+      - { url: "https://displaay.net/typeface/wallop", name: "Wallop" }
+      - { url: "https://displaay.net/typeface/yellix", name: "Yellix" }
+    fonts:
+      aguzzo: { category: Serif, price: "65 EUR" }
+      avantt: { category: Sans, price: "75 EUR" }
+      azeret: { category: Sans, price: "75 EUR" }
+      bagoss: { category: Sans, price: "65 EUR" }
+      booton: { category: Sans, price: "55 EUR" }
+      cassette: { category: Sans, price: "65 EUR" }
+      concrette: { category: Serif, price: "55 EUR" }
+      coolkit: { category: Display, price: "65 EUR" }
+      coxx: { category: Display, price: "65 EUR" }
+      dazzed: { category: Sans, price: "45 EUR" }
+      denim: { category: Sans, price: "75 EUR" }
+      documan: { category: Display, price: "45 EUR" }
+      fellix: { category: Sans, price: "45 EUR" }
+      fenul: { category: Serif, price: "55 EUR" }
+      gellix: { category: Sans, price: "45 EUR" }
+      greed: { category: Sans, price: "75 EUR" }
+      haffer: { category: Sans, price: "55 EUR" }
+      hellix: { category: Sans, price: "45 EUR" }
+      jokker: { category: Sans, price: "55 EUR" }
+      lazzer: { category: Sans, price: "45 EUR" }
+      matter: { category: Sans, price: "55 EUR" }
+      ofform: { category: Display, price: "55 EUR" }
+      panell: { category: Sans, price: "75 EUR" }
+      perfektta: { category: Sans, price: "65 EUR" }
+      post: { category: Serif, price: "75 EUR" }
+      reckless: { category: Serif, price: "55 EUR" }
+      roobert: { category: Sans, price: "55 EUR" }
+      saans: { category: Sans, price: "55 EUR" }
+      season: { category: Sans, price: "65 EUR" }
+      serrif: { category: Serif, price: "55 EUR" }
+      teodor: { category: Serif, price: "55 EUR" }
+      tobias: { category: Serif, price: "55 EUR" }
+      wallop: { category: Sans, price: "45 EUR" }
+      yellix: { category: Sans, price: "45 EUR" }
