@@ -16,7 +16,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/uniform-pilot.mjs pilot-out groteskly-yours--oktah-neue rosetta--adapterhebrew alefalefalef--awanta hafontia--ella-sans hagilda--frankruhluniversal ezer-type-house--neve-zedeq the-designers--pyxis antipixel--type-pampero oh-no--eckmannpsych mckl--gear frost--polar klim--founders-grotesk-text dinamo--marist emtype--approach-mono nan--nan-jaune silverstag--sltf-spanish-archer-ligature-rich-display-serif-font w-type-foundry--nutmeg kometa--victor-serif yep-type-foundry--unifora-condensed groteskly-yours--gelatic extraset--es-klarheit-plakat formerly-known--rag
+      - run: node crawler/crawl.mjs --weights --pilot 14 --weights-out pilot-out/weights --max-minutes 15
+      - run: node scripts/weights-sheet.mjs pilot-out/weights 14
+      - run: rm -f pilot-out/weights/*.webp
       - name: Commit results to this branch (folder uniform-pilot/)
         run: |
           mkdir -p uniform-pilot && rm -rf uniform-pilot/weights && mv pilot-out/weights uniform-pilot/weights
