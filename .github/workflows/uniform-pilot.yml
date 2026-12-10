@@ -3,7 +3,7 @@ name: Uniform pilot
 on:
   push:
     branches: [claude/project-thread-rtpure]
-    paths: [.github/workflows/uniform-pilot.yml, scripts/uniform-pilot.mjs, crawler/uniform.mjs]
+    paths: [.github/workflows/uniform-pilot.yml]
 permissions:
   contents: write
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - run: node scripts/uniform-pilot.mjs pilot-out groteskly-yours--oktah-neue rosetta--adapterhebrew alefalefalef--awanta hafontia--ella-sans hagilda--frankruhluniversal ezer-type-house--neve-zedeq the-designers--pyxis antipixel--type-pampero oh-no--eckmannpsych mckl--gear frost--polar klim--founders-grotesk-text dinamo--marist emtype--approach-mono nan--nan-jaune silverstag--sltf-spanish-archer-ligature-rich-display-serif-font w-type-foundry--nutmeg kometa--victor-serif yep-type-foundry--unifora-condensed groteskly-yours--gelatic extraset--es-klarheit-plakat formerly-known--rag
       - name: Commit results to this branch (folder uniform-pilot/)
         run: |
-          rm -rf uniform-pilot && mv pilot-out uniform-pilot
+          mkdir -p uniform-pilot && rm -rf uniform-pilot/weights && mv pilot-out/weights uniform-pilot/weights
           git config user.name "foundries-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add uniform-pilot && git commit -m "uniform pilot results" && git push
