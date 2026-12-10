@@ -1,0 +1,332 @@
+[
+ {
+  "id": "groteskly-yours--oktah-neue",
+  "name": "Oktah Neue",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "TT-Oktah-Neue-UltraLight",
+  "w": "200",
+  "named": 2,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 87,
+   "bs": 24
+  }
+ },
+ {
+  "id": "alefalefalef--awanta",
+  "name": "Awanta",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "awanta",
+  "w": "400",
+  "named": 2,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 90,
+   "bs": 25
+  }
+ },
+ {
+  "id": "rosetta--adapterhebrew",
+  "name": "Adapterhebrew",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "AdapterHebrewVF-All",
+  "w": "400",
+  "named": 2,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 96,
+   "bs": 27
+  }
+ },
+ {
+  "id": "hafontia--ella-sans",
+  "name": "Ella Sans",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Ella Sans Regular",
+  "w": "400",
+  "named": 2,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 94,
+   "bs": 26
+  }
+ },
+ {
+  "id": "hagilda--frankruhluniversal",
+  "name": "פרנקריהל Universal",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "FrankRuhlUniversal Thiner",
+  "w": "400",
+  "named": 0,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 118,
+   "bs": 33
+  }
+ },
+ {
+  "id": "ezer-type-house--neve-zedeq",
+  "name": "Neve Zedeq",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Nevezedeq",
+  "w": "400",
+  "named": 2,
+  "script": "hebrew",
+  "missing": "",
+  "fit": {
+   "hs": 102,
+   "bs": 29
+  }
+ },
+ {
+  "id": "the-designers--pyxis",
+  "name": "Pyxis",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Pyxis Regular",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 133,
+   "bs": 29
+  }
+ },
+ {
+  "id": "oh-no--eckmannpsych",
+  "name": "Eckmannpsych",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Eckmannpsych Large",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 162,
+   "bs": 36
+  }
+ },
+ {
+  "id": "mckl--gear",
+  "name": "Gear",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "mcklspec-Gear",
+  "w": "360",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 148,
+   "bs": 33
+  }
+ },
+ {
+  "id": "frost--polar",
+  "name": "Polar",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "FT Polar Heavy",
+  "w": "500",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 126,
+   "bs": 28
+  }
+ },
+ {
+  "id": "klim--founders-grotesk-text",
+  "name": "Founders Grotesk Text",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "k-founders-grotesk-text-semibold",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 124,
+   "bs": 27
+  }
+ },
+ {
+  "id": "dinamo--marist",
+  "name": "Marist",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "mrt-md-A",
+  "w": "400",
+  "named": 0,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 138,
+   "bs": 30
+  }
+ },
+ {
+  "id": "antipixel--type-pampero",
+  "name": "Type Pampero",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "PamperoVF",
+  "w": "400",
+  "named": 0,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 119,
+   "bs": 26
+  }
+ },
+ {
+  "id": "emtype--approach-mono",
+  "name": "Approach Mono",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "ff-1792",
+  "w": "100",
+  "named": 0,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 105,
+   "bs": 23
+  }
+ },
+ {
+  "id": "w-type-foundry--nutmeg",
+  "name": "Nutmeg",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Nutmeg Headline",
+  "w": "300",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 111,
+   "bs": 24
+  }
+ },
+ {
+  "id": "nan--nan-jaune",
+  "name": "About NaN Jaune",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "NaNJauneMaxiBlack5",
+  "w": "400",
+  "named": 0,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 97,
+   "bs": 21
+  }
+ },
+ {
+  "id": "silverstag--sltf-spanish-archer-ligature-rich-display-serif-font",
+  "name": "SLTF Spanish Archer - Ligature-Rich Display Serif Font",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "SLTF Spanish Archer Regular",
+  "w": "400",
+  "named": 1,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 112,
+   "bs": 25
+  }
+ },
+ {
+  "id": "yep-type-foundry--unifora-condensed",
+  "name": "Unifora Condensed",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "Unifora Condensed Thin",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 184,
+   "bs": 40
+  }
+ },
+ {
+  "id": "kometa--victor-serif",
+  "name": "KOMETA Victor Serif",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "victor-serif",
+  "w": "300",
+  "named": 0,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 143,
+   "bs": 31
+  }
+ },
+ {
+  "id": "groteskly-yours--gelatic",
+  "name": "Gelatic",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "TT-Gelatic-01",
+  "w": "100",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 175,
+   "bs": 39
+  }
+ },
+ {
+  "id": "formerly-known--rag",
+  "name": "FKT Rag",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "rag",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 129,
+   "bs": 28
+  }
+ },
+ {
+  "id": "extraset--es-klarheit-plakat",
+  "name": "Es Klarheit Plakat",
+  "sameFace": true,
+  "sameScript": true,
+  "fam": "ES-Klarheit-Plakat",
+  "w": "400",
+  "named": 2,
+  "script": "latin",
+  "missing": "",
+  "fit": {
+   "hs": 127,
+   "bs": 28
+  }
+ }
+]
