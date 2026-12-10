@@ -379,6 +379,8 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .wticks i.on{background:#121214}
 .wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
 .fshot.scrub .wticks,.fshot.scrub .wlabel,.cshot.scrub .wticks,.cshot.scrub .wlabel{opacity:1}
+.cshot.cmpw .wticks{display:none}
+.cshot.cmpw .wlabel{top:auto;bottom:8px;left:8px;font-size:9.5px;padding:3px 5px;border-radius:3px;background:rgba(18,18,20,.72)}
 @media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
 /* phones: a quiet weight slider along the bottom of the thumbnail (a hairline and a small dot that only firm up while
    dragging); drag sideways to step through weights, scroll stays vertical */
@@ -917,7 +919,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (!$("#cmp").hidden) { if (cmp.length) renderCompare(); else closeCompare(); }
   }
   function renderCompare(){
-    const grid = $("#cmpGrid"); grid.replaceChildren();
+    const grid = $("#cmpGrid"); grid.replaceChildren(); const scrubs = [];
     grid.style.setProperty("--cols", cmp.length <= 3 ? cmp.length : cmp.length === 4 ? 2 : 3);
     $("#cmpTitle").textContent = `Comparing ${cmp.length} font${cmp.length === 1 ? "" : "s"}`;
     for (const id of cmp) {
@@ -931,7 +933,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       else if (pv && pv.status === "done" && pv.image) { const img = el("img"); img.src = pv.image; img.alt = `“${pvKey()}” in ${f.name}`; sh.append(img); }
       else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img);
         // the font's own specimen: hover (or on phones, the slider along the bottom) steps through its weights, as in the grid
-        if (!cmpText && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(col, sh, f, { zone: 0, key: "cmp:" + f.id }); }
+        // every column follows the weight being looked at (each shows its own nearest weight), so they compare like for like
+        if (!cmpText && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) { sh.classList.add("cmpw");
+          const me = weightScrub(col, sh, f, { zone: 0, key: "cmp:" + f.id,
+            onPick: w => scrubs.forEach(s => s !== me && s.follow(w)), onLeave: () => scrubs.forEach(s => s !== me && s.rest && s.rest()) });
+          if (me) scrubs.push(me); } }
       else sh.append(el("div","fallback", f.name));
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
@@ -1082,6 +1088,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
    *  them instead. The strip loads the first time it is needed. */
   function weightScrub(card, sh, f, opt = {}){
     const zone = opt.zone ?? 34, key = opt.key || f.id; // zone: px kept free at the bottom (the grid's Examine bar)
+    // opt.onPick(weight) / opt.onLeave(): Compare uses them so every column follows the weight being looked at
     const ws = f.weights, n = ws.length;
     const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
     const wname = i => (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
@@ -1110,17 +1117,22 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         layer.style.backgroundImage = `url("${url}")`; ready = true; paint();
       }).catch(() => { loading = false; });
     };
+    const near = w => ws.reduce((a, x, i) => Math.abs(x - w) < Math.abs(ws[a] - w) ? i : a, 0);
     if (!canHover.matches) return weightSlider();
-    const leave = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    const quiet = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    const leave = () => { const was = at; quiet(); if (was >= 0 && opt.onLeave) opt.onLeave(); };
     card.addEventListener("pointermove", e => {
       if (!canHover.matches || e.pointerType !== "mouse" || stale) return;
       const r = sh.getBoundingClientRect();
       if (e.clientY < r.top || e.clientY > r.bottom - zone) return leave(); // the Examine bar at the bottom keeps its own job
       build(); load();
       sh.classList.add("scrub");
-      show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
+      const i = Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)));
+      if (i !== at) { show(i); if (opt.onPick) opt.onPick(ws[i]); }
     });
     card.addEventListener("pointerleave", leave);
+    // another column is being hovered: show this font's nearest weight to it
+    return { follow: w => { if (stale) return; build(); load(); sh.classList.add("scrub"); show(near(w)); }, rest: quiet };
 
     // phones: drag sideways on the bottom band; nothing happens until the finger has clearly moved sideways, so a
     // vertical swipe that starts there just scrolls the page, and a plain tap still opens the font like the rest of the card
@@ -1141,7 +1153,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       };
       const start = pickW.has(key) ? pickW.get(key) : rest;
       show(start); if (start !== rest) load();
-      const pick = i => { if (i === at) return; show(i); pickW.set(key, i); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
+      const pick = i => { if (i === at) return; show(i); pickW.set(key, i); if (opt.onPick) opt.onPick(ws[i]); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
       const idxAt = x => { const r = track.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.round((x - r.left) / r.width * (n - 1)))); };
       let x0 = 0, y0 = 0, before = -1, drag = false, moved = false, id = null, peekT = 0;
       band.addEventListener("pointerdown", e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; before = at; drag = moved = false; load(); });
@@ -1161,6 +1173,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector(".hit")?.click(); drag = false; });
       band.addEventListener("contextmenu", e => e.preventDefault());
       rng.addEventListener("input", () => { load(); pick(+rng.value); });
+      return { follow: w => { if (stale) return; load(); const i = near(w); if (i !== at) { show(i); pickW.set(key, i); } } };
     }
   }
   // full-screen viewer; ← → (or swipe) step through whatever the current tab shows, in its order
