@@ -1370,3 +1370,4 @@ foundries:
       cascadia-code: { category: Mono }
       cascadia-mono: { category: Mono }
       fragment-mono: { category: Mono }   # Google files it as Sans first
+      noto-color-emoji: { skip: true }   # emoji, not a typeface
