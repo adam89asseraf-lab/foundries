@@ -1,7 +1,7 @@
-// temporary: list the webfonts each Elad Type page loads and uses (delete before merge)
+// temporary v2: list the webfonts each Elad Type page loads and uses (delete before merge)
 import { chromium } from "playwright";
 import fs from "node:fs";
-const slugs = ["franksi", "franksitsi", "morgan", "tetra", "curcum", "argazim"];
+const slugs = [""];
 const b = await chromium.launch();
 const out = {};
 for (const s of slugs) {
@@ -22,7 +22,7 @@ for (const s of slugs) {
     }
     for (const k in used) used[k] = used[k].length + ": " + used[k].slice(0, 3).join(" / ");
     const css = [...document.styleSheets].flatMap(ss => { try { return [...ss.cssRules].filter(r => r.type === 5).map(r => r.cssText.slice(0, 200)); } catch { return ["(cors) " + ss.href]; } });
-    return { title: document.title, hash: location.hash, faces, used, css };
+    const links = [...new Set([...document.querySelectorAll("a[href]")].map(a => a.getAttribute("href") + " :: " + a.textContent.trim().replace(/\s+/g," ").slice(0,40)))]; const clickables = [...document.querySelectorAll("[data-route],[data-slug],[data-font],[onclick]")].slice(0,80).map(e => e.outerHTML.slice(0,160)); return { title: document.title, hash: location.hash, links, clickables };
   });
   await p.screenshot({ path: `probe-${s}.png` });
   await ctx.close();
