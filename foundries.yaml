@@ -1350,6 +1350,7 @@ foundries:
       - Radio Canada Big
       - Reddit Mono
       - Martian Mono
+      - Fragment Mono
       - Mona Sans
       - Hubot Sans
       - Libre Franklin
@@ -1368,3 +1369,4 @@ foundries:
       rubik-mono-one: { category: Mono }
       cascadia-code: { category: Mono }
       cascadia-mono: { category: Mono }
+      fragment-mono: { category: Mono }   # Google files it as Sans first
