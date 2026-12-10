@@ -13,7 +13,7 @@ import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from ".
 import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
-import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, SCRIPT_TESTS, scriptsFromSubsets, wrongFace } from "./uniform.mjs";
+import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, placeholderFace, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
 import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
 import { discoverOne, nameFor, safeDecode, hash } from "./lib/discover.mjs";
 import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
@@ -394,7 +394,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   }
-  let found = await page.evaluate(detectFace, tester?.name || font.name);
+  let found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
   // a family overview page (Commercial Type's /catalog/graphik lists Graphik, Graphik Wide, …) often loads no webfont;
   // its members' pages (/catalog/graphik/graphik) do, so try the member named like the family, else the first one
   if (!found.length && !tester && !font.gf) {
@@ -403,7 +403,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
       await open(page, sub); await prepare(page);
       for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
       await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
-      found = await page.evaluate(detectFace, font.name);
+      found = await page.evaluate(detectFace, faceQuery(font, f, data.fonts));
     }
   }
   if (!found.length) return "no webfont for this font on its page";
@@ -415,10 +415,12 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // the first candidate that draws a whole sample by itself (Hebrew fonts show Hebrew; Cyrillic only when Latin is missing)
   // a face not named like the font that another font of this foundry already uses is the site's own font, not this one
   const taken = new Set(data.fonts.filter(x => x.foundryId === font.foundryId && x.id !== font.id && x.shot === "uniform").map(x => x.uniformFace));
+  let placeholder = null;
   for (const c of cands) for (const k of ["hebrew", "latin", "cyrillic"]) {
     if (!c.named && taken.has(c.fam)) break;
     await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
     if ((await fallbackGlyphs(cdp)) !== 0) continue;
+    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; break; }
     await sleep(250);
     // keep the previous screenshot when the face isn't named like the font, so a wrong guess can be undone
     if (!c.named) for (const ext of [".webp", ".thumb.webp"]) { const src = path.join(ROOT, "public/shots/fonts", font.id + ext); if (fs.existsSync(src) && font.shot !== "uniform") fs.copyFileSync(src, src.replace(ext, ".pre" + ext)); }
@@ -433,7 +435,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
     for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry"]) delete font[key];
     return null;
   }
-  return "letters missing in " + cands.map(c => c.fam).join(", ");
+  return placeholder && cands.length === 1 ? `${placeholder} is a placeholder face (every letter the same shape)` : "letters missing in " + cands.map(c => c.fam).join(", ");
 }
 async function uniform() {
   // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
@@ -510,7 +512,7 @@ async function scripts() {
         else {
           await open(page, font.url); await prepare(page);
           for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
-          const cands = await page.evaluate(detectFace, font.name);
+          const cands = await page.evaluate(detectFace, faceQuery(font, byId.get(font.foundryId), data.fonts));
           const c = cands.find(c => c.fam === font.uniformFace);
           face = c ? { fam: c.fam, weight: String(c.weight || 400), style: c.style === "normal" ? "normal" : "italic", stack: c.stack } : { fam: font.uniformFace, weight: "400", style: "normal" };
         }
@@ -610,7 +612,7 @@ async function weightsOne(page, cdp, font, f, outDir) {
     await open(page, tester?.url || font.url); await prepare(page);
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
-    const found = await page.evaluate(detectFace, tester?.name || font.name);
+    const found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
     face = found.find(c => c.fam === font.uniformFace);
     if (!face) return { ...rep, why: `its face ${font.uniformFace} wasn't on the page this time` };
   }
@@ -635,6 +637,7 @@ async function weightsOne(page, cdp, font, f, outDir) {
     await sleep(120);
     const fb = await fallbackGlyphs(cdp);
     if (fb !== 0) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: ${fb} letters missing`); continue; }
+    if (await page.evaluate(placeholderFace, { stack: stacks[fr.fam] || [fr.fam], text })) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: a placeholder face`); continue; }
     const used = await usedFace(cdp); // for the report; a weight Chrome quietly drew with another face drops out below as a look-alike
     // Playwright waits for every font the page declares; a page with one that never arrives would time out, so ask Chrome directly
     const png = await page.screenshot({ type: "png", timeout: 15000 }).catch(async () => Buffer.from((await cdp.send("Page.captureScreenshot", { format: "png" })).data, "base64"));
