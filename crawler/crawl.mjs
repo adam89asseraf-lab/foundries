@@ -423,20 +423,29 @@ async function uniformOne(ctx, page, cdp, font, f) {
     // keep the previous screenshot when the face isn't named like the font, so a wrong guess can be undone
     if (!c.named) for (const ext of [".webp", ".thumb.webp"]) { const src = path.join(ROOT, "public/shots/fonts", font.id + ext); if (fs.existsSync(src) && font.shot !== "uniform") fs.copyFileSync(src, src.replace(ext, ".pre" + ext)); }
     await writeSpecimen(await page.screenshot({ type: "png" }), path.join(ROOT, "public/shots/fonts", font.id), { dir: SAMPLE[k].dir });
-    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformNamed: !!c.named, uniformFrame: 2 });
-    for (const key of ["quality", "qualityNote", "uniformFail"]) delete font[key];
+    // a redraw only because the sample text changed, in the same face: the font's personality rating and its scripts still
+    // hold, so they are stamped fresh instead of being worked out again (an LLM call, a page visit)
+    const same = font.shot === "uniform" && font.uniformFace === c.fam && font.uniformScript === k;
+    const keepMood = same && font.moodAt && font.moodAt >= (font.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (font.uniformAt || "");
+    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2 });
+    if (keepMood) font.moodAt = now();
+    if (keepScripts) font.scriptsAt = now();
+    for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry"]) delete font[key];
     return null;
   }
   return "letters missing in " + cands.map(c => c.fam).join(", ");
 }
 async function uniform() {
-  // a uniform specimen drawn with an older headline for its script (e.g. the Hebrew one changed) is redrawn
-  const headChanged = x => x.shot === "uniform" && !!x.uniformHead && !!SAMPLE[x.uniformScript] && x.uniformHead !== SAMPLE[x.uniformScript].head;
+  // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
+  // its picture (and its hover strip) and is tried again after UNIFORM_RETRY_DAYS (sampleTry)
+  const sampleChanged = x => x.shot === "uniform" && !!SAMPLE[x.uniformScript] && (x.uniformHead !== SAMPLE[x.uniformScript].head || x.uniformBody !== SAMPLE[x.uniformScript].body);
+  const headChanged = x => sampleChanged(x) && olderThan(x.sampleTry, UNIFORM_RETRY_DAYS);
   const ids = new Set(foundries.map(f => f.id));
   const noUniform = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.uniform === false; // `uniform: false` in foundries.yaml
   const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && x.shotId && !noUniform(x) &&
     (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x)))
-    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
+    // fonts never drawn come before redraws, so new fonts aren't held back by a big redraw
+    .sort((a, b) => (!!a.uniformAt - !!b.uniformAt) || (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`uniform: ${due.length} fonts due`);
   const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
   let ok = 0, no = 0;
@@ -447,11 +456,15 @@ async function uniform() {
       const ctx = await newContext(); const page = await ctx.newPage(); // fresh page per font: no leftovers from the last site
       try {
         const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+        const redraw = sampleChanged(font) && !font.uniformFail;
         const why = await uniformOne(ctx, page, cdp, font, f);
-        if (why) { Object.assign(font, { uniformAt: now(), uniformFail: why.slice(0, 120) }); no++; log(`  · ${font.id} kept its screenshot (${why.slice(0, 60)})`); }
+        if (why && redraw) { font.sampleTry = now(); no++; log(`  · ${font.id} kept its picture, new sample didn't draw (${why.slice(0, 60)})`); }
+        else if (why) { Object.assign(font, { uniformAt: now(), uniformFail: why.slice(0, 120) }); no++; log(`  · ${font.id} kept its screenshot (${why.slice(0, 60)})`); }
         else { ok++; log(`  ✓ uniform ${font.id} (${font.uniformFace}, ${font.uniformScript})`); }
       } catch (e) {
-        Object.assign(font, { uniformAt: now(), uniformFail: String(e.message).slice(0, 120) }); no++; log("  ✗ uniform", font.id, e.message.slice(0, 80));
+        if (sampleChanged(font) && !font.uniformFail) font.sampleTry = now();
+        else Object.assign(font, { uniformAt: now(), uniformFail: String(e.message).slice(0, 120) });
+        no++; log("  ✗ uniform", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
     }
   });
@@ -460,7 +473,7 @@ async function uniform() {
   for (const x of data.fonts.filter(x => x.shot === "uniform" && x.uniformNamed === false)) (reused[x.foundryId + "|" + x.uniformFace] ||= []).push(x);
   for (const list of Object.values(reused).filter(l => l.length >= 2)) for (const x of list) {
     for (const ext of [".webp", ".thumb.webp"]) { const pre = path.join(ROOT, "public/shots/fonts", x.id + ".pre" + ext); if (fs.existsSync(pre)) fs.renameSync(pre, pre.replace(".pre" + ext, ext)); }
-    for (const k of ["shot", "uniformFace", "uniformScript", "uniformHead", "uniformNamed"]) delete x[k];
+    for (const k of ["shot", "uniformFace", "uniformScript", "uniformHead", "uniformBody", "uniformNamed"]) delete x[k];
     Object.assign(x, { uniformAt: now(), uniformFail: "the site's own font, not this font" }); ok--; no++;
     log(`  ↩ ${x.id}: ${list[0].uniformFace} is the site's font; earlier screenshot restored`);
   }
