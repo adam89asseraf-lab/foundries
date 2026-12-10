@@ -459,6 +459,11 @@ body.tray{padding-bottom:80px}
 /* z-index above the raised .linkbtn links (Clear, Remove: z-index 2), which otherwise slide over the header when the page scrolls */
 .cmphead{display:flex;align-items:center;gap:12px;margin-bottom:24px;position:sticky;top:-24px;background:var(--paper);padding:12px 0;z-index:5}
 .cmphead .btn,.cmphead .cmpclose{flex:none}
+/* Clear all and ✕ read as one joined pair: same height, one shared border between them */
+.cmphead #cmpClear2{height:40px;padding:0 16px}
+.cmphead #cmpClose{margin-left:-13px}
+/* a soft edge under the sticky header, so scrolled-under text never shows as a stray line */
+.cmphead::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--paper) 45%,transparent);pointer-events:none}
 .cmphead h2{margin:0;margin-right:auto;min-width:0;font:700 32px/1 var(--stat);letter-spacing:-.02em}
 .cmpclose{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;background:transparent;color:var(--ink);font:400 16px/1 var(--body);cursor:pointer}
 .cmpclose:hover{background:var(--ink);color:var(--paper)}
