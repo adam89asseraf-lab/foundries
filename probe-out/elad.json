@@ -1,0 +1,34 @@
+{
+ "chain": [
+  {
+   "tag": "BUTTON",
+   "id": "howtoOk",
+   "cls": "howto-ok",
+   "pos": "static",
+   "z": "auto"
+  },
+  {
+   "tag": "DIV",
+   "id": "",
+   "cls": "howto-btns",
+   "pos": "static",
+   "z": "auto"
+  },
+  {
+   "tag": "DIV",
+   "id": "",
+   "cls": "howto-body",
+   "pos": "static",
+   "z": "auto"
+  },
+  {
+   "tag": "DIALOG",
+   "id": "howto",
+   "cls": "howto",
+   "pos": "fixed",
+   "z": "auto"
+  }
+ ],
+ "ls": {},
+ "cookies": ""
+}
