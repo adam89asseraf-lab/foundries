@@ -13,7 +13,7 @@ import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from ".
 import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
-import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, SCRIPT_TESTS, scriptsFromSubsets, wrongFace } from "./uniform.mjs";
+import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, placeholderFace, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
 import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
 import { discoverOne, nameFor, safeDecode, hash } from "./lib/discover.mjs";
 import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
@@ -157,15 +157,21 @@ async function discover(release = false) {
         const have = new Set(data.fonts.filter(x => x.foundryId === f.id).map(x => x.url));
         let order = Math.max(0, ...data.fonts.filter(x => x.foundryId === f.id).map(x => x.order || 0));
         const wasChecked = !!f.catalogCheckedAt, added = [];
+        // Google `limit:` raised in foundries.yaml (top 50 -> top 300): this one check also takes the newly covered
+        // popular families. They count as part of the existing list, so they get its date, not a "new" one.
+        const limit = f.cfg.limit || 300, grew = src === "google-fonts" && limit > (f.listedLimit || 0);
         for (const g of fams) {
           if (have.has(g.u)) continue;
           // weekly check: only genuinely new families; popularity reshuffles shouldn't keep growing the list
-          if (release && wasChecked && !g.fresh && !g.picked) continue;
+          const widened = grew && g.popular && !g.fresh && !g.picked;
+          if (release && wasChecked && !g.fresh && !g.picked && !widened) continue;
           const id = `${f.id}--${slugify(g.family)}`;
           if (f.cfg?.fonts?.[slugify(g.family)]?.skip) continue;
           const rec = googleFontRecord(f, g, id, ++order, release && wasChecked);
+          if (widened && wasChecked && f.addedAt) rec.addedAt = f.addedAt; // not new releases: keep them off the top of "Newest"
           data.fonts.push(rec); added.push(rec);
         }
+        if (src === "google-fonts") f.listedLimit = limit;
         Object.assign(f, { catalog: "listed", catalogUrl: src === "fontshare" ? "https://api.fontshare.com/v2/fonts" : "https://fonts.google.com/metadata/fonts", catalogCheckedAt: now(), discoverAttemptAt: now() });
         f.typefaces = data.fonts.filter(x => x.foundryId === f.id).map(x => x.name);
         const fresh = added.filter(x => x.newSince);
@@ -388,7 +394,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   }
-  let found = await page.evaluate(detectFace, tester?.name || font.name);
+  let found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
   // a family overview page (Commercial Type's /catalog/graphik lists Graphik, Graphik Wide, …) often loads no webfont;
   // its members' pages (/catalog/graphik/graphik) do, so try the member named like the family, else the first one
   if (!found.length && !tester && !font.gf) {
@@ -397,7 +403,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
       await open(page, sub); await prepare(page);
       for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
       await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
-      found = await page.evaluate(detectFace, font.name);
+      found = await page.evaluate(detectFace, faceQuery(font, f, data.fonts));
     }
   }
   if (!found.length) return "no webfont for this font on its page";
@@ -409,28 +415,39 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // the first candidate that draws a whole sample by itself (Hebrew fonts show Hebrew; Cyrillic only when Latin is missing)
   // a face not named like the font that another font of this foundry already uses is the site's own font, not this one
   const taken = new Set(data.fonts.filter(x => x.foundryId === font.foundryId && x.id !== font.id && x.shot === "uniform").map(x => x.uniformFace));
+  let placeholder = null;
   for (const c of cands) for (const k of ["hebrew", "latin", "cyrillic"]) {
     if (!c.named && taken.has(c.fam)) break;
     await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
     if ((await fallbackGlyphs(cdp)) !== 0) continue;
+    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; break; }
     await sleep(250);
     // keep the previous screenshot when the face isn't named like the font, so a wrong guess can be undone
     if (!c.named) for (const ext of [".webp", ".thumb.webp"]) { const src = path.join(ROOT, "public/shots/fonts", font.id + ext); if (fs.existsSync(src) && font.shot !== "uniform") fs.copyFileSync(src, src.replace(ext, ".pre" + ext)); }
     await writeSpecimen(await page.screenshot({ type: "png" }), path.join(ROOT, "public/shots/fonts", font.id), { dir: SAMPLE[k].dir });
-    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformNamed: !!c.named, uniformFrame: 2 });
-    for (const key of ["quality", "qualityNote", "uniformFail"]) delete font[key];
+    // a redraw only because the sample text changed, in the same face: the font's personality rating and its scripts still
+    // hold, so they are stamped fresh instead of being worked out again (an LLM call, a page visit)
+    const same = font.shot === "uniform" && font.uniformFace === c.fam && font.uniformScript === k;
+    const keepMood = same && font.moodAt && font.moodAt >= (font.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (font.uniformAt || "");
+    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2 });
+    if (keepMood) font.moodAt = now();
+    if (keepScripts) font.scriptsAt = now();
+    for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry"]) delete font[key];
     return null;
   }
-  return "letters missing in " + cands.map(c => c.fam).join(", ");
+  return placeholder && cands.length === 1 ? `${placeholder} is a placeholder face (every letter the same shape)` : "letters missing in " + cands.map(c => c.fam).join(", ");
 }
 async function uniform() {
-  // a uniform specimen drawn with an older headline for its script (e.g. the Hebrew one changed) is redrawn
-  const headChanged = x => x.shot === "uniform" && !!x.uniformHead && !!SAMPLE[x.uniformScript] && x.uniformHead !== SAMPLE[x.uniformScript].head;
+  // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
+  // its picture (and its hover strip) and is tried again after UNIFORM_RETRY_DAYS (sampleTry)
+  const sampleChanged = x => x.shot === "uniform" && !!SAMPLE[x.uniformScript] && (x.uniformHead !== SAMPLE[x.uniformScript].head || x.uniformBody !== SAMPLE[x.uniformScript].body);
+  const headChanged = x => sampleChanged(x) && olderThan(x.sampleTry, UNIFORM_RETRY_DAYS);
   const ids = new Set(foundries.map(f => f.id));
   const noUniform = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.uniform === false; // `uniform: false` in foundries.yaml
   const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && x.shotId && !noUniform(x) &&
     (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x)))
-    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
+    // fonts never drawn come before redraws, so new fonts aren't held back by a big redraw
+    .sort((a, b) => (!!a.uniformAt - !!b.uniformAt) || (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`uniform: ${due.length} fonts due`);
   const groups = [...due.reduce((m, x) => m.set(x.foundryId, [...(m.get(x.foundryId) || []), x]), new Map()).values()];
   let ok = 0, no = 0;
@@ -441,11 +458,15 @@ async function uniform() {
       const ctx = await newContext(); const page = await ctx.newPage(); // fresh page per font: no leftovers from the last site
       try {
         const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+        const redraw = sampleChanged(font) && !font.uniformFail;
         const why = await uniformOne(ctx, page, cdp, font, f);
-        if (why) { Object.assign(font, { uniformAt: now(), uniformFail: why.slice(0, 120) }); no++; log(`  · ${font.id} kept its screenshot (${why.slice(0, 60)})`); }
+        if (why && redraw) { font.sampleTry = now(); no++; log(`  · ${font.id} kept its picture, new sample didn't draw (${why.slice(0, 60)})`); }
+        else if (why) { Object.assign(font, { uniformAt: now(), uniformFail: why.slice(0, 120) }); no++; log(`  · ${font.id} kept its screenshot (${why.slice(0, 60)})`); }
         else { ok++; log(`  ✓ uniform ${font.id} (${font.uniformFace}, ${font.uniformScript})`); }
       } catch (e) {
-        Object.assign(font, { uniformAt: now(), uniformFail: String(e.message).slice(0, 120) }); no++; log("  ✗ uniform", font.id, e.message.slice(0, 80));
+        if (sampleChanged(font) && !font.uniformFail) font.sampleTry = now();
+        else Object.assign(font, { uniformAt: now(), uniformFail: String(e.message).slice(0, 120) });
+        no++; log("  ✗ uniform", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
     }
   });
@@ -454,7 +475,7 @@ async function uniform() {
   for (const x of data.fonts.filter(x => x.shot === "uniform" && x.uniformNamed === false)) (reused[x.foundryId + "|" + x.uniformFace] ||= []).push(x);
   for (const list of Object.values(reused).filter(l => l.length >= 2)) for (const x of list) {
     for (const ext of [".webp", ".thumb.webp"]) { const pre = path.join(ROOT, "public/shots/fonts", x.id + ".pre" + ext); if (fs.existsSync(pre)) fs.renameSync(pre, pre.replace(".pre" + ext, ext)); }
-    for (const k of ["shot", "uniformFace", "uniformScript", "uniformHead", "uniformNamed"]) delete x[k];
+    for (const k of ["shot", "uniformFace", "uniformScript", "uniformHead", "uniformBody", "uniformNamed"]) delete x[k];
     Object.assign(x, { uniformAt: now(), uniformFail: "the site's own font, not this font" }); ok--; no++;
     log(`  ↩ ${x.id}: ${list[0].uniformFace} is the site's font; earlier screenshot restored`);
   }
@@ -491,7 +512,7 @@ async function scripts() {
         else {
           await open(page, font.url); await prepare(page);
           for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); }
-          const cands = await page.evaluate(detectFace, font.name);
+          const cands = await page.evaluate(detectFace, faceQuery(font, byId.get(font.foundryId), data.fonts));
           const c = cands.find(c => c.fam === font.uniformFace);
           face = c ? { fam: c.fam, weight: String(c.weight || 400), style: c.style === "normal" ? "normal" : "italic", stack: c.stack } : { fam: font.uniformFace, weight: "400", style: "normal" };
         }
@@ -591,7 +612,7 @@ async function weightsOne(page, cdp, font, f, outDir) {
     await open(page, tester?.url || font.url); await prepare(page);
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
-    const found = await page.evaluate(detectFace, tester?.name || font.name);
+    const found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
     face = found.find(c => c.fam === font.uniformFace);
     if (!face) return { ...rep, why: `its face ${font.uniformFace} wasn't on the page this time` };
   }
@@ -616,6 +637,7 @@ async function weightsOne(page, cdp, font, f, outDir) {
     await sleep(120);
     const fb = await fallbackGlyphs(cdp);
     if (fb !== 0) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: ${fb} letters missing`); continue; }
+    if (await page.evaluate(placeholderFace, { stack: stacks[fr.fam] || [fr.fam], text })) { rep.dropped.push(`${fr.style === "italic" ? "italic " : ""}${fr.w}: a placeholder face`); continue; }
     const used = await usedFace(cdp); // for the report; a weight Chrome quietly drew with another face drops out below as a look-alike
     // Playwright waits for every font the page declares; a page with one that never arrives would time out, so ask Chrome directly
     const png = await page.screenshot({ type: "png", timeout: 15000 }).catch(async () => Buffer.from((await cdp.send("Page.captureScreenshot", { format: "png" })).data, "base64"));
