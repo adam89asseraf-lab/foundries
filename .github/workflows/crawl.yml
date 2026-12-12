@@ -118,7 +118,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }} # main for the nightly; a test run dispatched on a branch stays on that branch
 
       - uses: actions/setup-node@v4
         with:
@@ -165,5 +165,5 @@ jobs:
 
   deploy:
     needs: [crawl, weights]
-    if: always() && needs.crawl.result != 'cancelled'
+    if: always() && needs.crawl.result != 'cancelled' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/pages.yml

@@ -8,7 +8,7 @@ import path from "node:path";
 import os from "node:os";
 import { loadData } from "./lib/store.mjs";
 import { launch, open, prepare } from "./lib/browser.mjs";
-import { detectFace, fallbackGlyphs } from "./uniform.mjs";
+import { detectFace, fallbackGlyphs, faceQuery } from "./uniform.mjs";
 import { frameSpecimen } from "./lib/specimen-frame.mjs";
 
 const argv = process.argv.slice(2);
@@ -58,7 +58,7 @@ async function drawOne(ctx, cdp, page, font, text) {
   if (!font.uniformFace) throw new Error("no webfont found for this font");
   await open(page, font.url); await prepare(page);
   for (let i = 0; i < 3; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(250); }
-  const cands = await page.evaluate(detectFace, font.name);
+  const cands = await page.evaluate(detectFace, faceQuery(font, data.foundries.find(f => f.id === font.foundryId), data.fonts));
   const c = cands.find(c => c.fam === font.uniformFace) || { fam: font.uniformFace, weight: "400", style: "normal" };
   await page.evaluate(renderSentence, { face: c, text });
   await sleep(250);
