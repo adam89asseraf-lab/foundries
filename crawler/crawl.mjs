@@ -669,6 +669,11 @@ async function weightsOne(page, cdp, font, f, outDir) {
   if (picked.length >= 2) {
     rep.bytes = await writeStrip(picked.map(x => x.fm.thumb), base + ".weights.webp");
     rep.frames = picked.map(x => x.s.fr.w);
+    // full-size pictures of each weight for the full-screen viewer's weight slider (<id>.w<weight>.webp, 1600 × 640);
+    // the Regular is the specimen itself (<id>.webp). Old ones from an earlier run go first, as the weights can change.
+    for (const old of fs.readdirSync(dir).filter(n => n.startsWith(font.id + ".w") && /^\.w\d+\.webp$/.test(n.slice(font.id.length)))) fs.unlinkSync(path.join(dir, old));
+    for (const x of picked) if (x.fm !== regFramed) { fs.writeFileSync(base + `.w${x.s.fr.w}.webp`, x.fm.full); rep.fullBytes = (rep.fullBytes || 0) + x.fm.full.length; }
+    rep.full = true;
     // the resting thumbnail is re-cut from the same run, so the first hover doesn't shift the picture
     fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb);
   } else if (font.weightsRedo && !outDir) {
@@ -697,7 +702,11 @@ function pilotPick(n) {
 async function weights() {
   const ids = new Set(foundries.map(f => f.id));
   const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && x.weightsRedo || ids.has(x.foundryId) && x.shot === "uniform" && (!x.weightsAt || x.weightsAt < x.uniformAt) && (!x.weightsTry || olderThan(x.weightsTry, WEIGHTS_RETRY_DAYS) || x.weightsTry < x.uniformAt))
-    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
+    .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order));
+  // fonts whose weight strip predates the full-size pictures (the viewer's weight slider): one redo each, after the rest
+  if (!PILOT) { const inDue = new Set(due.map(x => x.id));
+    due.push(...data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && !inDue.has(x.id) && x.weights?.length >= 2 && !x.weightsFull && !x.weightsFullTry && x.weightsAt >= (x.uniformAt || ""))); }
+  due.splice(LIMIT);
   log(`weights: ${due.length} fonts${PILOT ? " (pilot)" : ""}`);
   const outDir = WEIGHTS_OUT ? path.resolve(WEIGHTS_OUT) : "";
   const reports = [];
@@ -716,16 +725,20 @@ async function weights() {
         if (r.why) {
           if (r.recut) { delete font.weights; delete font.weightsRedo; font.weightsAt = now(); } // the old strip no longer matches the new thumbnail
           else if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
+          if (font.weights && !font.weightsFull) font.weightsFullTry = now(); // a backfill that didn't work: not tried again every night
           Object.assign(font, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${font.id}: ${r.why.slice(0, 80)}`); }
         else {
           Object.assign(font, { weightsTry: now(), weightsAt: now() }); delete font.weightsFail; delete font.weightsRedo;
           if (r.frames.length >= 2) font.weights = r.frames; else delete font.weights;
+          if (r.full && font.weights) font.weightsFull = true; else delete font.weightsFull;
+          delete font.weightsFullTry;
           if (r.italic != null) { font.italicShot = true; if (font.italics !== true) Object.assign(font, { italics: true, italicsAt: now() }); } else delete font.italicShot;
           ok++; log(`  ✓ weights ${font.id}: ${r.frames.join(",") || "-"}${r.italic != null ? " + italic" : ""} (${r.how || "faces"})${r.dropped.length ? " · dropped " + r.dropped.length : ""}`);
         }
       } catch (e) {
         reports.push({ id: font.id, name: font.name, foundry: font.foundryId, why: String(e.message).slice(0, 160) });
         if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
+        if (font.weights && !font.weightsFull) font.weightsFullTry = now();
         Object.assign(font, { weightsTry: now(), weightsFail: String(e.message).slice(0, 120) }); no++; log("  ✗ weights", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
     }
