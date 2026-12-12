@@ -1270,6 +1270,41 @@ foundries:
       neue-machina-collection: { category: Sans }
       nikkei: { category: Sans }
       watch: { category: Sans }
+  - id: elad-type
+    name: Elad Type
+    by: Elad Elyakim
+    url: https://type.elad-art.com/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 114
+    addedAt: 2026-12-10T12:00:00Z
+    # One-page app with #/ routes, so the 11 fonts are listed by hand (as on the home page).
+    # Opened directly, #/morgan, #/tetra, #/curcum and #/franksitsi fall back to the home page, so those four are drawn
+    # from the Franksi page, which loads every face (named <Font>Font). Ids come from the route: Maccabim = maccabiah24, Zavat Halav = zavathalav, Franksi-Tsi = franksitsi.
+    fontUrls:
+      - { url: "https://type.elad-art.com/#/caspomat", name: "Caspomat" }
+      - { url: "https://type.elad-art.com/#/franksi", name: "Franksi" }
+      - { url: "https://type.elad-art.com/#/oselka", name: "Oselka" }
+      - { url: "https://type.elad-art.com/#/maccabiah24", name: "Maccabim" }
+      - { url: "https://type.elad-art.com/#/zaidner", name: "Zaidner" }
+      - { url: "https://type.elad-art.com/#/argazim", name: "Argazim" }
+      - { url: "https://type.elad-art.com/#/zavathalav", name: "Zavat Halav" }
+      - { url: "https://type.elad-art.com/#/morgan", name: "Morgan" }
+      - { url: "https://type.elad-art.com/#/tetra", name: "Tetra" }
+      - { url: "https://type.elad-art.com/#/curcum", name: "Curcum" }
+      - { url: "https://type.elad-art.com/#/franksitsi", name: "Franksi-Tsi" }
+    fonts:
+      caspomat: { category: Sans }
+      franksi: { category: Serif }
+      oselka: { category: Display }
+      maccabiah24: { category: Display }
+      zaidner: { category: Serif }
+      argazim: { category: Display }
+      zavathalav: { category: Sans }
+      morgan: { category: Sans, testerUrl: "https://type.elad-art.com/#/franksi", testerName: MorganFont }
+      tetra: { category: Display, testerUrl: "https://type.elad-art.com/#/franksi", testerName: TetraFont }
+      curcum: { category: Display, testerUrl: "https://type.elad-art.com/#/franksi", testerName: CurcumFont }
+      franksitsi: { category: Serif, testerUrl: "https://type.elad-art.com/#/franksi", testerName: FranksiTsiFont }
   - id: google-fonts
     name: Google Fonts
     by: Google
@@ -1282,8 +1317,8 @@ foundries:
     source: google-fonts
     limit: 300
     price: free
-    includeSubsets: [ hebrew ]   # every Google family that draws Hebrew, including future ones
-    includeSubsetsSkip: "^Rubik "   # ...except the one-style Rubik novelty fonts (Rubik Glitch, Rubik Puddles…); Rubik itself stays
+    includeSubsets: [ hebrew ] # every Google family that draws Hebrew, including future ones
+    includeSubsetsSkip: "^Rubik " # ...except the one-style Rubik novelty fonts (Rubik Glitch, Rubik Puddles…); Rubik itself stays
     include:
       - Instrument Sans
       - Instrument Serif
@@ -1343,9 +1378,9 @@ foundries:
       rubik-mono-one: { category: Mono }
       cascadia-code: { category: Mono }
       cascadia-mono: { category: Mono }
-      fragment-mono: { category: Mono }   # Google files it as Sans first
-      noto-color-emoji: { skip: true }   # emoji, not a typeface
-      libre-barcode-39: { skip: true }   # barcode, not a typeface
+      fragment-mono: { category: Mono } # Google files it as Sans first
+      noto-color-emoji: { skip: true } # emoji, not a typeface
+      libre-barcode-39: { skip: true } # barcode, not a typeface
       noto-sans-mono: { category: Mono }
       nanum-gothic-coding: { category: Mono }
       zilla-slab: { category: Slab }
