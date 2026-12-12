@@ -30,15 +30,39 @@ export function scriptsFromSubsets(subsets) {
   return [...out];
 }
 
+/** Node side: what detectFace looks for: the font's name, plus its page's URL slug as another name when the slug is
+ *  the font's own (not the foundry's name, not shared with another font of the foundry). */
+export function faceQuery(font, foundry, fonts) {
+  const flat = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+  const slugOf = u => { try { return flat(decodeURIComponent(new URL(u).pathname.split("/").filter(Boolean).pop() || "")); } catch { return ""; } };
+  const slug = slugOf(font.url);
+  if (slug.length < 6) return font.name;
+  const fdy = [foundry?.id, foundry?.name].map(flat).filter(Boolean);
+  if (fdy.some(x => x.includes(slug) || slug.includes(x))) return font.name;
+  if (fonts.some(o => o.foundryId === font.foundryId && o.id !== font.id && slugOf(o.url) === slug)) return font.name;
+  return { name: font.name, alts: [slug] };
+}
+
 /** In page: candidate faces for the font on this page, best first (a family named like the font, then the
  *  biggest text). The site's own interface fonts (nav, header, links, buttons, body) only count when named. */
-export function detectFace(fontName) {
+export function detectFace(arg) {
+  // arg: the font's name, or { name, alts }: alts are other names for it (its page's URL slug), tried only when the name
+  // matches no face (HaGilda names its fonts in Hebrew, "אלפא/Bravo מונו", but its webfonts in Latin, "AlfaBravoMono Regular")
+  const fontName = typeof arg === "string" ? arg : arg?.name;
+  const alts = (typeof arg === "string" ? [] : arg?.alts || []).filter(Boolean);
   const GENERIC = /^(serif|sans-serif|monospace|system-ui|ui-[a-z-]+|-apple-system|blinkmacsystemfont|cursive|fantasy|emoji|math|arial|helvetica( neue)?|times( new roman)?|georgia|verdana|segoe ui|inherit|initial)$/i;
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9֐-׿Ѐ-ӿ]+/g, "");
   const bare = String(fontName || "").replace(/^[A-Z]{2,4}\s+(?=\S)/, ""); // "GT Mechanik", "FKT Rhosyn", "SK Volchok" → the name itself
   const want = norm(bare).slice(0, 6);
   const full = norm(bare);
-  const isNamed = fam => want.length >= 3 && norm(fam).includes(want) ? (norm(fam).includes(full) ? 2 : 1) : 0; // 2 = the whole name
+  const byName = fam => want.length >= 3 && norm(fam).includes(want) ? (norm(fam).includes(full) ? 2 : 1) : 0; // 2 = the whole name
+  // an alt only counts when the whole of it is in the family ("editorserifprohlar" ⊂ "EditorSerifProHLAR Medium"):
+  // a prefix would mix up siblings (editorserif/editorsans, alfabravo/alfabravomono)
+  const altNorm = alts.map(norm).filter(a => a.length >= 6);
+  const byAlt = fam => altNorm.some(a => norm(fam).includes(a)) ? 2 : 0;
+  const nameHits = [...document.fonts].some(f => byName(f.family.replace(/^["']|["']$/g, ""))) ||
+    [...document.querySelectorAll("body *")].slice(0, 3000).some(el => byName(getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/^["']|["']$/g, "")));
+  const isNamed = fam => nameHits || !altNorm.length ? byName(fam) : byAlt(fam);
   const first = el => getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/^["']|["']$/g, "");
   const bodyFam = first(document.body);
   const siteFams = new Set([bodyFam, ...[...document.querySelectorAll("nav *, header *, footer *")].slice(0, 400).map(first)]);
@@ -64,7 +88,8 @@ export function detectFace(fontName) {
   const DESIGN = ["mono", "condensed", "cond", "compressed", "narrow", "extended", "expanded", "wide", "stencil", "sans", "serif", "slab", "rounded", "round", "soft", "script", "outline", "inline", "fono", "duplex"];
   const words = s => String(s || "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
   const nameWords = new Set(words(fontName));
-  const off = fam => { const w = words(fam); return 10 * DESIGN.filter(x => w.includes(x) && !nameWords.has(x)).length + ((w.includes("italic") || w.includes("it") || w.includes("obl") || w.includes("oblique")) && !nameWords.has("italic") ? 1 : 0); };
+  const inAlt = x => altNorm.some(a => a.includes(x)); // "mono" in the slug "alfabravomono" is the font's own design
+  const off = fam => { const w = words(fam); return 10 * DESIGN.filter(x => w.includes(x) && !nameWords.has(x) && !(isNamed(fam) && !nameHits && inAlt(x))).length + ((w.includes("italic") || w.includes("it") || w.includes("obl") || w.includes("oblique")) && !nameWords.has("italic") ? 1 : 0); };
   for (const c of seen.values()) c.off = off(c.fam) + (c.style !== "normal" ? 1 : 0);
   const all = [...seen.values()].filter(c => c.named || !siteFams.has(c.fam)).sort((a, b) => (b.named - a.named) || (a.off - b.off) || (b.score - a.score));
   const out = all.filter(c => c.named);
@@ -72,7 +97,7 @@ export function detectFace(fontName) {
   const loaded = [...document.fonts].filter(f => f.status === "loaded" && isNamed(f.family));
   if (loaded.length) {
     const w = f => { const n = parseInt(f.weight) || 400; return Math.abs(n - 500) + (f.style === "normal" ? 0 : 300); };
-    for (const f of loaded.sort((a, b) => w(a) - w(b)).slice(0, 3))
+    for (const f of loaded.sort((a, b) => (isNamed(b.family) - isNamed(a.family)) || w(a) - w(b)).slice(0, 3))
       out.push({ fam: f.family.replace(/^["']|["']$/g, ""), weight: String(parseInt(f.weight) || 400), style: f.style === "normal" ? "normal" : "italic", vars: "normal", stretch: "normal", named: isNamed(f.family), fromFaces: true, off: off(f.family) + (f.style === "normal" ? 0 : 1) });
   }
   // a face named like the font exists: never fall back to some other face on the page (it would be the wrong font)
@@ -120,6 +145,29 @@ export async function renderUniform({ face, sample, colors }) {
   const bs = Math.min(hs * (sample.bodyScale || 0.22), 40 * W / body.scrollWidth);
   body.style.fontSize = bs + "px";
   return { hs: Math.round(hs), bs: Math.round(bs) };
+}
+
+/** In page: is this face a placeholder? Some shops (fontdue) load a "… fallback" face, covering every character, that
+ *  draws each one as the same dot until the real font arrives; Chrome counts it as the webfont, so fallbackGlyphs passes.
+ *  Draws a few capitals and digits (from `text` when it has them) and a surely-missing character: when most of them
+ *  come out with the same ink as each other or as the missing one (.notdef), or with no ink at all, it's a placeholder. */
+export async function placeholderFace({ stack, text }) {
+  const fams = stack.map(f => `"${f}"`).join(",");
+  const pool = [...new Set([...String(text || "")].filter(ch => /[\p{Lu}\p{Nd}\p{Lo}]/u.test(ch)))];
+  const chars = (pool.length >= 6 ? pool : [..."AHMORSW0123"]).slice(0, 12);
+  try { await document.fonts.load(`400 48px ${fams}`, chars.join("")); } catch {}
+  const c = document.createElement("canvas"); c.width = c.height = 80;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  const ink = ch => {
+    x.clearRect(0, 0, 80, 80); x.font = `400 48px ${fams}, serif`; x.fillStyle = "#000"; x.fillText(ch, 12, 60);
+    const d = x.getImageData(0, 0, 80, 80).data; let h = 0, n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 127) { n++; h = (Math.imul(h, 31) + i) | 0; }
+    return n ? n + ":" + h : "";
+  };
+  const miss = ink("\u{10FFFD}");
+  const got = chars.map(ink);
+  const real = got.filter(g => g && g !== miss);
+  return real.length === 0 || new Set(real).size < Math.ceil(chars.length / 2);
 }
 
 /** Node side: which fonts Chrome actually used to draw the specimen (from the DevTools protocol).
