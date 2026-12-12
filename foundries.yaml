@@ -1437,7 +1437,7 @@ foundries:
     order: 115
     addedAt: 2026-12-12T12:00:00Z
     catalogUrl: https://www.fontland.co.il/
-    # All 33 families on the home page (2026-12-12), grouped there as Sans, Display and Serif; each has its own /fonts/<slug>/ page.
+    # All 33 families on the home page (2026-12-12), grouped there as Sans, Display (Mifras and Lital are labelled handwriting: Script) and semi-serif (Serif); each has its own /fonts/<slug>/ page.
     # Fonts are sold as whole families only: one-weight families 199 ILS (Afarshezif 299), so only those show a price per weight;
     # multi-weight families (299 or 489 ILS for the family) get none. Mifras, Eitan and Teletext are free. Menu names are "FL <Name>".
     fontUrls:
@@ -1486,9 +1486,9 @@ foundries:
       moledet-sans: { category: Sans }
       eitan: { category: Sans, price: free }
       achziv: { category: Display, price: "199 ILS" }
-      mifras: { category: Display, price: free }
+      mifras: { category: Script, price: free }
       leil-hatzot: { category: Display, price: "199 ILS" }
-      lital: { category: Display, price: "199 ILS" }
+      lital: { category: Script, price: "199 ILS" }
       shoresh: { category: Display, price: "199 ILS" }
       regev: { category: Display, price: "199 ILS" }
       eretz-canaan: { category: Display, price: "199 ILS" }

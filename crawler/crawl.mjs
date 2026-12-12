@@ -416,8 +416,9 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // a face not named like the font that another font of this foundry already uses is the site's own font, not this one
   const taken = new Set(data.fonts.filter(x => x.foundryId === font.foundryId && x.id !== font.id && x.shot === "uniform").map(x => x.uniformFace));
   let placeholder = null;
-  for (const c of cands) for (const k of ["hebrew", "latin", "cyrillic"]) {
+  for (const c of cands) for (const k of ["hebrew", "latin", "cyrillic", "hebrew-letters"]) {
     if (!c.named && taken.has(c.fam)) break;
+    if (k === "hebrew-letters" && !c.named) break;
     await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
     if ((await fallbackGlyphs(cdp)) !== 0) continue;
     if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; break; }
