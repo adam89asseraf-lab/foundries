@@ -1429,3 +1429,82 @@ foundries:
       tobias: { category: Serif, price: "55 EUR" }
       wallop: { category: Sans, price: "45 EUR" }
       yellix: { category: Sans, price: "45 EUR" }
+  - id: fontland
+    name: Fontland
+    url: https://www.fontland.co.il/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 115
+    addedAt: 2026-12-12T12:00:00Z
+    catalogUrl: https://www.fontland.co.il/
+    # All 33 families on the home page (2026-12-12), grouped there as Sans, Display and Serif; each has its own /fonts/<slug>/ page.
+    # Fonts are sold as whole families only: one-weight families 199 ILS (Afarshezif 299), so only those show a price per weight;
+    # multi-weight families (299 or 489 ILS for the family) get none. Mifras, Eitan and Teletext are free. Menu names are "FL <Name>".
+    fontUrls:
+      - { url: "https://www.fontland.co.il/fonts/beeri/", name: "Beeri" }
+      - { url: "https://www.fontland.co.il/fonts/niv/", name: "Niv Sans" }
+      - { url: "https://www.fontland.co.il/fonts/magen/", name: "Magen Sans" }
+      - { url: "https://www.fontland.co.il/fonts/oz/", name: "Oz" }
+      - { url: "https://www.fontland.co.il/fonts/kedma/", name: "Kedma" }
+      - { url: "https://www.fontland.co.il/fonts/shvil-israel/", name: "Shvil Israel" }
+      - { url: "https://www.fontland.co.il/fonts/altalena/", name: "Altalena" }
+      - { url: "https://www.fontland.co.il/fonts/moledet/", name: "Moledet" }
+      - { url: "https://www.fontland.co.il/fonts/moledet-sans/", name: "Moledet Sans" }
+      - { url: "https://www.fontland.co.il/fonts/eitan/", name: "Eitan" }
+      - { url: "https://www.fontland.co.il/fonts/achziv/", name: "Achziv" }
+      - { url: "https://www.fontland.co.il/fonts/mifras/", name: "Mifras" }
+      - { url: "https://www.fontland.co.il/fonts/leil-hatzot/", name: "Leil Hatzot" }
+      - { url: "https://www.fontland.co.il/fonts/lital/", name: "Lital" }
+      - { url: "https://www.fontland.co.il/fonts/shoresh/", name: "Shoresh" }
+      - { url: "https://www.fontland.co.il/fonts/regev/", name: "Regev" }
+      - { url: "https://www.fontland.co.il/fonts/eretz-canaan/", name: "Eretz Canaan" }
+      - { url: "https://www.fontland.co.il/fonts/sanhedrin/", name: "Sanhedrin" }
+      - { url: "https://www.fontland.co.il/fonts/haira/", name: "Haira Press" }
+      - { url: "https://www.fontland.co.il/fonts/even-rehaim/", name: "Even Rehaim" }
+      - { url: "https://www.fontland.co.il/fonts/kibbutz-galuyot/", name: "Kibbutz Galuyot" }
+      - { url: "https://www.fontland.co.il/fonts/exodus/", name: "Exodus" }
+      - { url: "https://www.fontland.co.il/fonts/panter-shachor/", name: "Panter Shachor" }
+      - { url: "https://www.fontland.co.il/fonts/afarshezif/", name: "Afarshezif" }
+      - { url: "https://www.fontland.co.il/fonts/avoda-ivrit/", name: "Avoda Ivrit" }
+      - { url: "https://www.fontland.co.il/fonts/baznat/", name: "Baznat" }
+      - { url: "https://www.fontland.co.il/fonts/poykeh/", name: "Poykeh" }
+      - { url: "https://www.fontland.co.il/fonts/totzeret-haaretz/", name: "Totzeret Haaretz" }
+      - { url: "https://www.fontland.co.il/fonts/teletext/", name: "Teletext" }
+      - { url: "https://www.fontland.co.il/fonts/telem/", name: "Telem" }
+      - { url: "https://www.fontland.co.il/fonts/tavor/", name: "Tavor" }
+      - { url: "https://www.fontland.co.il/fonts/negba/", name: "Negba" }
+      - { url: "https://www.fontland.co.il/fonts/askufa/", name: "Askufa" }
+    fonts:
+      beeri: { category: Sans }
+      niv: { category: Sans }
+      magen: { category: Sans }
+      oz: { category: Sans }
+      kedma: { category: Sans }
+      shvil-israel: { category: Sans }
+      altalena: { category: Sans }
+      moledet: { category: Sans, price: "199 ILS" }
+      moledet-sans: { category: Sans }
+      eitan: { category: Sans, price: free }
+      achziv: { category: Display, price: "199 ILS" }
+      mifras: { category: Display, price: free }
+      leil-hatzot: { category: Display, price: "199 ILS" }
+      lital: { category: Display, price: "199 ILS" }
+      shoresh: { category: Display, price: "199 ILS" }
+      regev: { category: Display, price: "199 ILS" }
+      eretz-canaan: { category: Display, price: "199 ILS" }
+      sanhedrin: { category: Display, price: "199 ILS" }
+      haira: { category: Display, price: "199 ILS" }
+      even-rehaim: { category: Display, price: "199 ILS" }
+      kibbutz-galuyot: { category: Display, price: "199 ILS" }
+      exodus: { category: Display, price: "199 ILS" }
+      panter-shachor: { category: Display, price: "199 ILS" }
+      afarshezif: { category: Display, price: "299 ILS" }
+      avoda-ivrit: { category: Display }
+      baznat: { category: Display, price: "199 ILS" }
+      poykeh: { category: Display }
+      totzeret-haaretz: { category: Display, price: "199 ILS" }
+      teletext: { category: Display, price: free }
+      telem: { category: Serif }
+      tavor: { category: Serif, price: "199 ILS" }
+      negba: { category: Serif }
+      askufa: { category: Serif, price: "199 ILS" }
