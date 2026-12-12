@@ -26,15 +26,7 @@ foundries:
     order: 1
     addedAt: 2026-11-22T08:00:00Z
     price: free
-  - id: morganite
-    name: Morganite
-    by: Rajesh Rajput · Behance
-    url: https://www.behance.net/gallery/66748265/Morganite-Free-Typeface-18-Styles
-    kind: Typeface
-    tags: [ Free, Display ]
-    order: 2
-    addedAt: 2026-11-22T08:00:00Z
-    price: free
+  # Morganite (free, Behance) removed 2026-12-10: Behance blocks the crawler and shows no live font; Morganite Pro (rajesh-rajput) stays
   - id: free-fat-font
     name: Free Fat Font
     by: Pixel Surplus
