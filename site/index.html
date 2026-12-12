@@ -267,6 +267,16 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .lightbox .lbtext{position:relative;width:min(1600px,100%,calc((100vh - 90px) * 2.5));aspect-ratio:5/2;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;cursor:default}
 
 .lightbox .lbbar{display:flex;gap:16px;align-items:center;color:#fff;font:500 13px/1.3 var(--body)}
+/* weight slider: a hairline with a small dot, and the weight's name */
+.lightbox .lbw{display:inline-flex;align-items:center;gap:10px;flex:none}
+.lightbox .lbw[hidden]{display:none}
+.lightbox .lbw input{-webkit-appearance:none;appearance:none;width:120px;height:20px;margin:0;background:transparent;cursor:pointer}
+.lightbox .lbw input::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.35)}
+.lightbox .lbw input::-moz-range-track{height:1px;background:rgba(255,255,255,.35)}
+.lightbox .lbw input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-4px;border:0;border-radius:50%;background:#fff}
+.lightbox .lbw input::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:#fff}
+.lightbox .lbw input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lightbox .lbwname{min-width:10.5ch;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;opacity:.75;white-space:nowrap}
 .lightbox #lbPos,.lightbox #lbLink,.lightbox #lbAdobe{white-space:nowrap;flex:none}  /* "2 / 6" and "Open site ↗" never break onto several lines on phones */
 .lightbox a{color:#fff}
 .lightbox #lbVote .vote{color:#fff;margin:0;height:32px}
@@ -733,7 +743,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   <div class="status" id="status"></div>
 </main>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbAdobe" target="_blank" rel="noopener noreferrer" hidden title="This font is also in the Adobe Fonts library, included with a Creative Cloud plan">On Adobe Fonts ↗</a><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbW" class="lbw" hidden></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbAdobe" target="_blank" rel="noopener noreferrer" hidden title="This font is also in the Adobe Fonts library, included with a Creative Cloud plan">On Adobe Fonts ↗</a><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="cmptray" id="cmpTray" hidden role="region" aria-label="Fonts to compare">
   <div class="cmpthumbs" id="cmpThumbs"></div>
@@ -1104,7 +1114,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const show = i => {
       if (i === at) return; at = i;
       [...ticks.children].forEach((t, k) => t.classList.toggle("on", k === i));
-      label.textContent = wname(i);
+      label.textContent = wname(i); lastHover = { id: f.id, w: ws[i], t: Date.now() };
       paint(); if (onShow) onShow(i);
     };
     const load = () => {
@@ -1189,13 +1199,16 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function lightbox(it){
     const lb = $("#lb"); lbAt = lbList.indexOf(it);
     const name = lbName(it);
-    const img = lb.querySelector("img"), tx = $("#lbText");
+    const img = lb.querySelector("img"), tx = $("#lbText"); let shotShown = false;
+    // opening (not stepping): start on the weight that was being looked at on the card, if any
+    if (lb.hidden) { const pk = pickW.get(lbMode === "cmp" ? "cmp:" + it.id : it.id);
+      lbW = lastHover && lastHover.id === it.id && Date.now() - lastHover.t < 3000 ? lastHover.w : pk != null && it.weights ? it.weights[pk] : null; }
     const inCmp = lbMode === "cmp" && cmpText && !!it.foundryId, pv = inCmp && !it.gf ? paidPv(it.id) : null;
     tx.hidden = !(inCmp && it.gf); img.hidden = !tx.hidden;
     if (!tx.hidden) tx.replaceChildren(liveText(it, 220));
     else if (pv && pv.status === "done" && pv.image) { img.src = pv.image; img.alt = `“${pvKey()}” in ${name}`; }
     else if (lbMode === "cmp" && !it.shotId) { tx.hidden = false; img.hidden = true; const fb = el("div","fallback", it.name); fb.dir = "auto"; tx.replaceChildren(fb); }
-    else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name;
+    else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name; shotShown = true;
       // a picture that fails to load shows the name tile instead of a broken image (the <img> is reused, so only hide it)
       img.onerror = () => { if ($("#lbName").dataset.id !== (it.id || "")) return; img.hidden = true; tx.hidden = false; const fb = el("div","fallback", it.name); fb.dir = "auto"; tx.replaceChildren(fb); }; }
     $("#lbName").textContent = name; $("#lbLink").href = it.url; { const ad = $("#lbAdobe"); ad.hidden = !it.adobe; if (it.adobe) ad.href = adobeUrl(it); } $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
@@ -1203,9 +1216,36 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (votesOn) { const vb = voteBtn(it, it.foundryId ? it.id : fkey(it.id)); vb.title = "Like (L)"; vb.setAttribute("aria-keyshortcuts", "L"); slot.append(vb); }
     const cs = $("#lbCmp"); cs.replaceChildren();
     if (it.foundryId) { const cb = cmpBtn(it); cb.title = "Compare (C)"; cb.setAttribute("aria-keyshortcuts", "C"); cs.append(cb); }
+    lbWeights(it, shotShown);
     $("#lbPos").textContent = lbAt >= 0 && lbList.length > 1 ? `${lbAt + 1} / ${lbList.length}` : "";
     $("#lbPrev").hidden = $("#lbNext").hidden = !(lbAt >= 0 && lbList.length > 1);
     const nb = lbList[lbAt + 1]; if (nb && nb.shotId) new Image().src = shotUrl(nb, true); // preload the next one
+  }
+  // weight slider under the full-screen specimen: full-size pictures of each weight (<id>.w<weight>.webp) drawn by the
+  // nightly weights run; the chosen weight is kept by value as you step through fonts (each shows its nearest)
+  let lbW = null, lastHover = null;
+  const nearIdx = (ws, w) => ws.reduce((a, x, i) => Math.abs(x - w) < Math.abs(ws[a] - w) ? i : a, 0);
+  const wLabel = w => (WNAMES[w] ? WNAMES[w] + " " : "") + w;
+  function lbWeights(it, shotShown){
+    const box = $("#lbW"); box.replaceChildren(); box.hidden = true; box._step = null;
+    if (!shotShown || !it.weightsFull || !it.shotId || !freshWeights(it) || !Array.isArray(it.weights) || it.weights.length < 2) return;
+    const ws = it.weights, n = ws.length, rest = nearIdx(ws, 400), img = $("#lb img");
+    const url = i => i === rest ? shotUrl(it, true) : variantUrl(it, `.w${ws[i]}.webp`);
+    const rng = el("input"); rng.type = "range"; rng.min = 0; rng.max = n - 1; rng.step = 1; rng.setAttribute("aria-label", "Weight of " + it.name);
+    rng.title = "Weight (↑ ↓)"; rng.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
+    const lab = el("span","lbwname"); let token = 0;
+    const set = (i, swap) => {
+      rng.value = i; lab.textContent = wLabel(ws[i]); rng.setAttribute("aria-valuetext", wLabel(ws[i]));
+      const u = url(i), my = ++token;
+      if (!swap) img.src = u;
+      else { const im = new Image(); im.onload = () => { if (my === token && $("#lbName").dataset.id === it.id) img.src = u; }; im.src = u; } // keep the current picture until the next one is ready
+      [i - 1, i + 1].forEach(k => { if (k >= 0 && k < n) new Image().src = url(k); }); // the neighbours, so dragging stays smooth
+    };
+    rng.addEventListener("input", () => { lbW = ws[+rng.value]; set(+rng.value, true); });
+    box._step = d => { const i = Math.min(n - 1, Math.max(0, +rng.value + d)); if (i !== +rng.value) { lbW = ws[i]; set(i, true); } };
+    box.append(rng, lab); box.hidden = false;
+    const start = lbW == null ? rest : nearIdx(ws, lbW);
+    if (start !== rest) set(start, false); else { rng.value = rest; lab.textContent = wLabel(ws[rest]); rng.setAttribute("aria-valuetext", wLabel(ws[rest])); }
   }
   const lbStep = d => { if (lbAt < 0 || lbList.length < 2) return; lightbox(lbList[(lbAt + d + lbList.length) % lbList.length]); };
   function zoomBtn(it, name){
@@ -1735,7 +1775,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); render(); });
   $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
-  $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair")) closeLb(); };
+  $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair") && !e.target.closest(".lbw")) closeLb(); };
   // ---- First visit: two short hints, on the compare (+) button and then the like (heart), shown once
   (() => {
     // remembers which hints were seen ("1" from before the Examine hint means compare and like were)
@@ -1807,7 +1847,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   $("#cmpClose").onclick = closeCompare;
   $("#cmpClear").onclick = $("#cmpClear2").onclick = () => { cmp = []; saveCmp(); syncCmp(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#cmp").hidden && $("#lb").hidden) { closeCompare(); return; } });
-  document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") { e.stopImmediatePropagation(); closeLb(); } else if ((e.key === "l" || e.key === "L") && !e.metaKey && !e.ctrlKey && !e.altKey) { const v = $("#lbVote .vote"); if (v) { e.preventDefault(); v.click(); } } else if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey) { const c = $("#lbCmp .cmpbtn"); if (c) { e.preventDefault(); c.click(); } } else if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); } });
+  document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") { e.stopImmediatePropagation(); closeLb(); } else if ((e.key === "l" || e.key === "L") && !e.metaKey && !e.ctrlKey && !e.altKey) { const v = $("#lbVote .vote"); if (v) { e.preventDefault(); v.click(); } } else if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey) { const c = $("#lbCmp .cmpbtn"); if (c) { e.preventDefault(); c.click(); } } else if (e.target.closest && e.target.closest(".lbw")) { return; /* the weight slider has the arrow keys while it has focus */ } else if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && $("#lbW")._step) { e.preventDefault(); $("#lbW")._step(e.key === "ArrowUp" ? 1 : -1); } });
   { let x0 = null; $("#lb").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     $("#lb").addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { e.preventDefault(); lbStep(dx < 0 ? 1 : -1); } }); }
 
