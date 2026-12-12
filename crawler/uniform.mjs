@@ -55,7 +55,10 @@ export function detectFace(arg) {
   const bare = String(fontName || "").replace(/^[A-Z]{2,4}\s+(?=\S)/, ""); // "GT Mechanik", "FKT Rhosyn", "SK Volchok" → the name itself
   const want = norm(bare).slice(0, 6);
   const full = norm(bare);
-  const byName = fam => want.length >= 3 && norm(fam).includes(want) ? (norm(fam).includes(full) ? 2 : 1) : 0; // 2 = the whole name
+  // a 2-letter name ("Oz") is too short to find inside a family name, so it must be a whole word of it ("FL Oz", "FLOz-Bold")
+  const famWords = fam => String(fam || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9֐-׿]+/);
+  const byName = fam => full.length === 2 ? (famWords(fam).includes(full) ? 2 : 0)
+    : want.length >= 3 && norm(fam).includes(want) ? (norm(fam).includes(full) ? 2 : 1) : 0; // 2 = the whole name
   // an alt only counts when the whole of it is in the family ("editorserifprohlar" ⊂ "EditorSerifProHLAR Medium"):
   // a prefix would mix up siblings (editorserif/editorsans, alfabravo/alfabravomono)
   const altNorm = alts.map(norm).filter(a => a.length >= 6);
