@@ -27,15 +27,7 @@ foundries:
     order: 1
     addedAt: 2026-11-22T08:00:00Z
     price: free
-  - id: morganite
-    name: Morganite
-    by: Rajesh Rajput · Behance
-    url: https://www.behance.net/gallery/66748265/Morganite-Free-Typeface-18-Styles
-    kind: Typeface
-    tags: [ Free, Display ]
-    order: 2
-    addedAt: 2026-11-22T08:00:00Z
-    price: free
+  # Morganite (free, Behance) removed 2026-12-10: Behance blocks the crawler and shows no live font; Morganite Pro (rajesh-rajput) stays
   - id: free-fat-font
     name: Free Fat Font
     by: Pixel Surplus
@@ -72,15 +64,6 @@ foundries:
     price: 50 USD
     fonts:
       trust: { category: Sans }
-  - id: avantt
-    name: Avantt
-    by: Displaay
-    url: https://displaay.net/typeface/avantt/#glyphs
-    kind: Typeface
-    tags: [ Sans ]
-    order: 7
-    addedAt: 2026-11-22T08:00:00Z
-    price: 75 EUR
   - id: font-brief
     name: Font Brief
     url: https://www.fontbrief.com/fontbrief
@@ -523,15 +506,6 @@ foundries:
     addedAt: 2026-11-22T08:00:00Z
     fonts:
       orbikular: { category: Serif }
-  - id: booton
-    name: Booton
-    by: Displaay
-    url: https://displaay.net/typeface/booton/#buy
-    kind: Typeface
-    tags: [ Sans ]
-    order: 42
-    addedAt: 2026-11-22T08:00:00Z
-    price: 55 EUR
   - id: advercase
     name: Advercase
     by: Indieground
@@ -1587,18 +1561,55 @@ foundries:
       tempera-biblio: { category: Serif }
       neutral: { category: Sans }
       amalia: { category: Serif }
+  - id: elad-type
+    name: Elad Type
+    by: Elad Elyakim
+    url: https://type.elad-art.com/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 114
+    addedAt: 2026-12-10T12:00:00Z
+    # One-page app with #/ routes, so the 11 fonts are listed by hand (as on the home page).
+    # Opened directly, #/morgan, #/tetra, #/curcum and #/franksitsi fall back to the home page, so those four are drawn
+    # from the Franksi page, which loads every face (named <Font>Font). Ids come from the route: Maccabim = maccabiah24, Zavat Halav = zavathalav, Franksi-Tsi = franksitsi.
+    fontUrls:
+      - { url: "https://type.elad-art.com/#/caspomat", name: "Caspomat" }
+      - { url: "https://type.elad-art.com/#/franksi", name: "Franksi" }
+      - { url: "https://type.elad-art.com/#/oselka", name: "Oselka" }
+      - { url: "https://type.elad-art.com/#/maccabiah24", name: "Maccabim" }
+      - { url: "https://type.elad-art.com/#/zaidner", name: "Zaidner" }
+      - { url: "https://type.elad-art.com/#/argazim", name: "Argazim" }
+      - { url: "https://type.elad-art.com/#/zavathalav", name: "Zavat Halav" }
+      - { url: "https://type.elad-art.com/#/morgan", name: "Morgan" }
+      - { url: "https://type.elad-art.com/#/tetra", name: "Tetra" }
+      - { url: "https://type.elad-art.com/#/curcum", name: "Curcum" }
+      - { url: "https://type.elad-art.com/#/franksitsi", name: "Franksi-Tsi" }
+    fonts:
+      caspomat: { category: Sans }
+      franksi: { category: Serif }
+      oselka: { category: Display }
+      maccabiah24: { category: Display }
+      zaidner: { category: Serif }
+      argazim: { category: Display }
+      zavathalav: { category: Sans }
+      morgan: { category: Sans, testerUrl: "https://type.elad-art.com/#/franksi", testerName: MorganFont }
+      tetra: { category: Display, testerUrl: "https://type.elad-art.com/#/franksi", testerName: TetraFont }
+      curcum: { category: Display, testerUrl: "https://type.elad-art.com/#/franksi", testerName: CurcumFont }
+      franksitsi: { category: Serif, testerUrl: "https://type.elad-art.com/#/franksi", testerName: FranksiTsiFont }
   - id: google-fonts
     name: Google Fonts
     by: Google
     url: https://fonts.google.com/
     kind: Foundry
     tags: [ Free ]
-    note: Top 50 by popularity, plus hand-picked families
+    note: Top 300 by popularity, every family with Hebrew, plus hand-picked families
     order: 92
     addedAt: 2026-11-22T18:24:47Z
     source: google-fonts
-    limit: 50
+    limit: 300
     price: free
+    includeSubsets: [ hebrew ] # every Google family that draws Hebrew, including future ones
+    includeSubsetsSkip: "^Rubik " # ...except the one-style Rubik novelty fonts (Rubik Glitch, Rubik Puddles…); Rubik itself stays
     include:
       - Instrument Sans
       - Instrument Serif
@@ -1639,6 +1650,7 @@ foundries:
       - Radio Canada Big
       - Reddit Mono
       - Martian Mono
+      - Fragment Mono
       - Mona Sans
       - Hubot Sans
       - Libre Franklin
@@ -1655,3 +1667,170 @@ foundries:
       - Assistant
     fonts:
       rubik-mono-one: { category: Mono }
+      cascadia-code: { category: Mono }
+      cascadia-mono: { category: Mono }
+      fragment-mono: { category: Mono } # Google files it as Sans first
+      noto-color-emoji: { skip: true } # emoji, not a typeface
+      libre-barcode-39: { skip: true } # barcode, not a typeface
+      noto-sans-mono: { category: Mono }
+      nanum-gothic-coding: { category: Mono }
+      zilla-slab: { category: Slab }
+  - id: displaay
+    name: Displaay
+    url: https://displaay.net/
+    kind: Foundry
+    tags: [ Czechia ]
+    order: 113
+    addedAt: 2026-12-10T12:00:00Z
+    catalogUrl: https://displaay.net/typefaces
+    # Every family on displaay.net/typefaces (2026-12-10): 21 Sans, 8 Serif, 5 Other. One card per family page;
+    # sub-families (Matter Mono, Azeret Mono…) live on the same page. Prices: "Starting X €" per page, one upright or italic style.
+    fontUrls:
+      - { url: "https://displaay.net/typeface/aguzzo", name: "Aguzzo" }
+      - { url: "https://displaay.net/typeface/avantt", name: "Avantt" }
+      - { url: "https://displaay.net/typeface/azeret", name: "Azeret" }
+      - { url: "https://displaay.net/typeface/bagoss", name: "Bagoss" }
+      - { url: "https://displaay.net/typeface/booton", name: "Booton" }
+      - { url: "https://displaay.net/typeface/cassette", name: "Cassette" }
+      - { url: "https://displaay.net/typeface/concrette", name: "Concrette" }
+      - { url: "https://displaay.net/typeface/coolkit", name: "Coolkit" }
+      - { url: "https://displaay.net/typeface/coxx", name: "Coxx" }
+      - { url: "https://displaay.net/typeface/dazzed", name: "Dazzed" }
+      - { url: "https://displaay.net/typeface/denim", name: "Denim" }
+      - { url: "https://displaay.net/typeface/documan", name: "Documan" }
+      - { url: "https://displaay.net/typeface/fellix", name: "Fellix" }
+      - { url: "https://displaay.net/typeface/fenul", name: "Fenul" }
+      - { url: "https://displaay.net/typeface/gellix", name: "Gellix" }
+      - { url: "https://displaay.net/typeface/greed", name: "Greed" }
+      - { url: "https://displaay.net/typeface/haffer", name: "Haffer" }
+      - { url: "https://displaay.net/typeface/hellix", name: "Hellix" }
+      - { url: "https://displaay.net/typeface/jokker", name: "Jokker" }
+      - { url: "https://displaay.net/typeface/lazzer", name: "Lazzer" }
+      - { url: "https://displaay.net/typeface/matter", name: "Matter" }
+      - { url: "https://displaay.net/typeface/ofform", name: "Ofform" }
+      - { url: "https://displaay.net/typeface/panell", name: "Panell" }
+      - { url: "https://displaay.net/typeface/perfektta", name: "Perfektta" }
+      - { url: "https://displaay.net/typeface/post", name: "Post" }
+      - { url: "https://displaay.net/typeface/reckless", name: "Reckless" }
+      - { url: "https://displaay.net/typeface/roobert", name: "Roobert" }
+      - { url: "https://displaay.net/typeface/saans", name: "Saans" }
+      - { url: "https://displaay.net/typeface/season", name: "Season" }
+      - { url: "https://displaay.net/typeface/serrif", name: "Serrif" }
+      - { url: "https://displaay.net/typeface/teodor", name: "Teodor" }
+      - { url: "https://displaay.net/typeface/tobias", name: "Tobias" }
+      - { url: "https://displaay.net/typeface/wallop", name: "Wallop" }
+      - { url: "https://displaay.net/typeface/yellix", name: "Yellix" }
+    fonts:
+      aguzzo: { category: Serif, price: "65 EUR" }
+      avantt: { category: Sans, price: "75 EUR" }
+      azeret: { category: Sans, price: "75 EUR" }
+      bagoss: { category: Sans, price: "65 EUR" }
+      booton: { category: Sans, price: "55 EUR" }
+      cassette: { category: Sans, price: "65 EUR" }
+      concrette: { category: Serif, price: "55 EUR" }
+      coolkit: { category: Display, price: "65 EUR" }
+      coxx: { category: Display, price: "65 EUR" }
+      dazzed: { category: Sans, price: "45 EUR" }
+      denim: { category: Sans, price: "75 EUR" }
+      documan: { category: Display, price: "45 EUR" }
+      fellix: { category: Sans, price: "45 EUR" }
+      fenul: { category: Serif, price: "55 EUR" }
+      gellix: { category: Sans, price: "45 EUR" }
+      greed: { category: Sans, price: "75 EUR" }
+      haffer: { category: Sans, price: "55 EUR" }
+      hellix: { category: Sans, price: "45 EUR" }
+      jokker: { category: Sans, price: "55 EUR" }
+      lazzer: { category: Sans, price: "45 EUR" }
+      matter: { category: Sans, price: "55 EUR" }
+      ofform: { category: Display, price: "55 EUR" }
+      panell: { category: Sans, price: "75 EUR" }
+      perfektta: { category: Sans, price: "65 EUR" }
+      post: { category: Serif, price: "75 EUR" }
+      reckless: { category: Serif, price: "55 EUR" }
+      roobert: { category: Sans, price: "55 EUR" }
+      saans: { category: Sans, price: "55 EUR" }
+      season: { category: Sans, price: "65 EUR" }
+      serrif: { category: Serif, price: "55 EUR" }
+      teodor: { category: Serif, price: "55 EUR" }
+      tobias: { category: Serif, price: "55 EUR" }
+      wallop: { category: Sans, price: "45 EUR" }
+      yellix: { category: Sans, price: "45 EUR" }
+  - id: fontland
+    name: Fontland
+    url: https://www.fontland.co.il/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 115
+    addedAt: 2026-12-12T12:00:00Z
+    catalogUrl: https://www.fontland.co.il/
+    # All 33 families on the home page (2026-12-12), grouped there as Sans, Display (Mifras and Lital are labelled handwriting: Script) and semi-serif (Serif); each has its own /fonts/<slug>/ page.
+    # Fonts are sold as whole families only: one-weight families 199 ILS (Afarshezif 299), so only those show a price per weight;
+    # multi-weight families (299 or 489 ILS for the family) get none. Mifras, Eitan and Teletext are free. Menu names are "FL <Name>".
+    fontUrls:
+      - { url: "https://www.fontland.co.il/fonts/beeri/", name: "Beeri" }
+      - { url: "https://www.fontland.co.il/fonts/niv/", name: "Niv Sans" }
+      - { url: "https://www.fontland.co.il/fonts/magen/", name: "Magen Sans" }
+      - { url: "https://www.fontland.co.il/fonts/oz/", name: "Oz" }
+      - { url: "https://www.fontland.co.il/fonts/kedma/", name: "Kedma" }
+      - { url: "https://www.fontland.co.il/fonts/shvil-israel/", name: "Shvil Israel" }
+      - { url: "https://www.fontland.co.il/fonts/altalena/", name: "Altalena" }
+      - { url: "https://www.fontland.co.il/fonts/moledet/", name: "Moledet" }
+      - { url: "https://www.fontland.co.il/fonts/moledet-sans/", name: "Moledet Sans" }
+      - { url: "https://www.fontland.co.il/fonts/eitan/", name: "Eitan" }
+      - { url: "https://www.fontland.co.il/fonts/achziv/", name: "Achziv" }
+      - { url: "https://www.fontland.co.il/fonts/mifras/", name: "Mifras" }
+      - { url: "https://www.fontland.co.il/fonts/leil-hatzot/", name: "Leil Hatzot" }
+      - { url: "https://www.fontland.co.il/fonts/lital/", name: "Lital" }
+      - { url: "https://www.fontland.co.il/fonts/shoresh/", name: "Shoresh" }
+      - { url: "https://www.fontland.co.il/fonts/regev/", name: "Regev" }
+      - { url: "https://www.fontland.co.il/fonts/eretz-canaan/", name: "Eretz Canaan" }
+      - { url: "https://www.fontland.co.il/fonts/sanhedrin/", name: "Sanhedrin" }
+      - { url: "https://www.fontland.co.il/fonts/haira/", name: "Haira Press" }
+      - { url: "https://www.fontland.co.il/fonts/even-rehaim/", name: "Even Rehaim" }
+      - { url: "https://www.fontland.co.il/fonts/kibbutz-galuyot/", name: "Kibbutz Galuyot" }
+      - { url: "https://www.fontland.co.il/fonts/exodus/", name: "Exodus" }
+      - { url: "https://www.fontland.co.il/fonts/panter-shachor/", name: "Panter Shachor" }
+      - { url: "https://www.fontland.co.il/fonts/afarshezif/", name: "Afarshezif" }
+      - { url: "https://www.fontland.co.il/fonts/avoda-ivrit/", name: "Avoda Ivrit" }
+      - { url: "https://www.fontland.co.il/fonts/baznat/", name: "Baznat" }
+      - { url: "https://www.fontland.co.il/fonts/poykeh/", name: "Poykeh" }
+      - { url: "https://www.fontland.co.il/fonts/totzeret-haaretz/", name: "Totzeret Haaretz" }
+      - { url: "https://www.fontland.co.il/fonts/teletext/", name: "Teletext" }
+      - { url: "https://www.fontland.co.il/fonts/telem/", name: "Telem" }
+      - { url: "https://www.fontland.co.il/fonts/tavor/", name: "Tavor" }
+      - { url: "https://www.fontland.co.il/fonts/negba/", name: "Negba" }
+      - { url: "https://www.fontland.co.il/fonts/askufa/", name: "Askufa" }
+    fonts:
+      beeri: { category: Sans }
+      niv: { category: Sans }
+      magen: { category: Sans }
+      oz: { category: Sans }
+      kedma: { category: Sans }
+      shvil-israel: { category: Sans }
+      altalena: { category: Sans }
+      moledet: { category: Sans, price: "199 ILS" }
+      moledet-sans: { category: Sans }
+      eitan: { category: Sans, price: free }
+      achziv: { category: Display, price: "199 ILS" }
+      mifras: { category: Script, price: free }
+      leil-hatzot: { category: Display, price: "199 ILS" }
+      lital: { category: Script, price: "199 ILS" }
+      shoresh: { category: Display, price: "199 ILS" }
+      regev: { category: Display, price: "199 ILS" }
+      eretz-canaan: { category: Display, price: "199 ILS" }
+      sanhedrin: { category: Display, price: "199 ILS" }
+      haira: { category: Display, price: "199 ILS" }
+      even-rehaim: { category: Display, price: "199 ILS" }
+      kibbutz-galuyot: { category: Display, price: "199 ILS" }
+      exodus: { category: Display, price: "199 ILS" }
+      panter-shachor: { category: Display, price: "199 ILS" }
+      afarshezif: { category: Display, price: "299 ILS" }
+      avoda-ivrit: { category: Display }
+      baznat: { category: Display, price: "199 ILS" }
+      poykeh: { category: Display }
+      totzeret-haaretz: { category: Display, price: "199 ILS" }
+      teletext: { category: Display, price: free }
+      telem: { category: Serif }
+      tavor: { category: Serif, price: "199 ILS" }
+      negba: { category: Serif }
+      askufa: { category: Serif, price: "199 ILS" }

@@ -9,7 +9,7 @@ on:
       mode:
         description: "nightly (incremental) or release-check"
         type: choice
-        options: [nightly, release-check]
+        options: [nightly, release-check, adobe-only]
         default: nightly
       limit:
         description: "Max fonts to capture"
@@ -69,6 +69,9 @@ jobs:
           FOUNDRIES_HAIKU: ${{ vars.FOUNDRIES_HAIKU }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # Adobe Fonts library, for the "Adobe Fonts" tag (about a minute; keeps yesterday's list if Adobe can't be read)
+          node crawler/adobe-fonts.mjs
+          [ "$MODE" = "adobe-only" ] && exit 0
           ARGS="--limit $LIMIT --max-minutes 38"
           [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
           if [ "$MODE" = "release-check" ]; then
@@ -109,13 +112,13 @@ jobs:
   # never write data.json at the same time. About 4 s per font; fonts are redrawn only when their specimen changes.
   weights:
     needs: crawl
-    if: always() && needs.crawl.result != 'cancelled'
+    if: always() && needs.crawl.result != 'cancelled' && inputs.mode != 'adobe-only'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 175 # the crawler stops itself at 150 (--max-minutes) and still commits what it drew
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }} # main for the nightly; a test run dispatched on a branch stays on that branch
 
       - uses: actions/setup-node@v4
         with:
@@ -146,7 +149,7 @@ jobs:
       - name: Draw weight strips
         env:
           ONLY: ${{ inputs.only }}
-        run: node crawler/crawl.mjs --weights --limit 600 --max-minutes 30 ${ONLY:+--only $ONLY}
+        run: node crawler/crawl.mjs --weights --limit 1500 --max-minutes 150 ${ONLY:+--only $ONLY}
 
       - name: Commit changes
         if: always()
@@ -162,5 +165,5 @@ jobs:
 
   deploy:
     needs: [crawl, weights]
-    if: always() && needs.crawl.result != 'cancelled'
+    if: always() && needs.crawl.result != 'cancelled' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/pages.yml

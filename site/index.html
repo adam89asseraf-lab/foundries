@@ -18,8 +18,11 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 <title>Foundrizz: font finder and type foundry index</title>
 <meta name="description" content="Find your next font. Foundrizz indexes 2,400+ typefaces from 80+ independent type foundries with uniform specimens, so you can compare fonts side by side and filter by style, language, price, free and variable fonts.">
 <link rel="canonical" href="https://foundrizz.com/">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48-dark.png?v=2" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foundrizz">
 <meta property="og:url" content="https://foundrizz.com/">
@@ -264,6 +267,17 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .lightbox .lbtext{position:relative;width:min(1600px,100%,calc((100vh - 90px) * 2.5));aspect-ratio:5/2;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;cursor:default}
 
 .lightbox .lbbar{display:flex;gap:16px;align-items:center;color:#fff;font:500 13px/1.3 var(--body)}
+/* weight slider: a hairline with a small dot, and the weight's name */
+.lightbox .lbw{display:inline-flex;align-items:center;gap:10px;flex:none}
+.lightbox .lbw[hidden]{display:none}
+.lightbox .lbw input{-webkit-appearance:none;appearance:none;width:120px;height:20px;margin:0;background:transparent;cursor:pointer}
+.lightbox .lbw input::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.35)}
+.lightbox .lbw input::-moz-range-track{height:1px;background:rgba(255,255,255,.35)}
+.lightbox .lbw input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;margin-top:-4px;border:0;border-radius:50%;background:#fff}
+.lightbox .lbw input::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:#fff}
+.lightbox .lbw input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lightbox .lbwname{min-width:10.5ch;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.lightbox #lbPos,.lightbox #lbLink,.lightbox #lbAdobe{white-space:nowrap;flex:none}  /* "2 / 6" and "Open site ↗" never break onto several lines on phones */
 .lightbox a{color:#fff}
 .lightbox #lbVote .vote{color:#fff;margin:0;height:32px}
 .lightbox #lbVote .vote svg{width:22px;height:22px}
@@ -276,6 +290,9 @@ input[type=range]{accent-color:var(--accent);width:120px}
 body.tray .lightbox{padding-bottom:96px}
 body.tray .lightbox img{max-height:calc(100vh - 170px)}
 body.tray .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 170px) * 2.5))}
+body.tray.cmpopen .lightbox{padding-bottom:16px}
+body.tray.cmpopen .lightbox img{max-height:calc(100vh - 90px)}
+body.tray.cmpopen .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 90px) * 2.5))}
 .lightbox #lbPair{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:400 12px/1.3 var(--mono);max-width:520px}
 .lightbox #lbPair:empty{display:none}
 .lightbox #lbPair .lbpair{all:unset;cursor:pointer;font:500 13px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px}
@@ -286,7 +303,9 @@ body.tray .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 170px) * 2.5))}
 .lbnav.prev{left:16px}.lbnav.next{right:16px}
 .lightbox{padding:16px 80px}
 @media (max-width:600px){.lightbox{padding:16px 16px 80px}.lbnav{top:auto;bottom:16px;transform:none}
-  body.tray .lightbox{padding-bottom:150px}body.tray .lbnav{bottom:88px}}
+  body.tray .lightbox{padding-bottom:150px}body.tray .lbnav{bottom:88px}
+  body.tray.cmpopen .lightbox{padding-bottom:80px}body.tray.cmpopen .lbnav{bottom:16px}
+  .lightbox .lbbar{flex-wrap:wrap;justify-content:center;gap:8px 16px}.lightbox #lbName{flex-basis:100%;order:-1;text-align:center}}
 .card .cheadrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
 .card .vote{margin:-2px -4px 0 0}
 .card:hover .vote{color:var(--paper)}
@@ -343,6 +362,8 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .tags.joined{gap:0}
 .tags.joined .tag + .tag{margin-left:-1px}
 .tag.price{border-color:var(--ink)}
+/* a dark-edged tag sits on top of its neighbours in a joined strip, so its edge is never cut by the next tag's grey one */
+.tags.joined .tag.price,.tags.joined .tag.new,.tags.joined .tag[aria-pressed="true"]{position:relative;z-index:1}
 /* font card: no box; screenshot in its own rounded frame; small mono foundry above the name */
 .fcard{background:transparent;border:0;border-radius:0;overflow:visible}
 .fcard .fshot{border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -367,7 +388,9 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .wticks i{flex:1;height:3px;border-radius:2px;background:rgba(18,18,20,.15)}
 .wticks i.on{background:#121214}
 .wlabel{position:absolute;top:20px;left:12px;font:500 10.5px/1 var(--tagmono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:4px;background:#121214;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
-.fshot.scrub .wticks,.fshot.scrub .wlabel{opacity:1}
+.fshot.scrub .wticks,.fshot.scrub .wlabel,.cshot.scrub .wticks,.cshot.scrub .wlabel{opacity:1}
+.cshot.cmpw .wticks{display:none}
+.cshot.cmpw .wlabel{top:auto;bottom:8px;left:8px;font-size:9.5px;padding:3px 5px;border-radius:3px;background:rgba(18,18,20,.72)}
 @media (prefers-reduced-motion:reduce){.wticks,.wlabel{transition:none}}
 /* phones: a quiet weight slider along the bottom of the thumbnail (a hairline and a small dot that only firm up while
    dragging); drag sideways to step through weights, scroll stays vertical */
@@ -434,6 +457,7 @@ select.ctl{-webkit-appearance:none;appearance:none;padding:0 26px 0 8px;backgrou
 .cmpthumbs{display:flex;gap:6px;overflow-x:auto;min-width:0;padding:8px 8px 0 0;margin:-8px -8px 0 0}  /* room for the ✕ badges, which the scroll box would otherwise clip */
 .cmpthumb{position:relative;flex:none;width:80px;height:32px;border:1px solid var(--line);background:#fff;padding:0;cursor:pointer}
 .cmpthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cmpthumb .nm{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 11px/1 var(--ui);color:#121214}
 .cmpthumb .x{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 10px/16px var(--body);text-align:center;opacity:0;transition:opacity .15s}
 .cmpthumb:hover .x,.cmpthumb:focus-visible .x{opacity:1}
 @media (hover:none){.cmpthumb .x{opacity:1}}
@@ -442,11 +466,18 @@ select.ctl{-webkit-appearance:none;appearance:none;padding:0 26px 0 8px;backgrou
 .btn.primary:disabled{opacity:.35;cursor:not-allowed}
 body.tray .toast{bottom:84px}
 body.tray{padding-bottom:80px}
-.cmpview{position:fixed;inset:0;z-index:45;background:var(--paper);overflow:auto;padding:24px 40px 48px}
+.cmpview{position:fixed;inset:0;z-index:45;background:var(--paper);overflow:auto;overscroll-behavior:contain;padding:24px 40px 48px}
 .cmpview[hidden]{display:none}
-.cmphead{display:flex;align-items:center;gap:12px;margin-bottom:24px;position:sticky;top:-24px;background:var(--paper);padding:12px 0;z-index:1}
-.cmphead h2{margin:0;margin-right:auto;font:700 32px/1 var(--stat);letter-spacing:-.02em}
-.cmpclose{width:40px;height:40px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 16px/1 var(--body);cursor:pointer}
+/* z-index above the raised .linkbtn links (Clear, Remove: z-index 2), which otherwise slide over the header when the page scrolls */
+.cmphead{display:flex;align-items:center;gap:12px;margin-bottom:24px;position:sticky;top:-24px;background:var(--paper);padding:12px 0;z-index:5}
+.cmphead .btn,.cmphead .cmpclose{flex:none}
+/* Clear all and ✕ read as one joined pair: same height, one shared border between them */
+.cmphead #cmpClear2{height:40px;padding:0 16px}
+.cmphead #cmpClose{margin-left:-13px}
+/* a soft edge under the sticky header, so scrolled-under text never shows as a stray line */
+.cmphead::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--paper) 45%,transparent);pointer-events:none}
+.cmphead h2{margin:0;margin-right:auto;min-width:0;font:700 32px/1 var(--stat);letter-spacing:-.02em}
+.cmpclose{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;background:transparent;color:var(--ink);font:400 16px/1 var(--body);cursor:pointer}
 .cmpclose:hover{background:var(--ink);color:var(--paper)}
 .cmpgrid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:24px 20px}
 .cmpcol{display:grid;gap:12px;align-content:start}
@@ -462,12 +493,14 @@ body.tray{padding-bottom:80px}
 .cmpcol .cacts{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 14px/1.4 var(--body)}
 .cmpcol .cacts a{color:var(--ink)}
 .cmptext{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-8px 0 24px}
-.cmptext input{flex:1 1 360px;min-width:0;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 20px/1 var(--body);padding:0 2px;outline:none}
+.cmptext input{flex:1 1 min(360px,100%);min-width:0;max-width:100%;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 20px/1 var(--body);padding:0 2px;outline:none}
 .cmptext input:focus-visible{border-bottom-width:2px}
 .cmptextnote{flex-basis:100%;font:400 12px/1.4 var(--mono);color:var(--muted)}
-.cmpcol .cshot{position:relative;display:block;width:100%;padding:0;margin:0;font:inherit;color:inherit;cursor:zoom-in;text-align:left}
+.cmpcol .cshot{position:relative;display:block;width:100%}
+.cmpcol .cshot .hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;cursor:zoom-in}
 .cmpcol .cshot:hover{border-color:var(--ink)}
-.cmpcol .cshot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmpcol .cshot:has(.hit:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.cmpcol .cshot .ptag{z-index:2}.cmpcol .cshot .pbusy{z-index:2;pointer-events:none}
 .clive{position:absolute;inset:0;display:flex;align-items:center;padding:6% 7%;background:#fff;color:#121214;line-height:1.05;overflow:hidden;overflow-wrap:anywhere;font-size:64px}
 .cmpcol .cshot.busy img{opacity:.35}
 .cmpcol .cshot .pbusy{position:absolute;inset:0;display:grid;place-items:center;font:500 11px/1.4 var(--tagmono);text-transform:uppercase;letter-spacing:.04em;color:#121214;text-align:center;padding:0 16px}
@@ -476,7 +509,7 @@ body.tray{padding-bottom:80px}
 @media (prefers-reduced-motion:reduce){.cmpcol .cshot .pbusy::before{animation:none}}
 .cmpcol .cshot .ptag{position:absolute;right:8px;bottom:8px;font:500 10px/1 var(--tagmono);text-transform:uppercase;letter-spacing:.04em;background:var(--paper);color:var(--muted);border:1px solid var(--line);padding:4px 6px}
 @media (max-width:900px){.cmpgrid{--cols:2 !important}}
-@media (max-width:600px){.cmpview{padding:16px}.cmpgrid{--cols:1 !important}.cmphead h2{font-size:24px}.cmptray{left:16px;right:16px;transform:none;bottom:12px;gap:8px}.cmpcount{display:none}.cmpthumb{width:56px;height:28px}.cmptray .btn{padding:0 12px}#cmpOpen{flex:1 0 auto}}
+@media (max-width:600px){.cmpview{padding:16px}.cmphead{top:-16px}.cmpgrid{--cols:1 !important}.cmphead h2{font-size:24px}.cmptray{left:16px;right:16px;transform:none;bottom:12px;gap:8px}.cmpcount{display:none}.cmpthumb{width:56px;height:28px}.cmptray .btn{padding:0 12px}#cmpOpen{flex:1 0 auto}}
 /* votes */
 .fcard .fheadrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
 .vote{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;height:28px;margin:-4px -4px 0 0;padding:0 4px;border:0;background:transparent;color:var(--ink);font:500 12px/1 "DM Mono",var(--mono);cursor:pointer;border-radius:0}
@@ -520,6 +553,7 @@ select.ctl{height:38px}
 .cgrid .chip:hover{z-index:1;border-color:var(--ink)}
 .cgrid .chip[aria-pressed="true"]{z-index:2}
 .cgrid .chip:focus-visible{z-index:3}
+.cgrid .cfill{margin:0 -1px -1px 0;align-self:stretch;border:1px solid var(--line)}
 /* grid size: label + 4 joined buttons (46 tall next to the chip block, 38 on the foundries bar) */
 .gsize{display:flex;align-items:center;gap:8px}
 .glabel{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
@@ -574,10 +608,16 @@ select.ctl{height:38px}
   .tabs-main .seg2 a .n{display:none}  /* the stats row above already shows the counts */
   #fontBar .bar-row:first-child,#foundryBar .bar-row:first-child{flex-wrap:wrap;padding:8px 0;gap:8px}
   #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#fontBar #fBest,#foundryBar #sort{flex:1 1 100%;max-width:none}
+  #fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:1 1 40%;min-width:0} /* language and sort share one line (Adam, 2026-12-09) */
   .filtersBtn{height:38px;padding:0 16px;gap:6px;border-color:var(--ink)}
   .filtersBtn .n{font:400 11px/1.3 var(--tagmono);padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
   .vsep{display:none}
   .frow2{gap:16px!important}
+  /* Styles and Price share one line; Reset filters is a full-width button under them (Adam, 2026-12-09) */
+  .frow2 .slider{flex:1 1 0;min-width:0;gap:8px}
+  .frow2 .slider input[type=range]:not(.range input),.frow2 .slider .range{flex:1 1 auto;width:auto;min-width:40px}
+  .frow2 .slider output{min-width:0;white-space:nowrap}
+  .frow2 #fReset{flex:1 1 100%;width:100%;justify-content:center}
   .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .fgrid{margin-top:18px}
   .grid{margin-top:18px}
@@ -703,7 +743,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   <div class="status" id="status"></div>
 </main>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""><div class="lbtext" id="lbText" hidden></div><button type="button" class="lbnav prev" id="lbPrev" aria-label="Previous">←</button><button type="button" class="lbnav next" id="lbNext" aria-label="Next">→</button><div class="lbbar"><span id="lbVote"></span><span id="lbCmp"></span><span id="lbW" class="lbw" hidden></span><span id="lbName"></span><span id="lbPair"></span><span id="lbPos"></span><a id="lbAdobe" target="_blank" rel="noopener noreferrer" hidden title="This font is also in the Adobe Fonts library, included with a Creative Cloud plan">On Adobe Fonts ↗</a><a id="lbLink" target="_blank" rel="noopener noreferrer">Open site ↗</a></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="cmptray" id="cmpTray" hidden role="region" aria-label="Fonts to compare">
   <div class="cmpthumbs" id="cmpThumbs"></div>
@@ -718,7 +758,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     <button type="button" class="cmpclose" id="cmpClose" aria-label="Close compare">✕</button>
   </div>
   <div class="cmptext">
-    <input id="cmpText" type="text" maxlength="80" placeholder="Type your own sentence" aria-label="Your own sentence" aria-describedby="cmpTextNote" autocomplete="off" spellcheck="false">
+    <input id="cmpText" type="text" dir="auto" maxlength="80" placeholder="Type your own sentence" aria-label="Your own sentence" aria-describedby="cmpTextNote" autocomplete="off" spellcheck="false">
     <button type="button" class="linkbtn" id="cmpTextClear" hidden>Clear</button>
     <button type="button" class="btn small" id="cmpDraw" hidden>Draw it in the paid fonts</button>
     <span class="cmptextnote" id="cmpTextNote"></span>
@@ -851,7 +891,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   // ---- Compare: up to 6 fonts side by side (kept in this browser)
   const CMP_MAX = 6;
   let cmp = [];
-  try { cmp = JSON.parse(localStorage.getItem("fdx-compare") || "[]").filter(x => typeof x === "string").slice(0, CMP_MAX); } catch(e) {}
+  try { cmp = [...new Set(JSON.parse(localStorage.getItem("fdx-compare") || "[]").filter(x => typeof x === "string"))].slice(0, CMP_MAX); } catch(e) {}
   const saveCmp = () => { try { localStorage.setItem("fdx-compare", JSON.stringify(cmp)); } catch(e){} };
   const CMP_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><g class="off"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2"/><path d="M10 6.5v7M6.5 10h7"/></g><g class="on"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="2" fill="currentColor"/><path d="M6.5 10.2l2.4 2.4 4.6-5" stroke="var(--paper)" stroke-width="1.8"/></g></svg>';
   function cmpBtn(f){
@@ -879,33 +919,44 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     for (const id of cmp) {
       const f = fonts.find(x => x.id === id); if (!f) continue;
       const t = el("button","cmpthumb"); t.type = "button"; t.title = "Remove " + f.name; t.setAttribute("aria-label", "Remove " + f.name + " from compare");
-      if (f.shotId) { const img = el("img"); img.src = shotUrl(f); img.alt = ""; t.append(img); } else t.append(el("span","", f.name));
+      const nmTile = () => { const s = el("span","nm", f.name); s.dir = "auto"; return s; };
+      if (f.shotId) { const img = el("img"); img.src = shotUrl(f); img.alt = ""; onFail(img, nmTile); t.append(img); } else t.append(nmTile());
       t.append(el("span","x","✕")); t.onclick = () => toggleCmp(id); box.append(t);
     }
     $("#cmpCount").textContent = `${cmp.length} / ${CMP_MAX}`;
     const go = $("#cmpOpen"); go.disabled = cmp.length < 2; go.textContent = cmp.length < 2 ? "Pick one more" : `Compare ${cmp.length}`;
+    if (!cmp.length && lbMode === "cmp" && !$("#lb").hidden) closeLb(); // the last font was taken out from inside the viewer
     if (!$("#cmp").hidden) { if (cmp.length) renderCompare(); else closeCompare(); }
   }
   function renderCompare(){
-    const grid = $("#cmpGrid"); grid.replaceChildren();
+    const grid = $("#cmpGrid"); grid.replaceChildren(); const scrubs = [];
     grid.style.setProperty("--cols", cmp.length <= 3 ? cmp.length : cmp.length === 4 ? 2 : 3);
     $("#cmpTitle").textContent = `Comparing ${cmp.length} font${cmp.length === 1 ? "" : "s"}`;
     for (const id of cmp) {
       const f = fonts.find(x => x.id === id); if (!f) continue;
       const fd = items.find(i => i.id === f.foundryId) || {};
       const col = el("article","cmpcol");
-      const sh = el("button","cshot"); sh.type = "button"; sh.title = "View full screen (← → to move between fonts)";
-      sh.setAttribute("aria-label", "View " + f.name + " full screen"); sh.onclick = () => openCmpViewer(f.id);
+      const sh = el("div","cshot"), hit = el("button","hit"); hit.type = "button"; hit.title = "View full screen (← → to move between fonts)";
+      hit.setAttribute("aria-label", "View " + f.name + " full screen"); hit.onclick = () => openCmpViewer(f.id); sh.append(hit);
       const pv = cmpText && !f.gf ? paidPv(f.id) : null;
       if (cmpText && f.gf) { sh.append(liveText(f)); }
       else if (pv && pv.status === "done" && pv.image) { const img = el("img"); img.src = pv.image; img.alt = `“${pvKey()}” in ${f.name}`; sh.append(img); }
-      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img); } else sh.append(el("div","fallback", f.name));
+      else if (f.shotId) { const img = el("img"); img.src = shotUrl(f, true); img.alt = "Specimen of " + f.name; onFail(img, () => el("div","fallback", f.name)); sh.append(img);
+        // the font's own specimen: hover (or on phones, the slider along the bottom) steps through its weights, as in the grid
+        // every column follows the weight being looked at (each shows its own nearest weight), so they compare like for like
+        if (!cmpText && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) { sh.classList.add("cmpw");
+          const me = weightScrub(col, sh, f, { zone: 0, key: "cmp:" + f.id,
+            onPick: w => scrubs.forEach(s => s !== me && s.follow(w)), onLeave: () => scrubs.forEach(s => s !== me && s.rest && s.rest()) });
+          if (me) scrubs.push(me); } }
+      else sh.append(el("div","fallback", f.name));
       const by = el("div","cby", foundryLabel(fd) || "");
       const nm = el("div","cname2", f.name); if (isRTL(f.name)) nm.dir = "rtl";
       const dl = el("dl");
-      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
+      const rows = [["Category", f.category || "—"], ["Styles", f.styles ? String(f.styles) : "—"], ["Variable", f.variable ? "Yes" : "No"], ["Italics", f.italics == null ? "—" : f.italics ? "Yes" : "No"], ["Adobe Fonts", f.adobe ? "Yes" : "No"], ["Price / weight", fmtPrice(f.price) || "—"]];
       if (votesOn) rows.push(["Votes", String(voteCount.get(f.id) || 0)]);
-      for (const [k, v] of rows) dl.append(el("dt","",k), el("dd","",v));
+      for (const [k, v] of rows) { const dd = el("dd","",v); dl.append(el("dt","",k), dd);
+        // "Adobe Fonts: Yes ↗" links to the family on fonts.adobe.com
+        if (k === "Adobe Fonts" && f.adobe) { const ad = el("a","", "Yes ↗"); ad.href = adobeUrl(f); ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; dd.replaceChildren(ad); } }
       const acts = el("div","cacts");
       const a = el("a","", "Open site ↗"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       const rm = el("button","linkbtn","Remove"); rm.type = "button"; rm.onclick = () => toggleCmp(id);
@@ -981,7 +1032,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function liveText(f, max = 96){
     const { fam, w } = liveFont(f);
     const d = el("div","clive", cmpText); d.style.fontFamily = `"${fam}", sans-serif`; d.style.fontWeight = w;
-    if (isRTL(cmpText)) d.dir = "rtl";
+    d.dir = "auto"; // a sentence that starts in Latin stays left to right, one that starts in Hebrew runs right to left
     d.setAttribute("aria-label", `“${cmpText}” in ${f.name}`);
     const fit = () => { let s = max; d.style.fontSize = s + "px"; while (s > 12 && (d.scrollHeight > d.clientHeight + 1 || d.scrollWidth > d.clientWidth + 1)) { s -= 2; d.style.fontSize = s + "px"; } };
     requestAnimationFrame(fit);
@@ -1045,7 +1096,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   /** Weight scrub on a font card: on desktop the thumbnail is split into one zone per weight and leaving goes back to the
    *  resting picture (the Regular, which is the thumbnail itself); on phones a slim slider along the bottom steps through
    *  them instead. The strip loads the first time it is needed. */
-  function weightScrub(card, sh, f){
+  function weightScrub(card, sh, f, opt = {}){
+    const zone = opt.zone ?? 34, key = opt.key || f.id; // zone: px kept free at the bottom (the grid's Examine bar)
+    // opt.onPick(weight) / opt.onLeave(): Compare uses them so every column follows the weight being looked at
     const ws = f.weights, n = ws.length;
     const rest = ws.reduce((a, w, i) => Math.abs(w - 400) < Math.abs(ws[a] - 400) ? i : a, 0);
     const wname = i => (WNAMES[ws[i]] ? WNAMES[ws[i]] + " " : "") + ws[i];
@@ -1061,7 +1114,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const show = i => {
       if (i === at) return; at = i;
       [...ticks.children].forEach((t, k) => t.classList.toggle("on", k === i));
-      label.textContent = wname(i);
+      label.textContent = wname(i); lastHover = { id: f.id, w: ws[i], t: Date.now() };
       paint(); if (onShow) onShow(i);
     };
     const load = () => {
@@ -1074,17 +1127,22 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         layer.style.backgroundImage = `url("${url}")`; ready = true; paint();
       }).catch(() => { loading = false; });
     };
+    const near = w => ws.reduce((a, x, i) => Math.abs(x - w) < Math.abs(ws[a] - w) ? i : a, 0);
     if (!canHover.matches) return weightSlider();
-    const leave = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    const quiet = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    const leave = () => { const was = at; quiet(); if (was >= 0 && opt.onLeave) opt.onLeave(); };
     card.addEventListener("pointermove", e => {
       if (!canHover.matches || e.pointerType !== "mouse" || stale) return;
       const r = sh.getBoundingClientRect();
-      if (e.clientY < r.top || e.clientY > r.bottom - 34) return leave(); // the Examine bar at the bottom keeps its own job
+      if (e.clientY < r.top || e.clientY > r.bottom - zone) return leave(); // the Examine bar at the bottom keeps its own job
       build(); load();
       sh.classList.add("scrub");
-      show(Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
+      const i = Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)));
+      if (i !== at) { show(i); if (opt.onPick) opt.onPick(ws[i]); }
     });
     card.addEventListener("pointerleave", leave);
+    // another column is being hovered: show this font's nearest weight to it
+    return { follow: w => { if (stale) return; build(); load(); sh.classList.add("scrub"); show(near(w)); }, rest: quiet };
 
     // phones: drag sideways on the bottom band; nothing happens until the finger has clearly moved sideways, so a
     // vertical swipe that starts there just scrolls the page, and a plain tap still opens the font like the rest of the card
@@ -1103,9 +1161,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         const tw = track.getBoundingClientRect().width || 300, px = 28 + (n > 1 ? i / (n - 1) : 0) * tw, half = (pill.offsetWidth || 70) / 2 + 6, bw = band.offsetWidth || tw + 56;
         pill.style.left = Math.min(bw - half, Math.max(half, px)) + "px";
       };
-      const start = pickW.has(f.id) ? pickW.get(f.id) : rest;
+      const start = pickW.has(key) ? pickW.get(key) : rest;
       show(start); if (start !== rest) load();
-      const pick = i => { if (i === at) return; show(i); pickW.set(f.id, i); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
+      const pick = i => { if (i === at) return; show(i); pickW.set(key, i); if (opt.onPick) opt.onPick(ws[i]); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
       const idxAt = x => { const r = track.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.round((x - r.left) / r.width * (n - 1)))); };
       let x0 = 0, y0 = 0, before = -1, drag = false, moved = false, id = null, peekT = 0;
       band.addEventListener("pointerdown", e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; before = at; drag = moved = false; load(); });
@@ -1121,39 +1179,73 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         if (drag) { band.classList.remove("drag"); band.classList.add("peek"); clearTimeout(peekT); peekT = setTimeout(() => band.classList.remove("peek"), 1000); }
       };
       band.addEventListener("pointerup", end);
-      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(f.id, before); } end(e); }); // the page took over to scroll
-      band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector("a.hit")?.click(); drag = false; });
+      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(key, before); } end(e); }); // the page took over to scroll
+      band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector(".hit")?.click(); drag = false; });
       band.addEventListener("contextmenu", e => e.preventDefault());
       rng.addEventListener("input", () => { load(); pick(+rng.value); });
+      return { follow: w => { if (stale) return; load(); const i = near(w); if (i !== at) { show(i); pickW.set(key, i); } } };
     }
   }
   // full-screen viewer; ← → (or swipe) step through whatever the current tab shows, in its order
-  let lbList = [], lbAt = -1, lbMode = null, lbKeep = null;
+  let lbList = [], lbAt = -1, lbMode = null, lbKeep = null, lbFrom = null;
   // Compare opens the viewer with its own fonts; the grid's list comes back when it closes
   function openCmpViewer(id){
     const list = cmp.map(x => fonts.find(f => f.id === x)).filter(Boolean); const it = list.find(f => f.id === id); if (!it) return;
     if (lbMode !== "cmp") lbKeep = lbList;
-    lbMode = "cmp"; lbList = list; lightbox(it);
+    lbMode = "cmp"; lbList = list; lbFrom = document.activeElement; lightbox(it);
   }
-  function closeLb(){ $("#lb").hidden = true; if (lbMode === "cmp") { lbMode = null; if (lbKeep) lbList = lbKeep; lbKeep = null; } }
+  function closeLb(){ $("#lb").hidden = true; if (lbMode === "cmp") { lbMode = null; if (lbKeep) lbList = lbKeep; lbKeep = null; if (lbFrom && lbFrom.isConnected && !$("#cmp").hidden) lbFrom.focus(); lbFrom = null; } }
   const lbName = it => { if (!it.foundryId) return it.name; const by = foundryLabel(items.find(i => i.id === it.foundryId) || {}); return it.name + (by ? " · " + by : ""); };
   function lightbox(it){
     const lb = $("#lb"); lbAt = lbList.indexOf(it);
     const name = lbName(it);
-    const img = lb.querySelector("img"), tx = $("#lbText");
+    const img = lb.querySelector("img"), tx = $("#lbText"); let shotShown = false;
+    // opening (not stepping): start on the weight that was being looked at on the card, if any
+    if (lb.hidden) { const pk = pickW.get(lbMode === "cmp" ? "cmp:" + it.id : it.id);
+      lbW = lastHover && lastHover.id === it.id && Date.now() - lastHover.t < 3000 ? lastHover.w : pk != null && it.weights ? it.weights[pk] : null; }
     const inCmp = lbMode === "cmp" && cmpText && !!it.foundryId, pv = inCmp && !it.gf ? paidPv(it.id) : null;
     tx.hidden = !(inCmp && it.gf); img.hidden = !tx.hidden;
     if (!tx.hidden) tx.replaceChildren(liveText(it, 220));
     else if (pv && pv.status === "done" && pv.image) { img.src = pv.image; img.alt = `“${pvKey()}” in ${name}`; }
-    else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name; }
-    $("#lbName").textContent = name; $("#lbLink").href = it.url; $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
+    else if (lbMode === "cmp" && !it.shotId) { tx.hidden = false; img.hidden = true; const fb = el("div","fallback", it.name); fb.dir = "auto"; tx.replaceChildren(fb); }
+    else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name; shotShown = true;
+      // a picture that fails to load shows the name tile instead of a broken image (the <img> is reused, so only hide it)
+      img.onerror = () => { if ($("#lbName").dataset.id !== (it.id || "")) return; img.hidden = true; tx.hidden = false; const fb = el("div","fallback", it.name); fb.dir = "auto"; tx.replaceChildren(fb); }; }
+    $("#lbName").textContent = name; $("#lbLink").href = it.url; { const ad = $("#lbAdobe"); ad.hidden = !it.adobe; if (it.adobe) ad.href = adobeUrl(it); } $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
     const slot = $("#lbVote"); slot.replaceChildren();
     if (votesOn) { const vb = voteBtn(it, it.foundryId ? it.id : fkey(it.id)); vb.title = "Like (L)"; vb.setAttribute("aria-keyshortcuts", "L"); slot.append(vb); }
     const cs = $("#lbCmp"); cs.replaceChildren();
     if (it.foundryId) { const cb = cmpBtn(it); cb.title = "Compare (C)"; cb.setAttribute("aria-keyshortcuts", "C"); cs.append(cb); }
+    lbWeights(it, shotShown);
     $("#lbPos").textContent = lbAt >= 0 && lbList.length > 1 ? `${lbAt + 1} / ${lbList.length}` : "";
     $("#lbPrev").hidden = $("#lbNext").hidden = !(lbAt >= 0 && lbList.length > 1);
-    const nb = lbList[lbAt + 1]; if (nb) new Image().src = shotUrl(nb, true); // preload the next one
+    const nb = lbList[lbAt + 1]; if (nb && nb.shotId) new Image().src = shotUrl(nb, true); // preload the next one
+  }
+  // weight slider under the full-screen specimen: full-size pictures of each weight (<id>.w<weight>.webp) drawn by the
+  // nightly weights run; the chosen weight is kept by value as you step through fonts (each shows its nearest)
+  let lbW = null, lastHover = null;
+  const nearIdx = (ws, w) => ws.reduce((a, x, i) => Math.abs(x - w) < Math.abs(ws[a] - w) ? i : a, 0);
+  const wLabel = w => (WNAMES[w] ? WNAMES[w] + " " : "") + w;
+  function lbWeights(it, shotShown){
+    const box = $("#lbW"); box.replaceChildren(); box.hidden = true; box._step = null;
+    if (!shotShown || !it.weightsFull || !it.shotId || !freshWeights(it) || !Array.isArray(it.weights) || it.weights.length < 2) return;
+    const ws = it.weights, n = ws.length, rest = nearIdx(ws, 400), img = $("#lb img");
+    const url = i => i === rest ? shotUrl(it, true) : variantUrl(it, `.w${ws[i]}.webp`);
+    const rng = el("input"); rng.type = "range"; rng.min = 0; rng.max = n - 1; rng.step = 1; rng.setAttribute("aria-label", "Weight of " + it.name);
+    rng.title = "Weight (↑ ↓)"; rng.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
+    const lab = el("span","lbwname"); let token = 0;
+    const set = (i, swap) => {
+      rng.value = i; lab.textContent = wLabel(ws[i]); rng.setAttribute("aria-valuetext", wLabel(ws[i]));
+      const u = url(i), my = ++token;
+      if (!swap) img.src = u;
+      else { const im = new Image(); im.onload = () => { if (my === token && $("#lbName").dataset.id === it.id) img.src = u; }; im.src = u; } // keep the current picture until the next one is ready
+      [i - 1, i + 1].forEach(k => { if (k >= 0 && k < n) new Image().src = url(k); }); // the neighbours, so dragging stays smooth
+    };
+    rng.addEventListener("input", () => { lbW = ws[+rng.value]; set(+rng.value, true); });
+    box._step = d => { const i = Math.min(n - 1, Math.max(0, +rng.value + d)); if (i !== +rng.value) { lbW = ws[i]; set(i, true); } };
+    box.append(rng, lab); box.hidden = false;
+    const start = lbW == null ? rest : nearIdx(ws, lbW);
+    if (start !== rest) set(start, false); else { rng.value = rest; lab.textContent = wLabel(ws[rest]); rng.setAttribute("aria-valuetext", wLabel(ws[rest])); }
   }
   const lbStep = d => { if (lbAt < 0 || lbList.length < 2) return; lightbox(lbList[(lbAt + d + lbList.length) % lbList.length]); };
   function zoomBtn(it, name){
@@ -1161,6 +1253,20 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
     b.onclick = e => { e.preventDefault(); e.stopPropagation(); lightbox(it); };
     return b;
+  }
+  // the empty block after the last chip: hidden when the chips fill their last row exactly (it would start a row of its own)
+  function fitChipFill(){
+    const ch = $("#fChips"), fill = ch && ch.querySelector(".cfill"); if (!fill) return;
+    const cols = getComputedStyle(ch).gridTemplateColumns.split(" ").length, rem = ch.querySelectorAll(".chip").length % cols;
+    fill.hidden = !rem; fill.style.gridColumn = rem ? `span ${cols - rem}` : "";
+  }
+  addEventListener("resize", fitChipFill);
+  // "Adobe Fonts": the font is also in Adobe's library (scripts/adobe-match.mjs pairs them at build time)
+  const adobeUrl = f => "https://fonts.adobe.com/fonts/" + encodeURIComponent(f.adobe);
+  function adobeTag(f){
+    const t = el("span","tag adobe","Adobe Fonts");
+    t.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan. Open the font to follow the link.";
+    return t;
   }
   // font cards: a bar that slides up from the bottom of the thumbnail on hover
   function examineBtn(it, name){
@@ -1296,7 +1402,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
     const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
-    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true };
+    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe };
     // order as in the design: All, Free, the categories, Variable (a 5-wide grid of joined cells)
     const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
       // italics are checked font by font by the crawler: say how far it has got
@@ -1308,6 +1414,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     CATS.forEach(c => { const n = done.filter(f => f.category === c).length; const b = mkc(c, n, fstate.cat === c, () => { fstate.cat = fstate.cat === c ? null : c; fstate.limit = PAGE; render(); }); b.classList.add("cat"); if (!n) b.disabled = true, b.style.opacity = .4; ch.append(b); });
     prop("Variable");
     prop("Italics");
+    prop("Adobe"); // short, so it fits one even cell of the grid
+    { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
     $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any";
@@ -1337,7 +1445,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // hidden for now (Adam, 2026-12-03): set SHOW_NEW_CHIP to true to bring the green "New releases" chip back
     const SHOW_NEW_CHIP = false;
     if (SHOW_NEW_CHIP && nNew) { const b = el("button","chip newchip","New releases"); b.type="button"; b.append(el("span","n",String(nNew))); b.setAttribute("aria-pressed", fstate.onlyNew); b.onclick = () => { fstate.onlyNew = !fstate.onlyNew; render(); }; ch.append(b); }
-    { const k = ch.children.length, last = ch.lastElementChild; if (last) last.style.gridColumn = k % 5 ? `span ${5 - (k - 1) % 5}` : ""; }
+    // every chip is one even cell (Adam, 2026-12-09); the rest of a short last row is one empty block
+    { const fill = el("div","cfill"); fill.setAttribute("aria-hidden","true"); ch.append(fill); fitChipFill(); }
 
     const q = fstate.q.toLowerCase().trim();
     let list = done.filter(f => {
@@ -1400,7 +1509,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       { const hr = el("div","fheadrow"); const acts = el("div","facts"); acts.append(cmpBtn(f)); if (votesOn) acts.append(voteBtn(f)); hr.append(head, acts); body.append(hr); }
       const pr = [f.category, f.styles ? f.styles + (f.styles == 1 ? " style" : " styles") : null, f.variable ? "Variable" : null, f.italics ? "Italics" : null].filter(Boolean);
       const pt = fmtPrice(f.price);
-      if (pr.length || pt || fIsNew(f)) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } body.append(pp); }
+      if (pr.length || pt || fIsNew(f) || f.adobe) { const pp = el("div","fprops tags joined"); if (fIsNew(f)) pp.append(el("span","tag new","New")); pr.forEach(x => pp.append(el("span","tag",x))); if (pt) { const t = el("span","tag price",pt); t.title = "Basic price for one weight"; pp.append(t); } if (f.adobe) pp.append(adobeTag(f)); body.append(pp); }
       { const r = (fstate.best && castRole(f, fstate.best)) || f.cast?.roles?.[0]; if (r) { const b = el("div","fbest"); b.append("Best for "); b.append(el("b","",r[0])); b.title = `Casting Call: the crowd's pick for “${r[0]}” (cast ${r[2]} times)`; body.append(b); } }
       if (f.shotId) sh.append(examineBtn(f, f.name + (foundryLabel(fd) ? " · " + foundryLabel(fd) : "")));
       if (f.shotId && !italicPic && freshWeights(f) && Array.isArray(f.weights) && f.weights.length >= 2) weightScrub(c, sh, f);
@@ -1666,7 +1775,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); render(); });
   $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
-  $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair")) closeLb(); };
+  $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair") && !e.target.closest(".lbw")) closeLb(); };
   // ---- First visit: two short hints, on the compare (+) button and then the like (heart), shown once
   (() => {
     // remembers which hints were seen ("1" from before the Examine hint means compare and like were)
@@ -1738,7 +1847,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   $("#cmpClose").onclick = closeCompare;
   $("#cmpClear").onclick = $("#cmpClear2").onclick = () => { cmp = []; saveCmp(); syncCmp(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#cmp").hidden && $("#lb").hidden) { closeCompare(); return; } });
-  document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") { e.stopImmediatePropagation(); closeLb(); } else if ((e.key === "l" || e.key === "L") && !e.metaKey && !e.ctrlKey && !e.altKey) { const v = $("#lbVote .vote"); if (v) { e.preventDefault(); v.click(); } } else if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey) { const c = $("#lbCmp .cmpbtn"); if (c) { e.preventDefault(); c.click(); } } else if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); } });
+  document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") { e.stopImmediatePropagation(); closeLb(); } else if ((e.key === "l" || e.key === "L") && !e.metaKey && !e.ctrlKey && !e.altKey) { const v = $("#lbVote .vote"); if (v) { e.preventDefault(); v.click(); } } else if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey) { const c = $("#lbCmp .cmpbtn"); if (c) { e.preventDefault(); c.click(); } } else if (e.target.closest && e.target.closest(".lbw")) { return; /* the weight slider has the arrow keys while it has focus */ } else if (e.key === "ArrowLeft") { e.preventDefault(); lbStep(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); lbStep(1); } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && $("#lbW")._step) { e.preventDefault(); $("#lbW")._step(e.key === "ArrowUp" ? 1 : -1); } });
   { let x0 = null; $("#lb").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     $("#lb").addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { e.preventDefault(); lbStep(dx < 0 ? 1 : -1); } }); }
 

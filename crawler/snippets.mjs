@@ -28,6 +28,8 @@ export function hideCookieBanners() {
     const t = (e.innerText || "").slice(0, 3000);
     if (t.length < 2000 && re.test(t)) { e.style.setProperty("display", "none", "important"); hidden++; }
   }
+  // an open modal window (a welcome or "how to use" pop-up, like Elad Type's) covers the page; it's never the product
+  document.querySelectorAll("dialog[open]").forEach(d => { try { if (d.matches(":modal")) { d.close(); hidden++; } } catch {} });
   if (hidden) {
     // banners often lock scrolling
     for (const n of [document.documentElement, document.body]) { n.style.setProperty("overflow", "auto", "important"); n.style.setProperty("position", "static", "important"); }
