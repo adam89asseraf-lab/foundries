@@ -13,7 +13,7 @@ import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from ".
 import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
-import { SAMPLE, detectFace, renderUniform, fallbackGlyphs, placeholderFace, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
+import { SAMPLE, detectFace, renderUniform, axesFor, fallbackGlyphs, placeholderFace, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
 import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
 import { discoverOne, nameFor, safeDecode, hash } from "./lib/discover.mjs";
 import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
@@ -415,8 +415,12 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // the first candidate that draws a whole sample by itself (Hebrew fonts show Hebrew; Cyrillic only when Latin is missing)
   // a face not named like the font that another font of this foundry already uses is the site's own font, not this one
   const taken = new Set(data.fonts.filter(x => x.foundryId === font.foundryId && x.id !== font.id && x.shot === "uniform").map(x => x.uniformFace));
+  // width/rounded siblings of one variable font: draw at the width the name asks for (`axes` in foundries.yaml overrides)
+  const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
+  const axes = ov.axes ?? axesFor(font.name);
   let placeholder = null;
-  for (const c of cands) for (const k of ["hebrew", "latin", "cyrillic", "hebrew-letters"]) {
+  for (const c0 of cands) for (const k of ["hebrew", "latin", "cyrillic", "hebrew-letters"]) {
+    const c = axes ? { ...c0, axes } : c0;
     if (!c.named && taken.has(c.fam)) break;
     if (k === "hebrew-letters" && !c.named) break;
     await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
@@ -430,7 +434,8 @@ async function uniformOne(ctx, page, cdp, font, f) {
     // hold, so they are stamped fresh instead of being worked out again (an LLM call, a page visit)
     const same = font.shot === "uniform" && font.uniformFace === c.fam && font.uniformScript === k;
     const keepMood = same && font.moodAt && font.moodAt >= (font.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (font.uniformAt || "");
-    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2 });
+    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2, ...(axes ? { uniformAxes: axes } : {}) });
+    if (!axes) delete font.uniformAxes;
     if (keepMood) font.moodAt = now();
     if (keepScripts) font.scriptsAt = now();
     for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry"]) delete font[key];
