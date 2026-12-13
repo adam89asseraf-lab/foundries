@@ -114,7 +114,7 @@ jobs:
     needs: crawl
     if: always() && needs.crawl.result != 'cancelled' && inputs.mode != 'adobe-only'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 175 # the crawler stops itself at 150 (--max-minutes) and still commits what it drew
     steps:
       - uses: actions/checkout@v4
         with:
@@ -149,7 +149,7 @@ jobs:
       - name: Draw weight strips
         env:
           ONLY: ${{ inputs.only }}
-        run: node crawler/crawl.mjs --weights --limit 600 --max-minutes 30 ${ONLY:+--only $ONLY}
+        run: node crawler/crawl.mjs --weights --limit 1500 --max-minutes 150 ${ONLY:+--only $ONLY}
 
       - name: Commit changes
         if: always()
