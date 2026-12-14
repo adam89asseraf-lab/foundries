@@ -1906,7 +1906,6 @@ foundries:
       - { url: "https://contemporarytype.com/fonts/science-sans", name: "FL Science Sans" }
       - { url: "https://contemporarytype.com/fonts/se-macro", name: "Se Macro" }
       - { url: "https://contemporarytype.com/fonts/se-micro", name: "Se Micro" }
-      - { url: "https://contemporarytype.com/fonts/sharf", name: "Sharf" }
       - { url: "https://contemporarytype.com/fonts/silverspoon", name: "Silverspoon" }
       - { url: "https://contemporarytype.com/fonts/softcore", name: "Softcore" }
       - { url: "https://contemporarytype.com/fonts/stash", name: "LH Stash" }
@@ -1977,7 +1976,7 @@ foundries:
       science-sans: { category: Sans, price: "50 USD" }
       se-macro: { category: Sans, price: "70 EUR" }
       se-micro: { category: Sans, price: "70 EUR" }
-      sharf: { category: Serif, price: "49 USD" }
+      sharf: { skip: true }   # Blast Foundry lists it; drawn in another weight there, so the look check could not match the two
       silverspoon: { category: Serif, price: "49 USD" }
       softcore: { category: Serif, price: "80 USD" }
       stash: { category: Display, price: "50 EUR" }
