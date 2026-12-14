@@ -88,7 +88,7 @@ export function detectFace(arg) {
     if (!prev || score > prev.score) seen.set(key, { fam, weight: cs.fontWeight, style: cs.fontStyle, vars: cs.fontVariationSettings, stretch: cs.fontStretch, fs, score, named, text: txt.slice(0, 30) });
   }
   // how far a family is from the font itself: another design (mono, condensed, stencil…) is far, an italic is a little off
-  const DESIGN = ["mono", "condensed", "cond", "compressed", "narrow", "extended", "expanded", "wide", "stencil", "sans", "serif", "slab", "rounded", "round", "soft", "script", "outline", "inline", "fono", "duplex"];
+  const DESIGN = ["mono", "condensed", "cond", "compressed", "squeezed", "narrow", "extended", "expanded", "wide", "stencil", "sans", "serif", "slab", "rounded", "round", "soft", "script", "cursive", "outline", "inline", "fono", "duplex"];
   const words = s => String(s || "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
   const nameWords = new Set(words(fontName));
   const inAlt = x => altNorm.some(a => a.includes(x)); // "mono" in the slug "alfabravomono" is the font's own design

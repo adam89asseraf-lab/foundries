@@ -1834,3 +1834,158 @@ foundries:
       tavor: { category: Serif, price: "199 ILS" }
       negba: { category: Serif }
       askufa: { category: Serif, price: "199 ILS" }
+  - id: contemporary-type
+    name: Contemporary Type
+    url: https://contemporarytype.com/
+    kind: Foundry
+    tags: [ Marketplace ]
+    order: 116
+    addedAt: 2026-12-14T12:00:00Z
+    catalogUrl: https://contemporarytype.com/
+    note: Fonts from 24 independent foundries
+    # A shop for 24 independent foundries (Newglyph, Blast Foundry, Typeji, Plain Form, D0UBLE ZER0, Flight Mode, Tekio …).
+    # Its pages draw the font lists in the browser, so the 70 font pages are listed by hand from contemporarytype.com/sitemap.xml
+    # (checked 2026-12-14; re-check it for new releases). Names as the shop writes them, foundry prefixes kept ("FL Rare", "00 Hypertext").
+    # Price = one style at the smallest licence, in the currency the shop shows for that foundry (no shared foundry price).
+    # Copies of fonts listed by their own foundry (Blast Foundry) are hidden on the site by scripts/dedupe-fonts.mjs.
+    fontUrls:
+      - { url: "https://contemporarytype.com/fonts/a4-ng", name: "A4 NG" }
+      - { url: "https://contemporarytype.com/fonts/airbag", name: "Airbag" }
+      - { url: "https://contemporarytype.com/fonts/akzidenz-ng", name: "Akzidenz NG" }
+      - { url: "https://contemporarytype.com/fonts/amfibian", name: "Amfibian" }
+      - { url: "https://contemporarytype.com/fonts/art-grotesk", name: "FL Art Grotesk" }
+      - { url: "https://contemporarytype.com/fonts/bizzarri", name: "Bizzarri" }
+      - { url: "https://contemporarytype.com/fonts/brass", name: "Brass" }
+      - { url: "https://contemporarytype.com/fonts/caslon-ng", name: "Caslon NG" }
+      - { url: "https://contemporarytype.com/fonts/chauffeur", name: "Chauffeur" }
+      - { url: "https://contemporarytype.com/fonts/chill-sans", name: "Chill Sans" }
+      - { url: "https://contemporarytype.com/fonts/choppin", name: "Choppin" }
+      - { url: "https://contemporarytype.com/fonts/circle-ng", name: "Circle NG" }
+      - { url: "https://contemporarytype.com/fonts/didot-ng", name: "Didot NG" }
+      - { url: "https://contemporarytype.com/fonts/dolph", name: "Dolph" }
+      - { url: "https://contemporarytype.com/fonts/eckmania", name: "00 Eckmania" }
+      - { url: "https://contemporarytype.com/fonts/effect-ng", name: "Effect NG" }
+      - { url: "https://contemporarytype.com/fonts/fig-grotesk", name: "Fig Grotesk" }
+      - { url: "https://contemporarytype.com/fonts/ft-together", name: "FT Together" }
+      - { url: "https://contemporarytype.com/fonts/geo-ng", name: "Geo NG" }
+      - { url: "https://contemporarytype.com/fonts/golt", name: "Golt" }
+      - { url: "https://contemporarytype.com/fonts/grandmaster", name: "Grandmaster" }
+      - { url: "https://contemporarytype.com/fonts/guyot", name: "Guyot" }
+      - { url: "https://contemporarytype.com/fonts/hypertext", name: "00 Hypertext" }
+      - { url: "https://contemporarytype.com/fonts/keyframe", name: "Keyframe" }
+      - { url: "https://contemporarytype.com/fonts/looklyn", name: "Looklyn" }
+      - { url: "https://contemporarytype.com/fonts/loza", name: "Loza" }
+      - { url: "https://contemporarytype.com/fonts/maurizio", name: "Maurizio" }
+      - { url: "https://contemporarytype.com/fonts/method", name: "Method" }
+      - { url: "https://contemporarytype.com/fonts/michaux", name: "Michaux" }
+      - { url: "https://contemporarytype.com/fonts/min-sans", name: "Min Sans" }
+      - { url: "https://contemporarytype.com/fonts/min-sans-stencil", name: "Min Sans Stencil" }
+      - { url: "https://contemporarytype.com/fonts/mono-ng", name: "Mono NG" }
+      - { url: "https://contemporarytype.com/fonts/musikal", name: "Musikal" }
+      - { url: "https://contemporarytype.com/fonts/name-sans", name: "Name Sans" }
+      - { url: "https://contemporarytype.com/fonts/neuegrafik", name: "NeueGrafik" }
+      - { url: "https://contemporarytype.com/fonts/noggle", name: "LH Noggle Sans" }
+      - { url: "https://contemporarytype.com/fonts/noggle-script", name: "LH Noggle Script" }
+      - { url: "https://contemporarytype.com/fonts/nostra", name: "Nostra" }
+      - { url: "https://contemporarytype.com/fonts/onlysans", name: "Onlysans" }
+      - { url: "https://contemporarytype.com/fonts/optic", name: "Optic" }
+      - { url: "https://contemporarytype.com/fonts/paragraf", name: "Paragraf" }
+      - { url: "https://contemporarytype.com/fonts/paraiso", name: "Paraiso" }
+      - { url: "https://contemporarytype.com/fonts/petit-frere", name: "Petit Frère" }
+      - { url: "https://contemporarytype.com/fonts/posters-ng", name: "Posters NG" }
+      - { url: "https://contemporarytype.com/fonts/prefere", name: "FL Prefere" }
+      - { url: "https://contemporarytype.com/fonts/quatorze", name: "00 Quatorze" }
+      - { url: "https://contemporarytype.com/fonts/qwerty", name: "Qwerty" }
+      - { url: "https://contemporarytype.com/fonts/rare", name: "FL Rare" }
+      - { url: "https://contemporarytype.com/fonts/ready", name: "Ready" }
+      - { url: "https://contemporarytype.com/fonts/reiher", name: "Reiher" }
+      - { url: "https://contemporarytype.com/fonts/reply", name: "AT Reply" }
+      - { url: "https://contemporarytype.com/fonts/rondeau", name: "Rondeau" }
+      - { url: "https://contemporarytype.com/fonts/rr-opague", name: "RR Opague" }
+      - { url: "https://contemporarytype.com/fonts/rr-repose", name: "RR Repose" }
+      - { url: "https://contemporarytype.com/fonts/science-sans", name: "FL Science Sans" }
+      - { url: "https://contemporarytype.com/fonts/se-macro", name: "Se Macro" }
+      - { url: "https://contemporarytype.com/fonts/se-micro", name: "Se Micro" }
+      - { url: "https://contemporarytype.com/fonts/silverspoon", name: "Silverspoon" }
+      - { url: "https://contemporarytype.com/fonts/softcore", name: "Softcore" }
+      - { url: "https://contemporarytype.com/fonts/stash", name: "LH Stash" }
+      - { url: "https://contemporarytype.com/fonts/stick", name: "AT Stick" }
+      - { url: "https://contemporarytype.com/fonts/stranger", name: "Stranger" }
+      - { url: "https://contemporarytype.com/fonts/swiss-ng", name: "Swiss NG" }
+      - { url: "https://contemporarytype.com/fonts/text-ng", name: "Text NG" }
+      - { url: "https://contemporarytype.com/fonts/transit", name: "MRL Transit" }
+      - { url: "https://contemporarytype.com/fonts/vanilla-mono", name: "Vanilla Mono" }
+      - { url: "https://contemporarytype.com/fonts/vanilla-x", name: "Vanilla X" }
+      - { url: "https://contemporarytype.com/fonts/wagram", name: "00 Wagram" }
+      - { url: "https://contemporarytype.com/fonts/waverse", name: "Waverse" }
+    fonts:
+      a4-ng: { category: Sans, price: "50 USD" }
+      airbag: { category: Sans, price: "20 EUR" }
+      akzidenz-ng: { category: Sans, price: "50 USD" }
+      amfibian: { category: Sans, price: "70 EUR" }
+      art-grotesk: { category: Sans, price: "50 USD" }
+      bizzarri: { category: Serif, price: "49 USD" }
+      brass: { category: Display, price: "50 USD" }
+      caslon-ng: { category: Serif, price: "50 USD" }
+      chauffeur: { category: Sans, price: "90 EUR" }
+      chill-sans: { category: Sans, price: "45 EUR" }
+      choppin: { category: Serif, price: "80 USD" }
+      circle-ng: { category: Sans, price: "50 USD" }
+      didot-ng: { category: Serif, price: "50 USD" }
+      dolph: { category: Mono, price: "90 EUR" }
+      eckmania: { category: Serif, price: "40 EUR" }
+      effect-ng: { category: Display, price: "50 USD" }
+      fig-grotesk: { category: Sans, price: "40 USD" }
+      ft-together: { category: Display, price: "100 USD" }
+      geo-ng: { category: Sans, price: "50 USD" }
+      golt: { category: Sans, price: "75 EUR" }
+      grandmaster: { category: Display, price: "50 USD" }
+      guyot: { category: Serif, price: "30 USD" }
+      hypertext: { category: Sans, price: "40 EUR" }
+      keyframe: { category: Display, price: "50 USD" }
+      looklyn: { category: Slab, price: "40 USD" }
+      loza: { category: Display, price: "45 EUR" }
+      maurizio: { category: Serif, price: "75 EUR" }
+      method: { category: Sans, price: "40 USD" }
+      michaux: { category: Display, price: "50 USD" }
+      min-sans: { category: Sans, price: "40 USD" }
+      min-sans-stencil: { category: Sans, price: "40 USD" }
+      mono-ng: { category: Mono, price: "50 USD" }
+      musikal: { category: Sans, price: "50 USD" }
+      name-sans: { category: Sans, price: "60 USD" }
+      neuegrafik: { category: Sans, price: "50 USD" }
+      noggle: { category: Sans, price: "50 EUR" }
+      noggle-script: { category: Script, price: "50 EUR" }
+      nostra: { category: Display, price: "50 USD" }
+      onlysans: { category: Sans, price: "45 EUR" }
+      optic: { category: Sans, price: "45 EUR" }
+      paragraf: { category: Serif, price: "40 USD" }
+      paraiso: { category: Display, price: "50 USD" }
+      petit-frere: { category: Sans, price: "50 USD" }
+      posters-ng: { category: Display, price: "50 USD" }
+      prefere: { category: Serif, price: "50 USD" }
+      quatorze: { category: Sans, price: "40 EUR" }
+      qwerty: { category: Serif, price: "60 EUR" }
+      rare: { category: Sans, price: "50 USD" }
+      ready: { category: Display, price: "50 USD" }
+      reiher: { category: Serif, price: "30 USD" }
+      reply: { category: Sans, price: "70 EUR" }
+      rondeau: { category: Serif, price: "90 EUR" }
+      rr-opague: { category: Sans, price: "90 EUR" }
+      rr-repose: { category: Sans, price: "60 EUR" }
+      science-sans: { category: Sans, price: "50 USD" }
+      se-macro: { category: Sans, price: "70 EUR" }
+      se-micro: { category: Sans, price: "70 EUR" }
+      sharf: { skip: true }   # Blast Foundry lists it; drawn in another weight there, so the look check could not match the two
+      silverspoon: { category: Serif, price: "49 USD" }
+      softcore: { category: Serif, price: "80 USD" }
+      stash: { category: Display, price: "50 EUR" }
+      stick: { category: Display, price: "45 EUR" }
+      stranger: { category: Sans, price: "60 USD" }
+      swiss-ng: { category: Sans, price: "50 USD" }
+      text-ng: { category: Serif, price: "50 USD" }
+      transit: { category: Display, price: "50 USD" }
+      vanilla-mono: { category: Mono, price: "49 USD" }
+      vanilla-x: { category: Mono, price: "49 USD" }
+      wagram: { category: Serif, price: "40 EUR" }
+      waverse: { category: Display, price: "60 USD" }

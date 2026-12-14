@@ -1,5 +1,5 @@
 // The same font is often listed twice: by its own foundry (or Google Fonts) and again by a platform that resells or
-// re-hosts it (Fontshare, Future Fonts). The site shows only the source. Run by scripts/build-site.mjs on the copy of
+// re-hosts it (Fontshare, Future Fonts, Contemporary Type). The site shows only the source. Run by scripts/build-site.mjs on the copy of
 // the data it publishes; data/data.json itself is untouched.
 //
 // A platform copy is dropped when another listing has the same name and is the same design:
@@ -13,7 +13,10 @@
 import fs from "node:fs"; import path from "node:path";
 import { measure } from "./specimen-looks.mjs";
 
-export const PLATFORMS = new Set(["fontshare", "future"]);   // Google Fonts counts as a source
+export const PLATFORMS = new Set(["fontshare", "future", "contemporary-type"]);   // Google Fonts counts as a source
+// Between two platforms, a finished release outranks Future Fonts' in-progress one: a Future Fonts copy is also hidden when
+// Contemporary Type sells the same font (checked 2026-12-14: all 13 shared names are by the same foundry on both).
+const RANK = { future: 0 }, rank = id => RANK[id] ?? 1;
 const SAME = { weight: 0.03, width: 0.006, xheight: 0.03 };   // largest gap between two captures of one design
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -35,8 +38,9 @@ export async function dedupeFonts(fonts) {
   for (const f of fonts) { const k = bare(f); if (!k) continue; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(f); }
   const drop = new Map(), gave = new Map();
   for (const group of byName.values()) {
-    const sources = group.filter(f => !PLATFORMS.has(f.foundryId));
     for (const copy of group.filter(f => PLATFORMS.has(f.foundryId))) {
+      // sources first, then platforms that outrank this copy's
+      const sources = group.filter(f => !PLATFORMS.has(f.foundryId)).concat(group.filter(f => PLATFORMS.has(f.foundryId) && rank(f.foundryId) > rank(copy.foundryId)));
       for (const src of sources) {
         if (src.foundryId === copy.foundryId || !(await sameDesign(src, copy))) continue;
         drop.set(copy.id, src.id); if (copy.gf && !src.gf && !gave.has(src.id)) gave.set(src.id, copy.gf);
