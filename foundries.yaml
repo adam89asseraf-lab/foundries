@@ -1989,3 +1989,40 @@ foundries:
       vanilla-x: { category: Mono, price: "49 USD" }
       wagram: { category: Serif, price: "40 EUR" }
       waverse: { category: Display, price: "60 USD" }
+  - id: formagari
+    name: Formagari
+    url: https://formagari.com/
+    kind: Foundry
+    tags: [ France ]
+    order: 117
+    addedAt: 2026-12-15T12:00:00Z
+    catalogUrl: https://formagari.com/typefaces
+    # Marseille foundry. Every family on formagari.com/typefaces (checked 2026-12-15): 12 pages. Sub-families
+    # (Sancy Slab, Maxisud Inktrap, Cedrat's optical sizes) live on the same page. Every page: "Single weight From 75,00 €".
+    price: "75 EUR"
+    fontUrls:
+      - { url: "https://formagari.com/typefaces/costumes", name: "Costumes" }
+      - { url: "https://formagari.com/typefaces/metra", name: "Metra" }
+      - { url: "https://formagari.com/typefaces/scenery", name: "Scenery" }
+      - { url: "https://formagari.com/typefaces/sancy", name: "Sancy" }
+      - { url: "https://formagari.com/typefaces/cedrat", name: "Cedrat" }
+      - { url: "https://formagari.com/typefaces/maxisud", name: "Maxisud" }
+      - { url: "https://formagari.com/typefaces/insitu", name: "Insitu" }
+      - { url: "https://formagari.com/typefaces/modale-antique", name: "Modale Antique" }
+      - { url: "https://formagari.com/typefaces/kernevel", name: "Kernevel" }
+      - { url: "https://formagari.com/typefaces/yet-grotesk", name: "Yet Grotesk" }
+      - { url: "https://formagari.com/typefaces/rillus", name: "Rillus" }
+      - { url: "https://formagari.com/typefaces/malamocco", name: "Malamocco" }
+    fonts:
+      costumes: { category: Display }
+      metra: { category: Sans }
+      scenery: { category: Display }   # mixes serif and sans letters
+      sancy: { category: Slab }        # page heading and the drawn card are Sancy Slab; Sancy Sans is on the same page
+      cedrat: { category: Serif }
+      maxisud: { category: Sans }
+      insitu: { category: Sans }
+      modale-antique: { category: Sans }
+      kernevel: { category: Serif }    # after Goudy's University of California Old Style
+      yet-grotesk: { category: Sans }
+      rillus: { category: Sans }
+      malamocco: { category: Sans }
