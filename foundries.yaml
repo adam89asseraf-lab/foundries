@@ -2017,7 +2017,7 @@ foundries:
       costumes: { category: Display }
       metra: { category: Sans }
       scenery: { category: Display }   # mixes serif and sans letters
-      sancy: { category: Sans }
+      sancy: { category: Slab }        # page heading and the drawn card are Sancy Slab; Sancy Sans is on the same page
       cedrat: { category: Serif }
       maxisud: { category: Sans }
       insitu: { category: Sans }
