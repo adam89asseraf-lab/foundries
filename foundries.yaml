@@ -868,6 +868,18 @@ foundries:
     kind: Foundry
     order: 70
     addedAt: 2026-11-22T08:00:00Z
+    fonts:
+      type-ciruela: { price: 30 USD }
+      type-musgo: { price: 30 USD }
+      type-pampero: { price: 30 USD }
+      type-zonda: { price: 30 USD }
+      type-australsans: { price: 18 USD }
+      type-australslab: { price: 18 USD }
+      type-cumbre: { price: 22 USD }
+      type-dingos: { price: 20 USD }
+      type-escalope: { price: 15 USD }
+      type-leosler: { price: 18 USD }
+      type-pasto: { price: 15 USD }
   - id: kometa
     name: KOMETA
     url: https://kometatype.com/
@@ -1053,6 +1065,22 @@ foundries:
     kind: Foundry
     order: 93
     addedAt: 2026-11-25T12:00:00Z
+    fonts:
+      norfield: { price: 45 EUR }
+      fleyt-sans: { price: 45 EUR }
+      business-blooming: { price: 45 EUR }
+      fleyt-serif: { price: 45 EUR }
+      modelstandard: { price: 45 EUR }
+      casamira: { price: 30 EUR }
+      pleasure: { price: 45 EUR }
+      regina: { price: 45 EUR }
+      version: { price: 45 EUR }
+      mobilo: { price: 45 EUR }
+      fadoli: { price: 45 EUR }
+      forno: { price: 45 EUR }
+      dozza: { price: 45 EUR }
+      wasa: { price: 45 EUR }
+      bota: { price: 45 EUR }
   - id: good-type-foundry
     name: Good Type Foundry
     url: https://goodtypefoundry.com/
@@ -1136,6 +1164,16 @@ foundries:
     kind: Foundry
     order: 98
     addedAt: 2026-11-25T12:00:00Z
+    fonts:
+      kaldanit: { price: 350 ILS }
+      middle-east: { price: 350 ILS }
+      spitz: { price: 350 ILS }
+      werd: { price: 350 ILS }
+      kilo-display: { price: 300 ILS }
+      kilo-text: { price: 300 ILS }
+      sugar: { price: 300 ILS }
+      yeffe: { price: 300 ILS }
+      dolomit: { price: 300 ILS }
   - id: suitcase-type
     name: Suitcase Type Foundry
     url: https://www.suitcasetype.com/
@@ -1220,6 +1258,18 @@ foundries:
     order: 101
     addedAt: 2026-11-25T12:00:00Z
     catalogUrl: https://blast-foundry.com/typefaces
+    fonts:
+      bay-grotesque: { price: 69 EUR }
+      bay-sans: { price: 69 EUR }
+      big-issue: { price: 49 EUR }
+      big-issue-text: { price: 49 EUR }
+      bizzarri: { price: 39 EUR }
+      cosmic-sans: { price: 49 EUR }
+      sharf: { price: 39 EUR }
+      silverspoon: { price: 49 EUR }
+      vanilla-mono: { price: 39 EUR }
+      vanilla-sans: { price: 49 EUR }
+      vanilla-x: { price: 49 EUR }
   - id: non-foundry
     name: Non Foundry
     url: https://nonfoundry.com/
@@ -1293,6 +1343,9 @@ foundries:
     kind: Foundry
     order: 108
     addedAt: 2026-11-25T12:00:00Z
+    price: 50 EUR
+    fonts:
+      mansa: { price: 85 EUR }
   - id: heavyweight-type
     name: Heavyweight Type
     url: https://heavyweight-type.com/
@@ -1327,10 +1380,17 @@ foundries:
     # The fonts page also links custom projects (/en/project/…), which aren't for sale.
     fontLinkPattern: "/en/font/[^/?#]+$"
     fonts:
-      antonia: { category: Serif }
-      arnika: { category: Sans }
-      henriette: { category: Serif }
-      ingeborg: { category: Serif }
+      antonia: { category: Serif, price: 90 EUR }
+      arnika: { category: Sans, price: 70 EUR }
+      henriette: { category: Serif, price: 90 EUR }
+      ingeborg: { category: Serif, price: 90 EUR }
+      marie: { price: 90 EUR }
+      aniuk: { price: 70 EUR }
+      carabelle: { price: 40 EUR }
+      firelli: { price: 90 EUR }
+      freude: { price: 40 EUR }
+      gretel-script: { price: 40 EUR }
+      sauber-script: { price: 40 EUR }
   - id: pangram-pangram
     name: Pangram Pangram
     url: https://pangrampangram.com/
