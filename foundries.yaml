@@ -159,6 +159,21 @@ foundries:
     kind: Foundry
     order: 16
     addedAt: 2026-11-22T08:00:00Z
+    price: 30 USD
+    fonts:
+      polymath: { price: 35 USD }
+      degular: { price: 35 USD }
+      retail: { price: 35 USD }
+      swear: { price: 35 USD }
+      regrets: { price: 35 USD }
+      softie: { price: 40 USD }
+      hobeaux: { price: 40 USD }
+      vulf: { price: 40 USD }
+      cheee: { price: 20 USD }
+      compadre: { price: 20 USD }
+      coniferous: { price: 29 USD }
+      hobeaux-rococeaux: { price: 25 USD }
+      viktor-script: { price: 80 USD }
   - id: fontshare
     name: Fontshare
     by: Indian Type Foundry
@@ -712,6 +727,50 @@ foundries:
     tags: [ France ]
     order: 61
     addedAt: 2026-11-22T08:00:00Z
+    fonts:
+      album: { price: 110 EUR }
+      alcala: { price: 80 EUR }
+      amiral: { price: 75 EUR }
+      anacharsis: { price: 150 EUR }
+      augure: { price: 120 EUR }
+      bartok: { price: 60 EUR }
+      battling: { price: 120 EUR }
+      brett: { price: 30 EUR }
+      caporal: { price: 75 EUR }
+      cardone: { price: 120 EUR }
+      castillon: { price: 120 EUR }
+      clifton: { price: 130 EUR }
+      colonel: { price: 50 EUR }
+      dedale: { price: 120 EUR }
+      exposure: { price: 120 EUR }
+      gando: { price: 120 EUR }
+      henry: { price: 120 EUR }
+      immortel: { price: 140 EUR }
+      indiana: { price: 120 EUR }
+      injurial: { price: 75 EUR }
+      le-beaune: { price: 75 EUR }
+      le-chaufferie: { price: 120 EUR }
+      le-francois: { price: 85 EUR }
+      leopardo: { price: 80 EUR }
+      lost: { price: 80 EUR }
+      louize: { price: 100 EUR }
+      maax: { price: 60 EUR }
+      milling: { price: 120 EUR }
+      minuscule: { price: 80 EUR }
+      minerale: { price: 75 EUR }
+      muoto: { price: 120 EUR }
+      naancy: { price: 60 EUR }
+      petit-serif: { price: 75 EUR }
+      pinokio: { price: 120 EUR }
+      plaax: { price: 120 EUR }
+      renotype: { price: 80 EUR }
+      robin: { price: 40 EUR }
+      seabirds: { price: 120 EUR }
+      seamus: { price: 75 EUR }
+      stockmar: { price: 120 EUR }
+      stuart: { price: 120 EUR }
+      tifo: { price: 60 EUR }
+      zenith: { price: 120 EUR }
   - id: best-free-sans-serif
     name: Best Free Sans Serif
     by: Best Free Fonts
@@ -848,6 +907,7 @@ foundries:
     kind: Foundry
     order: 75
     addedAt: 2026-11-22T08:00:00Z
+    price: 75 EUR
     fonts:
       final: { category: Serif }
   - id: general-type-studio
@@ -892,6 +952,7 @@ foundries:
     kind: Foundry
     order: 82
     addedAt: 2026-11-22T08:00:00Z
+    price: 45 GBP
     fonts:
       ashcroft: { category: Sans }
   - id: type-mania
@@ -998,6 +1059,7 @@ foundries:
     kind: Foundry
     order: 94
     addedAt: 2026-11-25T12:00:00Z
+    price: 50 EUR
     catalogUrl: https://goodtypefoundry.com/
     fontLinkPattern: "goodtypefoundry\\.com/(?!(goods|about|cart)/?$)(?!custom-fonts|my-account|product)[a-z]+/?$"
     fonts:
@@ -1009,12 +1071,30 @@ foundries:
     tags: [ Hebrew ]
     order: 95
     addedAt: 2026-11-25T12:00:00Z
+    price: 500 ILS
     catalogUrl: https://fontef.com/fonts
     fontLinkPattern: "fontef\\.com/(?!fonts$|tester$|custom$|in-use|shop|read|info$|trial|he$|account|cart)[a-z0-9-]+$"
     fonts:
       graphik: { category: Sans }
       liebling: { category: Sans }
       narkissim: { category: Sans }
+      cupidon: { price: 750 ILS }
+      mandatory-variable: { price: 1850 ILS }
+      narkiss-text: { price: 1250 ILS }
+      frank-ruhl-variable: { price: 1250 ILS }
+      haim-variable: { price: 950 ILS }
+      narkiss-shimshon: { price: 1550 ILS }
+      narkiss-hen: { price: 350 ILS }
+      aharoni-variable: { price: 950 ILS }
+      foodi: { price: 350 ILS }
+      miriam: { price: 950 ILS }
+      romema-spitzer: { price: 350 ILS }
+      erica-sans: { price: 350 ILS }
+      soda: { price: 350 ILS }
+      meargen: { price: 350 ILS }
+      schablona: { price: 400 ILS }
+      gas: { price: 390 ILS }
+      tel-aviv: { price: free }
   - id: ezer-type-house
     name: Ezer Type House
     url: https://www.ezertypehouse.com/
@@ -1022,8 +1102,15 @@ foundries:
     tags: [ Hebrew ]
     order: 96
     addedAt: 2026-11-25T12:00:00Z
+    price: 680 ILS
     fonts:
       ezerblock: { category: Sans }
+      ezeranalytic: { price: 720 ILS }
+      ezerdialogue: { price: 690 ILS }
+      ezerloft: { price: 690 ILS }
+      ezersolid: { price: 690 ILS }
+      ezerstandard: { price: 690 ILS }
+      ezerfrankruhlya: { price: 850 ILS }
   - id: rag-design
     name: RAG Design
     url: https://ragdesign.co/
@@ -1056,7 +1143,55 @@ foundries:
     order: 99
     addedAt: 2026-11-25T12:00:00Z
     fonts:
-      tabac-micro: { category: Sans }
+      tabac-micro: { category: Sans, price: 39 EUR }
+      atyp: { price: 75 EUR }
+      crabath: { price: 59 EUR }
+      gutentag: { price: 59 EUR }
+      icona-sans: { price: 75 EUR }
+      icona-serif: { price: 75 EUR }
+      ladislav: { price: 39 EUR }
+      lipo: { price: 75 EUR }
+      monopol: { price: 39 EUR }
+      nudista: { price: 39 EUR }
+      tabac: { price: 85 EUR }
+      urban-grotesk: { price: 75 EUR }
+      yolo-text: { price: 75 EUR }
+      atrament: { price: 59 EUR }
+      atyp-kido: { price: 75 EUR }
+      benda: { price: 39 EUR }
+      bistroscript: { price: 69 EUR }
+      botanika: { price: 59 EUR }
+      comenia-sans: { price: 59 EUR }
+      dederon: { price: 59 EUR }
+      eroticon: { price: 75 EUR }
+      franci-a: { price: 59 EUR }
+      franci-b: { price: 59 EUR }
+      gloriola: { price: 59 EUR }
+      idealista: { price: 39 EUR }
+      jaroslav: { price: 59 EUR }
+      katarine: { price: 59 EUR }
+      kulturista: { price: 39 EUR }
+      lipo-text: { price: 75 EUR }
+      magion: { price: 39 EUR }
+      metalista: { price: 39 EUR }
+      orgovan: { price: 39 EUR }
+      pepi: { price: 39 EUR }
+      purista: { price: 39 EUR }
+      purista-mono: { price: 39 EUR }
+      pepi-2: { price: 39 EUR }
+      sandwich: { price: 39 EUR }
+      tabac-big: { price: 39 EUR }
+      tabac-big-glam: { price: 39 EUR }
+      tabac-big-sans: { price: 39 EUR }
+      tabac-big-slab: { price: 39 EUR }
+      tabac-glam: { price: 59 EUR }
+      tabac-mono: { price: 59 EUR }
+      tabac-sans: { price: 59 EUR }
+      tabac-slab: { price: 59 EUR }
+      teimer: { price: 59 EUR }
+      yolo-body: { price: 75 EUR }
+      yolo-display: { price: 75 EUR }
+      yolo-info: { price: 75 EUR }
   - id: optimo
     name: Optimo
     url: https://optimo.ch/
@@ -1064,12 +1199,20 @@ foundries:
     tags: [ Swiss ]
     order: 100
     addedAt: 2026-11-25T12:00:00Z
+    price: 150 CHF
     catalogUrl: https://optimo.ch/typefaces
     fontLinkPattern: "optimo\\.ch/typefaces/[a-z0-9_]+$"
     fonts:
       artesk: { category: Sans }
       plain-arabic: { category: Sans }
       plain1: { category: Sans }
+      dada-grotesk-pan: { price: 180 CHF }
+      next-pan: { price: 180 CHF }
+      plain-pan: { price: 180 CHF }
+      practice-pan: { price: 180 CHF }
+      programme-pan: { price: 180 CHF }
+      px-grotesk-pan: { price: 180 CHF }
+      theinhardt-pan: { price: 180 CHF }
   - id: blast-foundry
     name: Blast Foundry
     url: https://blast-foundry.com/
@@ -1195,6 +1338,7 @@ foundries:
     tags: [ Canada ]
     order: 111
     addedAt: 2026-12-06T12:00:00Z
+    price: 40 USD
     # Shopify shop. /collections/fonts loads 12 at a time, so the 63 families from the "All fonts" menu are listed by hand.
     fontUrls:
       - { url: "https://pangrampangram.com/products/altera", name: "Altera" }
@@ -1278,6 +1422,7 @@ foundries:
     tags: [ Netherlands ]
     order: 112
     addedAt: 2026-12-09T09:00:00Z
+    price: 72 EUR
     catalogUrl: https://www.typotheque.com/fonts
     # /fonts server-renders only the 18 newest families; the rest load by script. This list is every family page
     # in typotheque.com/sitemap.xml (2026-12-09), minus Zed Icons and Greta Symbol, and 17 families whose pages only load partial letters
