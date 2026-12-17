@@ -87,6 +87,8 @@ jobs:
           node crawler/crawl.mjs --personality --limit 3000 --max-minutes 12 ${ONLY:+--only $ONLY}
           # casting call: the crowd's star/flop picks become per-font scores and "Best for…" roles (skips itself until supabase/casting.sql is run)
           node crawler/cast-scores.mjs
+          # head-to-head games: each font's Elo rating, for the "Most popular" order (skips itself if Supabase can't be read)
+          node crawler/elo-scores.mjs
 
       - name: Commit changes
         if: always()

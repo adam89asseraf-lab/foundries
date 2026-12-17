@@ -173,14 +173,17 @@ Both store answers anonymously, keyed by the browser's random ID. Visitors can o
 
 Until `casting.sql` has been run the script skips itself, and the dropdown stays hidden while no font has a role. Run it locally with `node crawler/cast-scores.mjs`.
 
-### Blind Taste Test and Pair or Dare
+### Last Font Standing, Blind Taste Test and Pair or Dare
 
 [`supabase/elo.sql`](supabase/elo.sql) powers the head-to-head games (`site/games.js`, with shared code in `site/rating.js`). Run it once in the SQL Editor; running it again is safe.
 
 - **Elo:** every font has `elo_rating` (starts at 1500) and `matches_played`. K is 32 for a font's first 30 matches, then 16. Every result is logged in `font_votes` (game, winner, loser, session, time).
+- **Last Font Standing** (the Play tab opens on it): a run is 11 unnamed fonts of one kind and 10 picks. The font you pick stays, the other is knocked out and named, and a challenger takes its place straight away, so every tap is one vote. Challengers look like the font that's standing and come from other foundries; picks 1–5 go to the fonts with the fewest votes, picks 6–10 climb to the best-rated look-alikes. The last one standing is named at the end and joins the player's champions (kept in the browser); every 4 champions can meet in a 3-pick champions' final. Rounds are sent as `[standing font, challenger]` with game type `stand`. A database where `elo.sql` hasn't been run again since this game was added doesn't know that type; the game then files its votes as `blind`, so nothing is lost.
 - **Blind Taste Test:** two uniform specimens with a lot in common, no names: same category, other foundries, a similar look (weight, width and x-height, measured from the specimen pictures by `scripts/specimen-looks.mjs` into `data/looks.json` at build time), then similar Elo. The reveal shows "% of earlier voters agreed" once a pair has 5 votes. A third of rounds come from a weekly deck of fixed pairs so that happens.
 - **Pair or Dare:** a premium headline font over three free body fonts. The headline is the "Quirky swamp tigers" line cut out of the font's own specimen picture (its position is in `data/looks.json`), so no new images are needed; body text has to be live, so body fonts are free ones. It only fills `font_pairings`, which drives "Best paired with" in the font viewer; it doesn't move Elo. The headline and body line-up is curated per month (20 × 40).
-- **Anti-gaming (server side):** answers under 600 ms are ignored, a round is answered once with its own fonts, 40 rounds a minute per browser and 120 per network address, and the same pair from the same browser within 24 hours counts a quarter.
+- **Anti-gaming (server side):** answers under 600 ms are ignored, a round is answered once with its own fonts, 40 rounds a minute per browser and 120 per network address, the same pair from the same browser within 24 hours counts a quarter, and after 10 wins for one font from one browser in 24 hours that browser's further wins for it count a quarter.
+
+**Head-to-head votes on the Fonts tab.** Each night, after the crawl, `crawler/elo-scores.mjs` reads the public `font_elo` view and writes `elo: { r, n }` (rating, matches) on every font with at least 10 matches. "Most popular" adds a lift for fonts rated above 1500: `0.6 × tanh((r − 1500) / 200) × n / (n + 30)`. It only lifts (a font that loses isn't pushed below the fonts nobody has judged), one player's whole run is worth about one heart, and the most it can add is 0.6. Run it locally with `node crawler/elo-scores.mjs`.
 
 ## Admin: fix fonts yourself
 

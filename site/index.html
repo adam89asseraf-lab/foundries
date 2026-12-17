@@ -670,7 +670,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     <div class="mright">
       <div class="stats" id="stats" aria-live="polite"></div>
       <nav class="tabs-main" aria-label="Views">
-        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="#libraries" id="tabLibraries">Libraries<span class="n" id="nLibraries"></span></a><a href="play.html#tiers" id="tabPlay">Play</a></span>
+        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="#libraries" id="tabLibraries">Libraries<span class="n" id="nLibraries"></span></a><a href="play.html" id="tabPlay">Play</a></span>
       </nav>
     </div>
   </header>
@@ -800,7 +800,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const TIER_PRIOR = 3, TIER_WEIGHT = 3;
   // Casting Call adds its crowd score (star − flop) / (shown + 1), from the nightly crawl (f.cast.s, between −1 and 1)
   const CAST_WEIGHT = 0.5;
-  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0); };
+  // The head-to-head games (Last Font Standing, Blind Taste Test) add a lift from the font's Elo rating, from the
+  // nightly crawl (f.elo = { r: rating, n: matches }). Only fonts with 10+ matches, only upwards (a font that loses
+  // isn't pushed below the thousands nobody has judged yet), and gently: one player's whole run is worth about one
+  // heart, and the most it can ever add is 0.6, a little more than one S on a tier list.
+  const ELO_WEIGHT = 0.6, ELO_MIN = 10, ELO_HALF = 30;
+  const eloLift = f => { const e = f.elo; return e && e.n >= ELO_MIN ? ELO_WEIGHT * Math.max(0, Math.tanh((e.r - 1500) / 200)) * e.n / (e.n + ELO_HALF) : 0; };
+  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0) + eloLift(f); };
   // "Best for…": the Casting Call roles where the crowd liked a font (f.cast.roles, best first: [role, score, shown])
   const castRole = (f, role) => f.cast?.roles?.find(r => r[0] === role);
   async function loadTierScores(){

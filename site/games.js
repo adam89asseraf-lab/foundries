@@ -1,4 +1,4 @@
-// Found rizz: Blind Taste Test (#blind) and Pair or Dare (#pair).
+// Found rizz: Last Font Standing (#stand), Blind Taste Test (#blind) and Pair or Dare (#pair).
 // play.html routes here and passes its helpers in ctx. Votes go through Rizz (rating.js) into supabase/elo.sql.
 window.RizzGames = (() => {
   const R = window.Rizz;
@@ -19,7 +19,7 @@ window.RizzGames = (() => {
     document.addEventListener("keydown", keyHandler);
   }
   window.addEventListener("hashchange", () => { if (keyHandler) { document.removeEventListener("keydown", keyHandler); keyHandler = null; } });
-  const here = g => location.hash === "#" + g;
+  const here = g => (location.hash || "#stand") === "#" + g;   // no hash = the default game
   // on a phone the site header takes half the screen: bring the round itself to the top so both choices show
   const toRound = node => { if (matchMedia("(max-width:700px)").matches) node.scrollIntoView({ block: "start" }); };
   function head(ctx, eyebrow, title, lede) {
@@ -287,5 +287,319 @@ window.RizzGames = (() => {
     });
   }
 
-  return { blind: blindLobby, pair: pairLobby };
+  /* =================== Last Font Standing =================== */
+  // The Play tab opens straight into a run (no lobby): the first pair is on screen, and the first pick starts it.
+  // A run: 11 unnamed fonts of one kind, 10 picks. Two specimens are up; the one you pick stays where it is, the
+  // other is knocked out (only then is it named) and a challenger takes its place. No "next" button: one tap = one
+  // head-to-head vote that moves Elo, exactly like Blind Taste Test. The last one standing is named at the end.
+  //   - Challengers look like the font that's standing (data/looks.json), come from other foundries and are new to
+  //     the run, so a run drifts towards the player's taste. Picks 1–5 go to the fonts with the fewest votes
+  //     (coverage); picks 6–10 climb to the best-rated look-alikes, the top one last (closer fights, a real ending).
+  //   - Each round is sent as [standing, challenger], so the pull of the font that's already there can be measured.
+  //   - Game type "stand"; a database that doesn't know it yet (supabase/elo.sql not run again) files the votes as "blind".
+  //   - The server allows 40 rounds a minute per browser: LFS_HOLD keeps two pairs at least 1.55 s apart.
+  //   - "Champions' final": every 4 champions a player collects can meet in a 3-pick play-off (winners against winners).
+  const LFS_TAPS = 10, LFS_CLIMB = 5, LFS_REVEAL = 900, LFS_HOLD = 1550, LFS_FINAL = 4;
+  const LFS_GROUPS = ["Sans", "Serif", "Display", "Mono", "Script"];
+  const groupOf = f => f.category === "Slab" ? "Serif" : f.category;   // 61 slabs are too few for a run of their own
+  let lfs = null, lfsType = "stand";
+  try { lfsType = sessionStorage.getItem("fdx-lfs-type") || "stand"; } catch (e) {}
+  const lfsStats = () => ({ runs: 0, votes: 0, champs: [], ...store.get("fdx-lfs", {}) });
+  function lfsPool(ctx, g) {
+    lfsPool.c ||= new Map();
+    if (!lfsPool.c.has(g)) lfsPool.c.set(g, btPool(ctx).filter(f => groupOf(f) === g));
+    return lfsPool.c.get(g);
+  }
+  async function lfsOpen(ids) {
+    let r = await R.openRound(lfsType, ids);
+    if (r.error && lfsType === "stand" && /unknown game/i.test(r.error.message)) {
+      lfsType = "blind"; try { sessionStorage.setItem("fdx-lfs-type", "blind"); } catch (e) {}
+      r = await R.openRound(lfsType, ids);
+    }
+    return r;
+  }
+  // the next font to face `champ`
+  function lfsChallenger(run, champ, step) {
+    if (run.queue) return run.queue[step - 1] || null;   // a final: the champions come in a fixed order
+    const m = f => run.elo.get(f.id)?.matches_played || 0, e = f => run.elo.get(f.id)?.elo_rating || 1500;
+    const recent = new Set(store.get("fdx-bt-recent", []));
+    const free = run.pool.filter(f => !run.seen.has(f.id) && !run.names.has(bare(f)) && rivals(champ, f));
+    let c = free.filter(f => !recent.has(pairKey(champ.id, f.id)) && (run.makers.get(f.foundryId) || 0) < 2);   // at most 2 fonts per foundry in a run
+    if (!c.length) c = free;
+    if (!c.length) return null;
+    const hood = c.sort((x, y) => lookGap(champ, x) - lookGap(champ, y)).slice(0, Math.min(40, Math.max(12, Math.round(run.pool.length * .06))));
+    if (step >= LFS_CLIMB) {
+      const rated = hood.filter(f => m(f) >= 5).sort((x, y) => e(y) - e(x));
+      if (rated.length >= 3) return step === run.taps - 1 ? rated[0] : pick(rated.slice(0, Math.ceil(rated.length / 3)));
+    }
+    return weighted(hood, f => 1 / (1 + m(f)));
+  }
+  const lfsFinalists = ctx => {
+    const byId = new Map(btPool(ctx).map(f => [f.id, f])), out = [];
+    for (const c of [...lfsStats().champs].reverse()) if (!c.final && byId.has(c.id) && !out.includes(byId.get(c.id))) out.push(byId.get(c.id));
+    return out.slice(0, LFS_FINAL);
+  };
+  const track = (name, data) => { try { window.gtag?.("event", name, data); } catch (e) {} };
+  // on a phone, bring the stage to the top but keep the row of games in view, so both fonts fit and the way out stays visible
+  const toStage = bar => { if (matchMedia("(max-width:700px)").matches) (document.querySelector(".games") || bar).scrollIntoView({ block: "start" }); };
+  const EASE = "cubic-bezier(.16,1,.3,1)";   // the game's one easing: a confident arrival
+
+  // The Play tab opens straight into a run: the first pair is the invitation, so there is no lobby to click through.
+  function standLobby(ctx) { lfs = null; lfsStart(ctx, store.get("fdx-lfs-group", null)); }
+
+  // the bar every screen of the game shares: the question (or its answer) on the left, progress on the right
+  function lfsBar(ctx, title, taps) {
+    const { el } = ctx, bar = el("div", "gbar lf-bar"), h = el("h1", "grow", title), prog = el("div", "lf-prog"), pips = el("div", "lf-pips"), count = el("span", "mono gcount");
+    for (let k = 0; k < taps; k++) pips.append(el("i"));
+    pips.setAttribute("role", "img"); prog.append(pips, count); bar.append(h, prog);
+    return { bar, h, pips, count };
+  }
+  function lfsSee(run, f) {
+    if (run.seen.has(f.id)) return;
+    run.seen.add(f.id); run.names.add(bare(f)); run.makers.set(f.foundryId, (run.makers.get(f.foundryId) || 0) + 1);
+  }
+
+  async function lfsStart(ctx, group, finalists) {
+    const { app, el } = ctx;
+    const run = lfs = { kind: finalists ? "final" : "run", step: 0, wins: 0, champ: null, seen: new Set(), names: new Set(), makers: new Map(), winsOf: new Map(), out: [], pending: [], saved: 0, unsaved: false };
+    // while the fonts load: the same frame with two empty cards, so nothing jumps when they arrive.
+    // From inside the game (a new run, another kind of font) the current screen simply stays until the next is ready.
+    if (!app.querySelector(".lf-grid, .lf-end")) {
+      const sk = el("div", "bt-grid lf-grid"); sk.setAttribute("aria-hidden", "true");
+      for (let j = 0; j < 2; j++) { const c = el("div", "bt-card lf-card lf-skel"), lab = el("div", "bt-lab"); lab.append(el("span", "", "\u00a0")); c.append(el("figure", "spec gspec"), lab); sk.append(c); }
+      app.replaceChildren(lfsBar(ctx, finalists ? "Which champion stays?" : "Which one stays?", finalists ? finalists.length - 1 : LFS_TAPS).bar, sk);
+    } else app.setAttribute("aria-busy", "true");
+    const [elo] = await Promise.all([R.loadElo(), loadLooks()]);
+    if (lfs !== run || !here("stand")) return;
+    run.elo = elo; run.snap = new Map(elo);   // ratings as they were before this run, for the "crowd" lines
+    let a, b;
+    if (finalists) {
+      const order = seededShuffle(finalists, String(Math.random()));
+      [a, b] = order; run.queue = order.slice(2); run.taps = order.length - 1; run.group = null; run.finalIds = order.map(f => f.id);
+    } else {
+      run.picked = LFS_GROUPS.includes(group) ? group : null;   // what the player chose; null = surprise me
+      run.group = run.picked || weighted(LFS_GROUPS, g => lfsPool(ctx, g).length); run.pool = lfsPool(ctx, run.group); run.taps = LFS_TAPS;
+      a = weighted(run.pool, f => 1 / (1 + (elo.get(f.id)?.matches_played || 0)));
+      lfsSee(run, a); b = lfsChallenger(run, a, 0);
+      if (!b) { app.removeAttribute("aria-busy"); app.replaceChildren(el("p", "empty", "There aren’t enough fonts for a run right now.")); return; }
+      const rated = run.pool.map(f => run.snap.get(f.id)).filter(x => x && x.matches_played >= 5).map(x => x.elo_rating).sort((x, y) => y - x);
+      if (rated.length >= 20) run.favLine = rated[Math.floor(rated.length / 5)];
+    }
+    lfsSee(run, a); lfsSee(run, b);
+    await R.imagesReady([a, b].map(f => ctx.shotUrl(f)));
+    if (lfs !== run || !here("stand")) return;
+    app.removeAttribute("aria-busy");
+    lfsArena(ctx, run, Math.random() < .5 ? [a, b] : [b, a]);
+  }
+
+  // what sits under the first pair until the first pick: how it works, the kind of font, and the player's champions
+  function lfsIntro(ctx, run) {
+    const { el, btn } = ctx, box = el("div", "lf-intro");
+    const how = el("p", "lf-how", "Keep the font you like. The other is named and replaced, and after ten picks one font is left standing: yours.");
+    how.append(el("span", "lf-keys", " Keys: ← or 1 for the left, → or 2 for the right."));
+    const chips = el("div", "lf-chips"); chips.setAttribute("role", "radiogroup"); chips.setAttribute("aria-label", "Kind of font");
+    for (const g of [null, ...LFS_GROUPS]) {
+      const c = el("button", "lf-chip", g || "Surprise me"); c.type = "button"; c.setAttribute("role", "radio"); c.setAttribute("aria-checked", String(g === run.picked));
+      c.onclick = () => { if (g === run.picked && g) return; store.set("fdx-lfs-group", g); lfsStart(ctx, g); }; chips.append(c);
+    }
+    box.append(how, chips);
+    const st = lfsStats(), byId = new Map(btPool(ctx).map(f => [f.id, f])), seen = new Set();
+    const mine = [...st.champs].reverse().filter(c => byId.has(c.id) && !seen.has(c.id) && seen.add(c.id));
+    if (mine.length) {
+      const sec = el("section", "lf-shelfwrap"), fin = lfsFinalists(ctx), hd = el("div", "lf-shelfhead"), t = el("h2", "lf-h", "Your champions");
+      hd.append(t);
+      if (fin.length >= LFS_FINAL) hd.append(btn("Champions’ final: your last " + LFS_FINAL + " meet →", false, () => lfsStart(ctx, null, fin)));
+      else hd.append(el("span", "mono gcount", `${LFS_FINAL - fin.length} more for a champions’ final`));
+      const shelf = el("div", "lf-shelf");
+      for (const c of mine.slice(0, 8)) {
+        const f = byId.get(c.id), card = el("div", "lf-mine"), fig = el("figure", "spec"), img = el("img");
+        img.src = ctx.shotUrl(f, false); img.alt = "Specimen of " + f.name; img.loading = "lazy"; img.decoding = "async"; fig.append(img);
+        const who = el("div", "lf-who"); who.append(fontLink(ctx, f), foundryLink(ctx, f));
+        if (st.champs.some(x => x.id === c.id && x.grand)) who.append(el("span", "tag ink", "Grand champion"));
+        card.append(fig, who); shelf.append(card);
+      }
+      sec.append(hd, shelf); box.append(sec);
+    }
+    return box;
+  }
+
+  function lfsArena(ctx, run, pair) {
+    const { app, el } = ctx, final = run.kind === "final";
+    const alive = () => lfs === run && here("stand");
+    const { bar, pips, count } = lfsBar(ctx, final ? "Which champion stays?" : "Which one stays?", run.taps);
+    const grid = el("div", "bt-grid lf-grid");
+    const cards = [0, 1].map(i => {
+      const c = el("button", "bt-card lf-card"); c.type = "button"; c.disabled = true; c.setAttribute("aria-keyshortcuts", i ? "ArrowRight 2" : "ArrowLeft 1");
+      const shot = el("div", "lf-shot"), fig = el("figure", "spec gspec"), img = el("img"), out = el("div", "lf-out");
+      fig.append(img); shot.append(fig, out);
+      const lab = el("div", "bt-lab"), role = el("span", "lf-role"); lab.append(role, el("span", "kbd", i ? "→ 2" : "← 1"));
+      c.append(shot, lab); c.onclick = () => vote(i); grid.append(c);
+      return { c, img, out, role };
+    });
+    const note = el("p", "lf-note"); note.setAttribute("role", "status");
+    const said = el("p", "lf-sr"); said.setAttribute("role", "status");   // for screen readers: who went out
+    const outWrap = el("section", "lf-outwrap"), outRows = el("div", "lf-rows"); outWrap.hidden = true;
+    outWrap.append(el("h2", "lf-h", "Knocked out"), outRows);
+    const intro = final ? null : lfsIntro(ctx, run);
+    app.replaceChildren(bar, grid, note, said, ...(intro ? [intro] : []), outWrap); toStage(bar);
+
+    let armed = false, cur = null, next = [null, null], armTimer = null, refocus = -1;
+    const paint = () => {
+      [...pips.children].forEach((p, k) => p.className = k < run.step ? "on" : k === run.step ? "now" : "");
+      const n = Math.min(run.step + 1, run.taps), where = `${final ? "Champions’ final" : run.group} · Pick ${n} of ${run.taps}`;
+      count.textContent = where; pips.setAttribute("aria-label", where);
+      cards.forEach((x, j) => {
+        const f = pair[j], stands = run.champ === f;
+        x.role.textContent = !run.champ ? "Font " + "AB"[j] : stands ? `Standing · ${run.wins} ${run.wins === 1 ? "win" : "wins"}` : run.step === run.taps - 1 ? "Last challenger" : "Challenger";
+        x.c.classList.toggle("stands", stands);
+        x.c.setAttribute("aria-label", !run.champ ? `Keep font ${"AB"[j]}` : stands ? "Keep the font that’s standing" : "Keep the challenger");
+      });
+    };
+    // a new pair is up: open its round on the server, get both possible challengers ready, then unlock the cards
+    async function deal() {
+      const shownAt = performance.now(), me = cur = {};
+      paint();
+      // sent as [standing, challenger]; the very first pair has no standing font yet
+      const ids = run.champ ? [run.champ.id, pair[pair[0] === run.champ ? 1 : 0].id] : pair.map(f => f.id);
+      if (run.step < run.taps - 1) { next = pair.map(f => lfsChallenger(run, f, run.step + 1)); R.imagesReady(next.filter(Boolean).map(f => ctx.shotUrl(f))); } else next = [null, null];
+      let r = await lfsOpen(ids);
+      for (let tries = 0; r.error?.code === "P0429" && tries < 3 && alive(); tries++) {   // too many rounds in a minute: take a breath
+        note.textContent = "That’s faster than anyone can look at type. Carrying on in a few seconds…";
+        await new Promise(res => setTimeout(res, 6000)); if (!alive() || cur !== me) return;
+        r = await lfsOpen(ids);
+      }
+      if (!alive() || cur !== me) return;
+      me.round = r.id;
+      if (!r.id) run.unsaved = true;
+      note.textContent = run.unsaved ? "Votes aren’t saving right now. You can keep playing; picks that didn’t save are left out of the rankings." : "";
+      const wait = Math.max(R.MIN_MS + 50, LFS_HOLD - LFS_REVEAL - (performance.now() - shownAt));
+      armTimer = setTimeout(() => {
+        if (!alive() || cur !== me) return;
+        armed = true; cards.forEach(x => x.c.disabled = false);
+        // a card that was focused when it locked gets its focus back, so Tab + Enter players keep their place
+        if (refocus >= 0 && (!document.activeElement || document.activeElement === document.body)) cards[refocus].c.focus({ preventScroll: true });
+      }, wait);
+    }
+    function vote(i) {
+      if (!armed || !alive()) return; armed = false;
+      const win = pair[i], lose = pair[1 - i], mine = cur;
+      refocus = cards.findIndex(x => x.c === document.activeElement);
+      cards.forEach(x => x.c.disabled = true);
+      if (run.step === 0) { track("lfs_run_start", { lfs_kind: run.kind, lfs_group: run.group || "final" }); intro?.remove(); }
+      run.winsOf.set(win.id, (run.winsOf.get(win.id) || 0) + 1);
+      const first = !run.champ, dethroned = !first && run.champ !== win;
+      if (run.champ === win) run.wins++; else { run.champ = win; run.wins = 1; }
+      run.step++;
+      const sl = run.snap.get(lose.id);   // a crowd favourite went out: rated in the top fifth of its kind before this run
+      run.out.push({ f: lose, round: run.step, fav: !!(run.favLine && sl && sl.matches_played >= 5 && sl.elo_rating >= run.favLine), wins: run.winsOf.get(lose.id) || 0 });
+      const recent = store.get("fdx-bt-recent", []); recent.push(pairKey(win.id, lose.id)); store.set("fdx-bt-recent", recent.slice(-300));
+      if (mine.round) run.pending.push(R.submitRound(mine.round, win.id).then(res => { if (res?.counted) run.saved++; else run.unsaved = true; }));
+      // the knocked-out font is named: on its card for a moment, and in the list below for good
+      const maker = ctx.MAKER.get(lose.foundryId) || "";
+      cards[i].c.classList.add("win"); cards[1 - i].c.classList.remove("win", "enter"); cards[1 - i].c.classList.add("lose");
+      cards[1 - i].out.append(el("span", "lf-outlab", dethroned ? "Dethroned" : "Out"), el("b", "", lose.name), el("span", "fby", maker));
+      said.textContent = `${lose.name}${maker ? " by " + maker : ""} is out.`;
+      outWrap.hidden = false; outRows.prepend(lfsRow(ctx, run.out[run.out.length - 1], true));
+      paint(); cards[1 - i].role.textContent = "Out";
+      if (dethroned) cards[i].role.textContent = "New font standing";
+      const nx = next[i];
+      setTimeout(async () => {
+        if (!alive()) return;
+        if (run.step >= run.taps || !nx) return lfsEnd(ctx, run, cards[i].img.getBoundingClientRect());
+        lfsSee(run, nx); pair[1 - i] = nx;
+        // the challenger's picture is put in place while the card still shows the name, then wiped in
+        const x = cards[1 - i]; x.img.src = ctx.shotUrl(nx); x.img.alt = "An unnamed font";
+        try { await x.img.decode(); } catch (e) {}
+        if (!alive()) return;
+        x.out.replaceChildren(); x.c.classList.remove("lose"); cards[i].c.classList.remove("win");
+        void x.c.offsetWidth; x.c.classList.add("enter");
+        deal();
+      }, LFS_REVEAL);
+    }
+    onKeys(e => {
+      if (e.repeat) return;   // a held key doesn't vote
+      if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); vote(0); }
+      else if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); vote(1); }
+    });
+    window.addEventListener("hashchange", () => clearTimeout(armTimer), { once: true });
+    pair.forEach((f, j) => { cards[j].img.src = ctx.shotUrl(f); cards[j].img.alt = "An unnamed font"; });
+    deal();
+  }
+  // one line of the run's story: a small specimen, the font, and how it went
+  function lfsRow(ctx, o, fresh) {
+    const { el } = ctx, row = el("div", "lf-row" + (fresh ? " fresh" : "")), fig = el("figure", "spec"), img = el("img");
+    img.src = ctx.shotUrl(o.f, false); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; fig.append(img);
+    const who = el("div", "lf-who"), name = fontLink(ctx, o.f); name.target = "_blank"; name.rel = "noopener";   // a new tab, so the run isn't lost
+    who.append(name, foundryLink(ctx, o.f));
+    const meta = el("div", "lf-meta"); meta.append(el("span", "mono", o.wins ? `Out in pick ${o.round}, after ${o.wins} ${o.wins === 1 ? "win" : "wins"}` : `Out in pick ${o.round}`));
+    if (o.fav) { const u = el("span", "tag ink", "Crowd favourite"); u.title = "Before this run, the crowd rated this font in the top fifth of its kind"; meta.append(u); }
+    row.append(fig, who, meta); return row;
+  }
+
+  // The end of a run answers the question the bar has been asking. The font that stayed grows out of its card to take
+  // the whole stage (the game's one big move); its name, the facts and the next steps follow underneath.
+  async function lfsEnd(ctx, run, from) {
+    const { app, el, btn } = ctx, f = run.champ, final = run.kind === "final", group = groupOf(f);
+    const maker = ctx.MAKER.get(f.foundryId) || "", beat = run.winsOf.get(f.id) || run.wins;
+    // the shelf: the champion joins it; after a final its champions don't meet again and the winner is the grand champion
+    const st = lfsStats();
+    if (final) { st.champs.forEach(c => { if (run.finalIds.includes(c.id)) c.final = true; }); st.champs.push({ id: f.id, at: Date.now(), g: group, wins: run.wins, final: true, grand: true }); }
+    else { st.runs++; st.champs.push({ id: f.id, at: Date.now(), g: group, wins: run.wins }); }
+    st.votes += run.step; st.champs = st.champs.slice(-60); store.set("fdx-lfs", st);
+
+    const { bar, pips, count } = lfsBar(ctx, "This one stays.", run.taps);
+    [...pips.children].forEach(p => p.className = "on");
+    count.textContent = `${final ? "Champions’ final" : run.group} · ${run.step} ${run.step === 1 ? "pick" : "picks"}`; pips.setAttribute("aria-label", count.textContent);
+    const end = el("div", "lf-end");
+    const fig = el("figure", "spec gspec lf-champ"), img = el("img"); img.src = ctx.shotUrl(f); img.alt = "Specimen of " + f.name; fig.append(img);
+    const id = el("div", "lf-id"), name = fontLink(ctx, f); name.classList.add("lf-name");
+    const tags = el("div", "jtags"); tags.append(el("span", "", f.category));
+    const pr = ctx.fmtPrice?.(f.price); if (pr) tags.append(el("span", "", pr));
+    id.append(name, foundryLink(ctx, f), tags);
+    // one sentence on how it won, one on what the crowd thought before this run (the player's own picks are left out on purpose)
+    const won = final ? `Your grand champion: the last of ${run.finalIds.length} champions standing.` : beat === run.step ? `Your last font standing. It never lost: ${beat} picks, ${beat} wins.`
+      : `Your last font standing. It won its last ${run.wins === 1 ? "duel" : run.wins + " duels"}.`;
+    const s = run.snap.get(f.id), n = s?.matches_played || 0;
+    const rated = (final ? btPool(ctx) : run.pool).map(x => run.snap.get(x.id)).filter(x => x && x.matches_played >= 10);
+    let crowd;
+    if (n >= 10 && rated.length >= 20) {
+      const pct = Math.max(1, Math.round(100 * rated.filter(x => x.elo_rating > s.elo_rating).length / rated.length));
+      crowd = pct <= 50 ? `Before this run, the crowd had it in the top ${pct}% of ${final ? "all fonts" : group + " fonts"}.` : "The crowd isn’t sold on it yet. You may be onto something.";
+    } else crowd = n ? `Only ${n} ${n === 1 ? "vote" : "votes"} had been cast on it before you, so your picks moved it more than most.` : "Nobody had judged it before you: your picks are its first rating.";
+    const say = el("p", "lf-say", won + " " + crowd);
+    const open = el("a", "btn", "Open it on Found rizz ↗"); open.href = "./#fonts?font=" + encodeURIComponent(f.id);
+    const share = btn("Share", false, async () => {
+      const url = location.origin + location.pathname + "#stand", text = `My last font standing: ${f.name}${maker ? " by " + maker : ""}. It beat ${beat} ${beat === 1 ? "font" : "fonts"}, blind. What’s yours?`;
+      try { if (navigator.share && matchMedia("(hover:none)").matches) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(text + " " + url); ctx.toast("Copied. Paste it anywhere."); } }
+      catch (e) { if (e?.name !== "AbortError") ctx.toast("Couldn’t share from this browser."); }
+    });
+    const again = el("div", "row gnext"); again.append(btn("New run →", true, () => lfsStart(ctx, store.get("fdx-lfs-group", null))));
+    const acts = el("div", "lf-btns"); acts.append(again, open, share);
+    if (ctx.heartBtn) { const h = ctx.heartBtn(f.id, f.name); h.classList.add("lf-heart"); h.title = "Like " + f.name; acts.append(h); }
+    // one quiet line of bookkeeping: were the votes counted, and how far the next champions' final is
+    const fin = lfsFinalists(ctx), foot = el("div", "lf-foot"), saved = el("span", "mono gcount", "Saving your votes…");
+    foot.append(saved);
+    if (fin.length >= LFS_FINAL) { const b = el("button", "link", "Champions’ final: your last " + LFS_FINAL + " meet →"); b.type = "button"; b.onclick = () => lfsStart(ctx, null, fin); foot.append(b); }
+    else foot.append(el("span", "mono gcount", `${LFS_FINAL - fin.length} more ${LFS_FINAL - fin.length === 1 ? "champion" : "champions"} for a champions’ final`));
+    const rest = el("div", "lf-rest"); rest.append(id, say, acts, foot);
+    end.append(fig, rest);
+    const recap = el("section", "lf-outwrap"), rows = el("div", "lf-rows");
+    rows.append(...[...run.out].reverse().map(o => lfsRow(ctx, o)));
+    recap.append(el("h2", "lf-h", "Knocked out"), rows);
+    app.replaceChildren(bar, end, recap); toStage(bar);
+    // the specimen starts where its card was and grows into place
+    const to = fig.getBoundingClientRect();
+    if (from?.width && to.width && !matchMedia("(prefers-reduced-motion:reduce)").matches && fig.animate) {
+      fig.animate([{ transformOrigin: "0 0", transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 560, easing: EASE });
+      rest.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 620, easing: "ease-out" });
+      recap.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 760, easing: "ease-out" });
+    }
+    again.querySelector(".btn").focus({ preventScroll: true });
+    onKeys(e => { if (!e.repeat && e.key === "Enter" && e.target === document.body) { e.preventDefault(); lfsStart(ctx, store.get("fdx-lfs-group", null)); } });
+    await Promise.all(run.pending);
+    saved.textContent = run.saved === run.step ? `All ${run.step} votes counted` : run.saved ? `${run.saved} of ${run.step} votes counted` : "These votes didn’t save";
+    track("lfs_run_end", { lfs_kind: run.kind, lfs_group: run.group || "final", lfs_votes: run.saved });
+  }
+
+  return { stand: standLobby, blind: blindLobby, pair: pairLobby };
 })();

@@ -11,7 +11,7 @@ const out = path.join(ROOT, "_site");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "data"), { recursive: true });
 // every page and its shared files: index (the index), play (games), admin (owner-only font fixes),
-// rating.js (votes and Elo), games.js/.css (Blind Taste Test, Pair or Dare)
+// rating.js (votes and Elo), games.js/.css (Last Font Standing, Blind Taste Test, Pair or Dare)
 for (const f of fs.readdirSync(path.join(ROOT, "site"))) if (/\.(html|js|css)$/.test(f)) fs.copyFileSync(path.join(ROOT, "site", f), path.join(out, f));
 // browsers and GitHub Pages keep .js/.css for a while, so a page could run yesterday's game code after a deploy:
 // each page asks for its own scripts and styles with a fingerprint of their contents (games.js?v=1a2b3c4d)

@@ -16,7 +16,7 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Font games: tier lists, blind tests and pairings | Foundrizz</title>
-<meta name="description" content="Play font games with real typefaces from independent foundries: rank fonts in a Tier List, cast them in Casting Call, pick blind in Blind Taste Test and match headline and body fonts in Pair or Dare. Every vote feeds the Foundrizz rankings.">
+<meta name="description" content="Play font games with real typefaces from independent foundries: find your font in ten blind picks in Last Font Standing, rank fonts in a Tier List, cast them in Casting Call, pick blind in Blind Taste Test and match headline and body fonts in Pair or Dare. Every vote feeds the Foundrizz rankings.">
 <link rel="canonical" href="https://foundrizz.com/play.html">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2" media="(prefers-color-scheme: light)">
@@ -27,11 +27,11 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 <meta property="og:site_name" content="Foundrizz">
 <meta property="og:url" content="https://foundrizz.com/play.html">
 <meta property="og:title" content="Font games | Foundrizz">
-<meta property="og:description" content="Tier List, Casting Call, Blind Taste Test and Pair or Dare: font games whose votes rank real typefaces.">
+<meta property="og:description" content="Last Font Standing, Tier List, Casting Call, Blind Taste Test and Pair or Dare: font games whose votes rank real typefaces.">
 <meta property="og:image" content="https://foundrizz.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://foundrizz.com/play.html","url":"https://foundrizz.com/play.html","name":"Font games","description":"Font games with real typefaces from independent foundries: Tier List, Casting Call, Blind Taste Test and Pair or Dare.","isPartOf":{"@type":"WebSite","@id":"https://foundrizz.com/#website","name":"Foundrizz","url":"https://foundrizz.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://foundrizz.com/play.html","url":"https://foundrizz.com/play.html","name":"Font games","description":"Font games with real typefaces from independent foundries: Last Font Standing, Tier List, Casting Call, Blind Taste Test and Pair or Dare.","isPartOf":{"@type":"WebSite","@id":"https://foundrizz.com/#website","name":"Foundrizz","url":"https://foundrizz.com/"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,9 +246,10 @@ main{padding:24px 0 80px}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./">Found rizz</a>
-    <nav class="sitenav" aria-label="Sections"><a href="./#fonts">Fonts</a><a href="./#foundries">Foundries</a><a href="./#libraries">Libraries</a><a href="play.html#tiers" aria-current="page">Play</a></nav>
+    <nav class="sitenav" aria-label="Sections"><a href="./#fonts">Fonts</a><a href="./#foundries">Foundries</a><a href="./#libraries">Libraries</a><a href="play.html" aria-current="page">Play</a></nav>
   </header>
   <nav class="games" aria-label="Games">
+    <a href="#stand" data-g="stand">Last Font Standing</a>
     <a href="#tiers" data-g="tiers">Tier List</a>
     <a href="#casting" data-g="casting">Casting Call</a>
     <a href="#blind" data-g="blind">Blind Taste Test</a>
@@ -693,11 +694,11 @@ main{padding:24px 0 80px}
 
   /* =================== routing =================== */
   function route() {
-    const g = (location.hash || "#tiers").slice(1);
+    const g = (location.hash || "#stand").slice(1);   // the quickest game is the way in
     document.querySelectorAll(".games a").forEach(a => a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     if (!FONTS.length) return;
     if (g === "casting") ccLobby();
-    else if (window.RizzGames && RizzGames[g]) RizzGames[g]({ app, el, btn, toast, shotUrl: (f, full = true) => shot(f, full), MAKER, FOUNDRY, LIBS, FONTS, ALL: ALL_FONTS });
+    else if (window.RizzGames && RizzGames[g]) RizzGames[g]({ app, el, btn, toast, heartBtn, fmtPrice, shotUrl: (f, full = true) => shot(f, full), MAKER, FOUNDRY, LIBS, FONTS, ALL: ALL_FONTS });
     else { tl ? tlBoard() : tlLobby(); }
     window.scrollTo({ top: 0 });
   }

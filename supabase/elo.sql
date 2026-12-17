@@ -1,16 +1,18 @@
--- Found rizz head-to-head games: Blind Taste Test and Pair or Dare (site/games.js).
+-- Found rizz head-to-head games: Last Font Standing, Blind Taste Test and Pair or Dare (site/games.js).
 -- Run once in Supabase → SQL Editor → New query → Run. Safe to run again.
 --
 -- How a vote works:
 --   1. When a round appears, the page calls start_round(). The server notes the time and the fonts shown.
 --   2. The answer goes to submit_round().
---      Blind Taste Test becomes a pairwise win (A beats B) that moves each font's Elo.
+--      Blind Taste Test and Last Font Standing become a pairwise win (A beats B) that moves each font's Elo.
+--      (Last Font Standing sends its rounds as [the font that's standing, the challenger].)
 --      Pair or Dare only records which body font paired best with the headline (font_pairings); it doesn't touch Elo.
 -- Anti-gaming, all checked on the server:
 --   - answers sent less than 600 ms after a round started are ignored;
 --   - a round can be answered once, and only with the fonts it showed;
 --   - at most 40 rounds a minute per browser and 120 per network address (stored hashed);
---   - the same pair judged again by the same browser within 24 hours counts a quarter.
+--   - the same pair judged again by the same browser within 24 hours counts a quarter;
+--   - after 10 wins for one font from one browser in 24 hours, that browser's further wins for it count a quarter.
 -- Visitors can only call the functions and read the public views; the tables are locked.
 
 -- ---------- tables ----------
@@ -33,7 +35,7 @@ create table if not exists public.game_rounds (
   outcome     text                              -- 'counted', 'too_fast' or 'expired'
 );
 alter table public.game_rounds drop constraint if exists game_rounds_game_type_check;
-alter table public.game_rounds add constraint game_rounds_game_type_check check (game_type in ('blind', 'pair'));
+alter table public.game_rounds add constraint game_rounds_game_type_check check (game_type in ('blind', 'pair', 'stand'));
 create index if not exists game_rounds_session_idx on public.game_rounds (session_id, shown_at desc);
 create index if not exists game_rounds_ip_idx      on public.game_rounds (ip_hash, shown_at desc);
 
@@ -96,6 +98,10 @@ begin
   if exists (select 1 from font_votes where session_id = p_session and pair_key = k and created_at > now() - interval '24 hours') then
     w := w * 0.25;
   end if;
+  -- one browser can't carry one font far: a full Last Font Standing run is 10 wins at most
+  if (select count(*) from font_votes where session_id = p_session and winner_font_id = p_winner and created_at > now() - interval '24 hours') >= 10 then
+    w := w * 0.25;
+  end if;
   -- what earlier voters said about this exact pair (before this vote)
   select count(*), count(*) filter (where winner_font_id = p_winner) into prior, agreed from font_votes where pair_key = k;
 
@@ -138,10 +144,10 @@ $$;
 revoke all on function public._take_round(uuid, uuid, interval) from public, anon, authenticated;
 
 -- ---------- public API ----------
--- p_fonts: blind = the 2 fonts; pair = [headline, body, body, body]
+-- p_fonts: blind = the 2 fonts; stand = [standing font, challenger]; pair = [headline, body, body, body]
 create or replace function public.start_round(p_session uuid, p_game text, p_fonts text[])
 returns uuid language plpgsql security definer set search_path = public as $$
-declare n int := case p_game when 'blind' then 2 when 'pair' then 4 end; ip text := public._ip_hash(); v_id uuid;
+declare n int := case p_game when 'blind' then 2 when 'stand' then 2 when 'pair' then 4 end; ip text := public._ip_hash(); v_id uuid;
 begin
   if n is null then raise exception 'unknown game'; end if;
   if p_session is null then raise exception 'missing session'; end if;
@@ -157,7 +163,7 @@ begin
 end;
 $$;
 
--- Blind Taste Test: p_pick = the winner. Pair or Dare: p_pick = the winning body font.
+-- Blind Taste Test and Last Font Standing: p_pick = the winner. Pair or Dare: p_pick = the winning body font.
 -- Returns { counted, ... }: blind adds the match (Elo change, and how earlier voters judged this pair);
 -- pair adds the crowd split for this headline over the 3 bodies (counting this vote).
 create or replace function public.submit_round(p_session uuid, p_round uuid, p_pick text)
@@ -170,8 +176,8 @@ begin
   r := public._take_round(p_session, p_round, interval '600 milliseconds');
   if r.outcome <> 'counted' then return jsonb_build_object('counted', false, 'reason', r.outcome); end if;
 
-  if r.game_type = 'blind' then
-    m := public._play_match(r.id, p_session, 'blind', p_pick, (select x from unnest(r.fonts) x where x <> p_pick), 1);
+  if r.game_type in ('blind', 'stand') then
+    m := public._play_match(r.id, p_session, r.game_type, p_pick, (select x from unnest(r.fonts) x where x <> p_pick), 1);
     return jsonb_build_object('counted', true, 'match', m);
   end if;
 
