@@ -2,6 +2,7 @@
 // The SQL side is supabase/elo.sql.
 //
 //   Rizz.startRound(game, fontIds)                     → round id, or null when votes can't be saved
+//   Rizz.openRound(game, fontIds)                      → { id, error }: the same, and why it failed ({ status, code, message })
 //   Rizz.submitRound(roundId, pickId)                  → server answer ({ counted, match | pairings }) or null
 //   Rizz.loadElo()                                     → Map font id → { elo_rating, matches_played } (cached)
 //   Rizz.loadPairings()                                → rows of { headline_font_id, body_font_id, shown, votes }
@@ -34,6 +35,9 @@ window.Rizz = (() => {
 
   /* ---------- voting ---------- */
   const startRound = (game, fontIds) => safe(rpc("start_round", { p_session: sessionId, p_game: game, p_fonts: fontIds }));
+  // the same call, saying why it failed: message "unknown game", code "P0429" (too many rounds), or status 0 (no connection)
+  const openRound = (game, fontIds) => rpc("start_round", { p_session: sessionId, p_game: game, p_fonts: fontIds })
+    .then(id => ({ id, error: null }), e => ({ id: null, error: { status: e.status || 0, code: e.detail?.code || "", message: e.detail?.message || "" } }));
   async function submitRound(roundId, pick) {
     if (!roundId) return null;
     const res = await safe(rpc("submit_round", { p_session: sessionId, p_round: roundId, p_pick: pick }));
@@ -93,5 +97,5 @@ window.Rizz = (() => {
     return Promise.race([Promise.all(urls.map(one)), timeout(6000, [])]);
   }
 
-  return { API, MIN_MS, sessionId, startRound, submitRound, loadElo, loadPairings, nearest, liveFont, fontsReady, imagesReady };
+  return { API, MIN_MS, sessionId, startRound, openRound, submitRound, loadElo, loadPairings, nearest, liveFont, fontsReady, imagesReady };
 })();

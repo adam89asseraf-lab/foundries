@@ -1,4 +1,4 @@
-/* Blind Taste Test and Pair or Dare (site/games.js). Uses play.html's tokens. */
+/* Last Font Standing, Blind Taste Test and Pair or Dare (site/games.js). Uses play.html's tokens. */
 .ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:24px}
 .ghead h1{font:700 64px/1.1 var(--stat);margin:0}
 .ghead p:not(.eyebrow){font:400 18px/1.3 var(--body);color:var(--muted);margin:6px 0 0;max-width:600px}
@@ -49,6 +49,82 @@ a.fby:hover{color:var(--ink)}
 .pd-after{margin-top:20px}
 .pd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}
 .pd-head a.fname{display:inline}
+
+/* ---------- Last Font Standing ---------- */
+/* one bar on every screen of the game: the question (or its answer) on the left, progress on the right */
+.gbar h1{font:700 clamp(24px,3.2vw,40px)/1.15 var(--stat);margin:0;text-wrap:balance}
+.lf-prog{display:flex;align-items:center;gap:12px;padding-bottom:7px}
+.lf-pips{display:flex;gap:4px}
+.lf-pips i{width:14px;height:14px;border:1px solid var(--line);transition:background-color .2s,border-color .2s}
+.lf-pips i.on{background:var(--ink);border-color:var(--ink)}
+.lf-pips i.now{border-color:var(--ink)}
+.lf-skel{cursor:default}
+.lf-shot{position:relative}
+/* A knocked-out font: its specimen is wiped off the sheet and its name is left underneath. The challenger is wiped
+   in the same direction, as if the next sheet were pulled across. */
+.lf-out{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:12px;opacity:0;pointer-events:none}
+.lf-out b{font:700 clamp(20px,2.6vw,32px)/1.1 var(--stat);color:#121214;text-wrap:balance}
+.lf-outlab,.lf-out .fby{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#6b6b72}
+.lf-card.lose .gspec{opacity:1}
+.lf-card .gspec img{clip-path:inset(0)}
+.lf-card.lose .gspec img{clip-path:inset(0 0 0 100%);transition:clip-path .26s cubic-bezier(.5,0,.75,0)}
+.lf-card.lose .lf-out{opacity:1;transition:opacity .2s .14s}
+.lf-card.enter .gspec img{animation:lf-wipe .44s cubic-bezier(.16,1,.3,1)}
+@keyframes lf-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.lf-card.stands{border-color:var(--ink)}
+.lf-card.stands .lf-role{color:var(--ink)}
+.lf-note{min-height:20px;color:var(--muted);font-size:14px;margin:10px 0 0}
+.lf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* small headings for the lists under the stage */
+.lf-h{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+/* before the first pick: how it works, the kind of font, the player's champions */
+.lf-intro{display:grid;gap:16px;margin-top:6px}
+.lf-how{font:400 18px/1.4 var(--body);color:var(--muted);margin:0;max-width:64ch;text-wrap:pretty}
+.lf-chips{display:flex;flex-wrap:wrap}
+.lf-chip{all:unset;box-sizing:border-box;cursor:pointer;height:40px;padding:0 16px;display:inline-flex;align-items:center;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);margin-left:-1px;color:var(--muted);white-space:nowrap}
+.lf-chip:first-child{margin-left:0}
+.lf-chip:hover{color:var(--ink)}
+.lf-chip[aria-checked="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);position:relative}
+.lf-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;position:relative}
+.lf-shelfwrap{margin-top:32px}
+.lf-shelfhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:46px;margin-bottom:8px}
+.lf-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.lf-mine{display:grid;gap:8px;align-content:start}
+.lf-who{display:grid;gap:2px;justify-items:start;min-width:0}
+.lf-who .tag{margin-top:4px}
+/* the lists of knocked-out fonts */
+.lf-outwrap{margin-top:16px}
+.lf-rows{display:grid;margin-top:4px}
+.lf-row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lf-row:last-child{border-bottom:0}
+.lf-row .spec{width:120px;height:48px;aspect-ratio:auto;border-radius:4px}
+.lf-row .fname,.lf-mine .fname{margin-top:0}
+.lf-row.fresh{animation:lf-row .3s cubic-bezier(.16,1,.3,1)}
+@keyframes lf-row{from{opacity:0}to{opacity:1}}
+.lf-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 10px;color:var(--muted);text-align:right}
+/* the end of a run: the font that stayed takes the stage; its name, the facts and the next steps sit close under it */
+.lf-end{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:20px 40px;align-items:start}
+.lf-rest{display:grid;gap:20px}
+.lf-id{display:grid;gap:6px;justify-items:start}
+a.lf-name{font:700 clamp(30px,3.4vw,48px)/1.05 var(--stat);text-wrap:balance;overflow-wrap:anywhere}
+.lf-id .jtags{margin-top:8px}
+.lf-say{font:400 18px/1.4 var(--body);margin:0;max-width:64ch;text-wrap:pretty}
+.lf-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.lf-btns .lf-heart{height:46px;padding:0 8px}
+.lf-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
+.lf-end + .lf-outwrap{margin-top:40px}
+@media (max-width:900px){.lf-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.lf-end{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .lf-prog{padding-bottom:0;margin-top:8px}
+  .lf-how{font-size:16px}
+  .lf-chip{flex:1 1 30%;justify-content:center;height:44px;margin-top:-1px}
+  .lf-row{grid-template-columns:84px minmax(0,1fr);gap:4px 10px}.lf-row .spec{width:84px;height:34px}
+  .lf-meta{grid-column:2;justify-content:flex-start;text-align:left}
+  .lf-end{gap:16px}.lf-rest{gap:16px}
+  .lf-outwrap:last-child{padding-bottom:84px}
+}
+@media (hover:none),(max-width:700px){.lf-card .kbd,.lf-keys{display:none}}
+@media (prefers-reduced-motion:reduce){.lf-card.enter .gspec img,.lf-row.fresh{animation:none}.lf-card.lose .gspec img,.lf-card.lose .lf-out,.lf-pips i{transition:none}}
 
 @media (max-width:900px){.pd-grid{grid-template-columns:1fr}}
 @media (max-width:700px){
