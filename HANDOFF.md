@@ -246,6 +246,7 @@ Everything below is on `main` and live unless marked otherwise.
 - **`ANTHROPIC_API_KEY`:** add it under GitHub Settings → Secrets → Actions to turn on the personality sliders and auto-categorise new fonts.
 - **205TF:** 8 of its 62 font pages return HTTP 404 to the crawler, including Album, Garaje and Zénith.
 - **Unpriced foundries** (no `price:` in the YAML): Weltkern, Nouvelle Noire, Bad Type Club, CoType, Lift, General Type, Edito, Formerly Known, Studio Feixen, Sociotype, Zetafonts, OH no, SilverStag, Superior, Studio Few, a.Foundry, Power, Dirtyline and the Gumroad sellers.
+  - 2026-12-16: priced Peregrin, Typotheque, Pangram Pangram, Superior, Good Type, Optimo, OH no, Ezer, Fontef, Suitcase and most of 205TF from their buy pages (evidence in the PR). Still unpriced on purpose: Future Fonts (per-font, rising prices), Font of the Month Club (subscription), Gumroad family-only sellers, 205TF pack-only families.
   - Weltkern only shows prices after a company-size form. Don't submit forms on foundry sites.
 - **72 fonts without a category:** mostly fonts with no screenshot yet.
 - **Figma:** the masthead on the Figma screens still says "Found it!" while the site says "Found rizz". The Font card component has the foundry name underlined, but the screens and the site don't.
