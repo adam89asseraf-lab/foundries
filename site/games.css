@@ -53,7 +53,7 @@ a.fby:hover{color:var(--ink)}
 /* ---------- Last Font Standing ---------- */
 /* one bar on every screen of the game: the question (or its answer) on the left, progress on the right */
 .gbar h1{font:700 clamp(24px,3.2vw,40px)/1.15 var(--stat);margin:0;text-wrap:balance}
-.lf-brief{color:var(--accent)}
+.lf-brief{display:block;color:var(--accent)}
 .lf-for{color:var(--muted)}
 .lf-prog{display:flex;align-items:center;gap:12px;padding-bottom:7px}
 .lf-pips{display:flex;gap:4px}
@@ -145,7 +145,6 @@ a.lf-name{font:700 clamp(30px,3.4vw,48px)/1.05 var(--stat);text-wrap:balance;ove
 @media (max-width:900px){.lf-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.lf-end{grid-template-columns:1fr}}
 @media (max-width:700px){
   .lf-prog{padding-bottom:0;margin-top:8px}
-  .lf-brief{display:block}
   .lf-how{font-size:16px}
   .lf-chip{flex:1 1 30%;justify-content:center;height:44px;margin-top:-1px}
   .lf-row{grid-template-columns:84px minmax(0,1fr);gap:4px 10px}.lf-row .spec{width:84px;height:34px}

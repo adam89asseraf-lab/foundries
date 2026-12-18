@@ -299,25 +299,36 @@ window.RizzGames = (() => {
   //   - Game type "stand"; a database that doesn't know it yet (supabase/elo.sql not run again) files the votes as "blind".
   //   - The server allows 40 rounds a minute per browser: LFS_HOLD keeps two pairs at least 1.55 s apart.
   //   - "Champions' final": every 4 champions a player collects can meet in a 3-pick play-off (winners against winners).
-  //   - Every run has a brief ("Pick one for a festival poster"): a job the fonts are judged for, so a pick is a
-  //     decision and not only a taste. Briefs suit their kind of font and something a headline and a paragraph can
-  //     show; a player gets each of a kind's briefs once before any comes back. The votes still feed the one rating:
+  //   - Every run has a brief ("Pick one for a craft beer brewed by rebellious accountants"): a job the fonts are judged for, so a
+  //     pick is a decision and not only a taste. A brief has a twist, two pulls at once like a real client's, suits its
+  //     kind of font, and asks for something a headline and a paragraph can show. It is reused in sentences ("Your pick
+  //     for …", "My pick for …: Name"), so no colons or brackets in it. The wording is the site owner's (Dec 2026); a player gets each of a kind's briefs once before any comes back. The votes still feed the one rating:
   //     across many runs a font's rating is how it does over the jobs its kind is used for.
   const LFS_TAPS = 10, LFS_CLIMB = 5, LFS_REVEAL = 900, LFS_HOLD = 1550, LFS_FINAL = 4;
   const LFS_GROUPS = ["Sans", "Serif", "Display", "Mono", "Script"];
   const groupOf = f => f.category === "Slab" ? "Serif" : f.category;   // 61 slabs are too few for a run of their own
   // the ids are stable (they go to analytics and into the player's saved champions); the wording can change freely
   const LFS_BRIEFS = {
-    Sans: [["sans-banking-app", "a banking app"], ["sans-museum", "a museum’s identity"], ["sans-fashion-label", "a fashion label"],
-      ["sans-architecture-studio", "an architecture studio"], ["sans-sportswear", "a sportswear brand"], ["sans-news-app", "a news app"]],
-    Serif: [["serif-novel", "a novel"], ["serif-law-firm", "a law firm"], ["serif-magazine-cover", "a magazine cover"],
-      ["serif-wine-label", "a wine label"], ["serif-cookbook", "a cookbook"], ["serif-boutique-hotel", "a boutique hotel"]],
-    Display: [["display-festival-poster", "a festival poster"], ["display-streetwear-drop", "a streetwear drop"], ["display-burger-menu", "a burger menu"],
-      ["display-album-cover", "an album cover"], ["display-film-title", "a film title"], ["display-beer-can", "a craft beer can"]],
-    Mono: [["mono-developer-tool", "a developer tool"], ["mono-designer-portfolio", "a designer’s portfolio"], ["mono-art-gallery", "an art gallery"],
-      ["mono-synth-maker", "a synth maker"], ["mono-coffee-roaster", "a coffee roaster"]],
-    Script: [["script-wedding-invitation", "a wedding invitation"], ["script-bakery", "a bakery"], ["script-florist", "a florist"],
-      ["script-chocolate-box", "a chocolate box"], ["script-greeting-card", "a greeting card"]],
+    Sans: [["sans-banking-app", "a bank that insists it’s a lifestyle brand"], ["sans-startup", "a startup pivoting to AI by Tuesday"],
+      ["sans-museum", "a museum of terrible ideas taken seriously"], ["sans-gym", "a gym that apologizes for making you sweat"],
+      ["sans-news-app", "a news app that gently hides the apocalypse"], ["sans-dating-app", "a dating app where nobody messages first"],
+      ["sans-crypto-wallet", "a crypto wallet your grandmother actually trusts"], ["sans-dentist", "a dentist’s office pretending to be a spa"]],
+    Serif: [["serif-novel", "a novel you’ll pretend isn’t making you cry"], ["serif-law-firm", "a law firm whose letters ruin your week"],
+      ["serif-magazine-cover", "a print magazine that mocks the internet"], ["serif-wine-label", "a wine priced strictly by its label"],
+      ["serif-cookbook", "a cookbook written by an unimpressed grandmother"], ["serif-boutique-hotel", "a hotel that doesn’t want to be found"],
+      ["serif-old-bank", "a 200-year-old bank discovering dark mode"], ["serif-university", "an Ivy League school trying to seem chill"]],
+    Display: [["display-festival-poster", "a festival your insurance definitely won’t cover"], ["display-burger-menu", "a burger that requires a structural engineer"],
+      ["display-album-cover", "a band’s pretentious, unplayable second album"], ["display-film-title", "a horror film about an all-hands meeting"],
+      ["display-streetwear-drop", "a sneaker that sold out in two milliseconds"], ["display-beer-can", "a craft beer brewed by rebellious accountants"],
+      ["display-hot-sauce", "a hot sauce that comes with a waiver"], ["display-quiet-poster", "a whispered poster for a screaming band"]],
+    Mono: [["mono-developer-tool", "a developer tool that blames your code"], ["mono-designer-portfolio", "a portfolio with three projects and zero context"],
+      ["mono-art-gallery", "a gallery where the fire exit looks intentional"], ["mono-synth-maker", "a synth nobody knows how to turn off"],
+      ["mono-coffee-roaster", "a coffee roaster who refuses to serve milk"], ["mono-readme", "a README written in pure passive-aggression"],
+      ["mono-fashion-label", "a fashion label cosplaying as lab equipment"]],
+    Script: [["script-wedding-invitation", "a wedding invite your uncle can actually read"], ["script-bakery", "a bakery sign you can smell from outside"],
+      ["script-florist", "a florist specializing in deeply overdue apologies"], ["script-chocolate-box", "chocolates you hide from your own family"],
+      ["script-greeting-card", "a birthday card for your boss’s boss"], ["script-love-letter", "a love letter you’ll regret by morning"],
+      ["script-tattoo", "a tattoo you won’t have to explain later"], ["script-restaurant-sign", "a wildly expensive restaurant pretending to be casual"]],
   };
   const LFS_BRIEF_TEXT = new Map(Object.values(LFS_BRIEFS).flat());
   // the next brief for a kind: one this player hasn't had yet; once they've had them all the round starts again
