@@ -24,7 +24,7 @@ window.RizzGames = (() => {
   const toRound = node => { if (matchMedia("(max-width:700px)").matches) node.scrollIntoView({ block: "start" }); };
   function head(ctx, eyebrow, title, lede) {
     const { el } = ctx, h = el("div", "ghead"), t = el("div");
-    t.append(el("p", "eyebrow", eyebrow), el("h1", "", title)); if (lede) t.append(el("p", "", lede)); h.append(t); return h;
+    if (eyebrow) t.append(el("p", "eyebrow", eyebrow)); t.append(el("h1", "", title)); if (lede) t.append(el("p", "", lede)); h.append(t); return h;
   }
   // a specimen picture with nothing that names the font (the alt text says only A / B)
   function blindSpec(ctx, f, label) {
@@ -104,7 +104,7 @@ window.RizzGames = (() => {
   function blindLobby(ctx) {
     const { app, el, btn } = ctx;
     bt = { last: null, next: null };
-    app.replaceChildren(head(ctx, "Play · Blind Taste Test", "Blind Taste Test", "Two fonts, the same words, no names. Pick the one with rizz, then see who they were and whether the crowd agrees."));
+    app.replaceChildren(head(ctx, null, "Blind Taste Test", "Two fonts, the same words, no names. Pick the one with rizz, then see who they were and whether the crowd agrees."));
     const st = store.get("fdx-bt-stats", { voted: 0, withCrowd: 0 });
     const row = el("div", "row"); row.append(btn("Start tasting →", true, () => blindRound(ctx)));
     if (st.voted) row.append(el("span", "mono gcount", `${st.voted} voted · ${st.withCrowd} with the crowd`));
@@ -222,7 +222,7 @@ window.RizzGames = (() => {
     pd = { n: 0, next: null };
     app.replaceChildren(el("p", "empty", "Setting the type…"));
     await loadLooks(); if (!here("pair")) return;
-    app.replaceChildren(head(ctx, "Play · Pair or Dare", "Pair or Dare", "One premium headline, three free body fonts. Pick the pairing you’d actually set, and help build “Best paired with” for every font."));
+    app.replaceChildren(head(ctx, null, "Pair or Dare", "One premium headline, three free body fonts. Pick the pairing you’d actually set, and help build “Best paired with” for every font."));
     const { heads, bodies } = pdPools(ctx);
     const row = el("div", "row"); row.append(btn("Start pairing →", true, () => pairRound(ctx)));
     app.append(el("p", "gnote", `This month: ${heads.length} headline fonts and ${bodies.length} body fonts. Body text has to be live, so body fonts are free ones. The line-up changes on the 1st.`), row);
