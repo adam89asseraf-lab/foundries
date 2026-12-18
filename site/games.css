@@ -110,7 +110,7 @@ a.fby:hover{color:var(--ink)}
 .lf-id{display:grid;gap:6px;justify-items:start}
 a.lf-name{font:700 clamp(30px,3.4vw,48px)/1.05 var(--stat);text-wrap:balance;overflow-wrap:anywhere}
 .lf-id .jtags{margin-top:8px}
-.lf-say{font:400 18px/1.4 var(--body);margin:0;max-width:64ch;text-wrap:pretty}
+.lf-say{font:400 18px/1.4 var(--body);margin:0;max-width:50ch;text-wrap:pretty}
 .lf-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .lf-btns .lf-heart{height:46px;padding:0 8px}
 .lf-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
@@ -138,7 +138,7 @@ a.lf-name{font:700 clamp(30px,3.4vw,48px)/1.05 var(--stat);text-wrap:balance;ove
 .lf-win{width:4px;height:34px;background:var(--accent);box-shadow:0 0 0 2px var(--paper);border-radius:1px}
 .lf-ends{display:grid;grid-template-columns:1fr auto 1fr;color:var(--muted);margin-top:4px}
 .lf-ends span:last-child{text-align:right}
-.lf-fignote{font:400 13px/1.45 var(--body);color:var(--muted);margin:0;padding-top:14px;max-width:80ch;text-wrap:pretty}
+.lf-fignote{font:400 13px/1.45 var(--body);color:var(--muted);margin:0;padding-top:14px;max-width:58ch;text-wrap:pretty}
 /* wide screens: the numbers as a 2×2 column on the left, the scales beside them */
 @media (min-width:1101px){
   .lf-figbox{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,2.2fr);column-gap:64px;align-items:start}
