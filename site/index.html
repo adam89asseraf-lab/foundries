@@ -315,10 +315,10 @@ body.tray.cmpopen .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 90px) * 
 @media (prefers-reduced-motion:reduce){.lbnav .sh,.lbnav .hd{transform:none!important}}
 .lightbox{padding:16px 80px}
 @media (max-width:600px){
-  /* phones: preview, then the caption and controls, then the arrows in their own row at the left and right edges */
-  .lightbox{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:space-between;gap:12px 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  /* phones: preview, then the caption and controls, then the arrows as a joined pair, centred */
+  .lightbox{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
   .lightbox img{flex:0 0 100%;object-fit:contain}.lightbox .lbtext{flex:0 0 auto}
-  .lbnav{position:static;transform:none;width:48px;height:48px;order:2;margin-top:6px}
+  .lbnav{position:static;transform:none;width:48px;height:48px;order:2;margin-top:6px}.lbnav.next{margin-left:-1px}  /* a joined pair, like the tab buttons */
   body.tray .lightbox{padding-bottom:88px}body.tray.cmpopen .lightbox{padding-bottom:16px}
   .lightbox .lbbar{flex:0 0 100%;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:4px}.lightbox #lbName{flex-basis:100%;order:-1;text-align:center}}
 .card .cheadrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
