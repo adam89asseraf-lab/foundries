@@ -590,10 +590,11 @@ window.RizzGames = (() => {
   ];
   function lfsFigures(ctx, run, f, final, votesBefore) {
     const { el } = ctx, pool = final ? btPool(ctx) : run.pool, of = final ? "fonts" : run.group + " fonts";
-    const wrap = el("section", "lf-figs"); wrap.append(el("h2", "lf-h", "Your choice in numbers"));
+    const wrap = el("section", "lf-figs"); wrap.append(el("h2", "lf-sec", "Your choice in numbers"));
+    // numbers first, their labels under them: the values line up even when a label wraps
     const box = el("div", "lf-figbox"), tiles = el("dl", "lf-tiles");
-    const tile = (value, label) => { const t = el("div", "lf-tile"); t.append(el("dt", "mono", label), el("dd", "", String(value))); tiles.append(t); };
-    tile("Pick " + run.since, run.since === 1 ? "Led from the start" : "Took the lead");
+    const tile = (value, label, unit) => { const t = el("div", "lf-tile"), dd = el("dd", ""); if (unit) dd.append(el("span", "lf-unit", unit + " ")); dd.append(String(value)); t.append(el("dt", "", label), dd); tiles.append(t); };
+    tile(run.since, run.since === 1 ? "Led from the start" : "Took the lead", "Pick");
     tile(run.wins, run.wins === 1 ? "Win in a row" : "Wins in a row");
     tile(new Set(run.out.map(o => o.f.foundryId)).size, "Foundries outlasted");
     tile(votesBefore, votesBefore === 1 ? "Crowd vote before yours" : "Crowd votes before yours");
@@ -609,7 +610,7 @@ window.RizzGames = (() => {
         const than = x => { const p = Math.round(x * 100); return p >= 50 ? `${sc.more} ${Math.min(99, p)}%` : `${sc.less} ${Math.min(99, 100 - p)}%`; };
         const says = `${than(me)} of ${of}.`;
         const marks = [{ x: me, name: f.name, win: true }, ...run.out.map(o => ({ x: at(o.f), name: o.f.name })).filter(m => m.x != null)];
-        const col = el("div", "lf-scale"), track = el("div", "lf-track"), tip = el("div", "lf-tip"); tip.hidden = true;
+        const col = el("div", "lf-scale"), text = el("div", "lf-stext"), graph = el("div", "lf-sgraph"), track = el("div", "lf-track"), tip = el("div", "lf-tip"); tip.hidden = true;
         const others = marks.slice(1).map(m => m.x);
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `${sc.name}: ${says}` + (others.length ? ` The fonts it outlasted sit between ${Math.round(Math.min(...others) * 100)}% and ${Math.round(Math.max(...others) * 100)}% of the way from ${sc.lo.toLowerCase()} to ${sc.hi.toLowerCase()}.` : ""));
@@ -624,16 +625,17 @@ window.RizzGames = (() => {
         };
         track.onpointerleave = () => { tip.hidden = true; };
         const ends = el("div", "lf-ends mono"); ends.append(el("span", "", sc.lo), el("span", "", "Typical"), el("span", "", sc.hi));
-        col.append(el("h3", "lf-sname", sc.name), track, ends, el("p", "lf-cap", says));
+        // the finding leads; the scale's name is the quiet label above it, the chart backs it up beside it
+        text.append(el("h3", "lf-sname", sc.name), el("p", "lf-cap", says)); graph.append(track, ends); col.append(text, graph);
         // what the picks say: only pairs that clearly differed count (challengers are look-alikes, so many don't)
         const clear = run.picks.map(([a, b]) => [at(a), at(b)]).filter(([a, b]) => a != null && b != null && Math.abs(a - b) >= .1);
         if (clear.length >= 4) {
           const up = clear.filter(([a, b]) => a > b).length, hi = up * 2 >= clear.length, n = hi ? up : clear.length - up;
-          col.append(el("p", "lf-cap lf-kept", `Where the two clearly differed, you kept ${hi ? sc.keptHi : sc.keptLo} ${n} ${n === 1 ? "time" : "times"} out of ${clear.length}.`));
+          text.append(el("p", "lf-kept", `Where the two clearly differed, you kept ${hi ? sc.keptHi : sc.keptLo} ${n} ${n === 1 ? "time" : "times"} out of ${clear.length}.`));
         }
         scales.append(col);
       });
-      box.append(scales, el("p", "lf-fignote mono", `Shape is measured from each specimen and placed among the ${pool.length.toLocaleString("en")} ${of} in the game. Grey marks: the fonts it outlasted.`));
+      box.append(scales, el("p", "lf-fignote", `Shape is measured from each specimen and placed among the ${pool.length.toLocaleString("en")} ${of} in the game. Grey marks: the fonts it outlasted.`));
     }
     wrap.append(box); return wrap;
   }
@@ -688,7 +690,7 @@ window.RizzGames = (() => {
     end.append(fig, rest);
     const recap = el("section", "lf-outwrap"), rows = el("div", "lf-rows");
     rows.append(...[...run.out].reverse().map(o => lfsRow(ctx, o)));
-    recap.append(el("h2", "lf-h", "Knocked out"), rows);
+    recap.append(el("h2", "lf-sec", "Knocked out"), rows);
     const figs = lfsFigures(ctx, run, f, final, n);
     app.replaceChildren(bar, end, figs, recap); toStage(bar);
     // the specimen starts where its card was and grows into place
