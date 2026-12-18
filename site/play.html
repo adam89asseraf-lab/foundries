@@ -35,7 +35,7 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Rethink+Sans:wght@500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Rethink+Sans:wght@500;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="games.css">
 <style>
 :root{
@@ -55,11 +55,6 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 /* header */
-.top{display:flex;align-items:center;gap:20px;padding:22px 0 18px;border-bottom:1px solid var(--ink)}
-.brand{font:700 30px/1 var(--stat);letter-spacing:-.03em;text-decoration:none}
-.games{display:flex;border:1px solid var(--line);margin-left:auto}
-.games a{padding:9px 16px;text-decoration:none;font:500 14px/1 var(--body);white-space:nowrap}
-.games a[aria-current="page"]{background:var(--ink);color:var(--paper)}
 .back{font:400 14px/1 var(--body);white-space:nowrap}
 main{padding:28px 0 80px;min-height:60vh}
 /* bits */
@@ -144,22 +139,12 @@ h2.role{font:700 clamp(28px,4vw,48px)/1.05 var(--stat);letter-spacing:-.03em;mar
 .fsel{height:44px;border:1px solid var(--ink);background:transparent;padding:0 12px;font:500 15px/1 var(--body);min-width:220px}
 @media (max-width:640px){.trow{grid-template-columns:48px minmax(0,1fr);min-height:84px}.tlab{font-size:24px}.tcard{width:calc(50% - 4px)}.tcmp{grid-template-columns:24px 84px minmax(0,1fr) auto auto;gap:8px}.fsel{min-width:0;width:100%}}
 @media (max-width:900px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr;gap:32px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.wrap{padding:0 16px}.top{flex-wrap:wrap;gap:12px}.games{margin-left:0;order:3;width:100%}.games a{flex:1;text-align:center;padding:10px 6px;font-size:13px}.back{margin-left:auto}
+@media (max-width:640px){.wrap{padding:0 16px}
   .choices.two{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.score{font-size:48px}}
 @media (prefers-reduced-motion:reduce){.track i{transition:none}}
 
 /* ===== Figma v4: site header + Tier List (values from the frames' auto layout) ===== */
 .wrap{max-width:1200px;padding:0 48px}
-.top{padding:48px 0 0;border-bottom:0;gap:16px}
-.brand{font:700 30px/1.3 var(--stat);letter-spacing:-.03em}
-.sitenav{display:flex;margin-left:auto;border:1px solid var(--line)}
-.sitenav a{padding:9px 16px;text-decoration:none;font:500 14px/17px var(--body);white-space:nowrap}
-.sitenav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
-.sitenav a:not([aria-current]):hover{background:var(--tile)}
-.games{display:flex;gap:20px;margin:16px 0 0;border:0}
-.games a{padding:0 0 4px;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
-.games a[aria-current="page"]{background:none;color:var(--ink);border-bottom-color:var(--ink)}
-.games a:hover{color:var(--ink)}
 main{padding:24px 0 80px}
 .btn{height:46px;padding:0 20px;font:500 15px/1 var(--body)}
 /* lobby */
@@ -228,9 +213,7 @@ main{padding:24px 0 80px}
 .tcmp.thead span{font:500 11px/1.3 var(--mono);text-transform:uppercase;color:var(--muted);text-align:center}
 .tcmp.thead span:first-child{text-align:left}
 @media (max-width:640px){
-  .wrap{padding:0 16px}.top{padding-top:20px}.brand{font-size:24px}.sitenav a{padding:8px 10px;font-size:13px}
-  .games{gap:14px;overflow-x:auto}
-  .tlhead h1{font-size:44px}.tlhead{margin-bottom:24px}.tltop{margin-bottom:24px}.tltop .tlactions{justify-content:flex-start;width:100%}
+    .tlhead h1{font-size:44px}.tlhead{margin-bottom:24px}.tltop{margin-bottom:24px}.tltop .tlactions{justify-content:flex-start;width:100%}
   .fgridl{grid-template-columns:1fr}.fcard2{padding:20px 20px 8px}
   .tlbar{flex-wrap:wrap}.tlbar h2{font-size:36px;flex-basis:100%}.tlbar .acts{flex:1 1 100%}.tlbar .acts .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:14px;justify-content:center}
   .trow{grid-template-columns:44px minmax(0,1fr);min-height:90px}.tlab{font-size:24px}
@@ -240,21 +223,71 @@ main{padding:24px 0 80px}
   .fsel{min-width:0;width:100%}
 }
 @media (min-width:641px) and (max-width:900px){.fgridl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== Masthead and games bar: the home page's header (index.html), copied from its final rules (Dec 18) ===== */
+:root{--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--ui:"Inter Tight","Instrument Sans",Arial,sans-serif;--plex:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:none;margin:0;padding:0 clamp(16px,3vw,40px)}
+.mastwrap{border-bottom:1px solid var(--ink)}
+header.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:32px 0 20px}
+.mleft{display:flex;flex-direction:column;gap:0;min-width:0}
+.mast .mbrow{font:400 11px/1.3 var(--plex);letter-spacing:.01em;text-transform:uppercase;color:var(--muted);margin:0}
+.mtitle{font:800 clamp(56px,11vw,152px)/.85 var(--display);font-variation-settings:"wdth" 100,"opsz" 96;letter-spacing:-.035em;white-space:nowrap}
+.mtitle .title{display:block;height:.85em;line-height:.85;font-synthesis:none}
+.homelink{display:inline-block;color:inherit;text-decoration:none}
+.homelink:focus-visible{outline-offset:4px}
+.mright{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
+.tabs-main{display:flex;align-items:center}
+.tabs-main .seg2{display:inline-flex}
+.tabs-main .seg2 a{height:36px;display:inline-flex;align-items:baseline;box-sizing:border-box;padding:10px 16px;border:1px solid var(--line);font:600 15px/1 var(--ui);color:var(--muted);text-decoration:none;white-space:nowrap}
+.tabs-main .seg2 a + a{margin-left:-1px}
+.tabs-main .seg2 a:not([aria-current]):hover{color:var(--ink)}
+.tabs-main .seg2 a[aria-current="page"]{position:relative;z-index:1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* the games: one row of joined square chips under the rule, like the filter chips on the Fonts tab */
+.gamesbar{border-bottom:1px solid var(--line)}
+.games{display:flex;gap:0;margin:0;padding:12px 1px 12px 0;border:0;overflow-x:auto;scrollbar-width:none;scroll-margin-top:0}
+.games::-webkit-scrollbar{display:none}
+.games a{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;margin-right:-1px;border:1px solid var(--line);font:500 12px/1 var(--plex);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap;position:relative}
+.games a:hover{z-index:1;border-color:var(--ink);color:var(--ink)}
+.games a[aria-current="page"]{z-index:2;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.games a:focus-visible{z-index:3;outline-offset:-2px}
+main{max-width:1440px;padding:32px 0 80px}
+@media (max-width:700px){
+  header.mast{padding:20px 0;gap:16px;grid-template-columns:1fr;justify-items:center;text-align:center}
+  .mleft{align-items:center;gap:4px}
+  .mtitle{font-size:72px}
+  .mright{align-items:center;gap:16px;width:100%}
+  .tabs-main .seg2 a{padding:10px 14px}
+  .games{padding:10px 1px 10px 0}
+  .games a{height:40px;padding:0 12px}
+  /* the row scrolls sideways: fade its right edge so the games past the screen read as "more" */
+  .games{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+  .games.end{-webkit-mask-image:none;mask-image:none}
+  main{padding-top:20px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./">Found rizz</a>
-    <nav class="sitenav" aria-label="Sections"><a href="./#fonts">Fonts</a><a href="./#foundries">Foundries</a><a href="./#libraries">Libraries</a><a href="play.html" aria-current="page">Play</a></nav>
+<!-- the same masthead as the home page (index.html), so moving between tabs doesn't change the frame -->
+<div class="wrap mastwrap">
+  <header class="mast">
+    <div class="mleft"><div class="eyebrow mbrow">Font games</div><div class="mtitle"><a class="homelink" href="./" aria-label="Foundrizz home"><span class="title">Found rizz</span></a></div></div>
+    <div class="mright">
+      <nav class="tabs-main" aria-label="Sections"><span class="seg2"><a href="./#fonts">Fonts</a><a href="./#foundries">Foundries</a><a href="./#libraries">Libraries</a><a href="play.html" aria-current="page">Play</a></span></nav>
+    </div>
   </header>
-  <nav class="games" aria-label="Games">
-    <a href="#stand" data-g="stand">Last Font Standing</a>
-    <a href="#tiers" data-g="tiers">Tier List</a>
-    <a href="#casting" data-g="casting">Casting Call</a>
-    <a href="#blind" data-g="blind">Blind Taste Test</a>
-    <a href="#pair" data-g="pair">Pair or Dare</a>
-  </nav>
+</div>
+<div class="gamesbar">
+  <div class="wrap">
+    <nav class="games" aria-label="Games">
+      <a href="#stand" data-g="stand">Last Font Standing</a>
+      <a href="#tiers" data-g="tiers">Tier List</a>
+      <a href="#casting" data-g="casting">Casting Call</a>
+      <a href="#blind" data-g="blind">Blind Taste Test</a>
+      <a href="#pair" data-g="pair">Pair or Dare</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
   <main id="app" aria-live="polite"><p class="empty">Loading fonts…</p></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -321,7 +354,7 @@ main{padding:24px 0 80px}
   }
   function ccLobby() {
     cc = null; app.replaceChildren();
-    app.append(el("p", "eyebrow", "Play · Casting call"), el("h1", "big", "Casting Call"), el("p", "lede", "We wrote the script. You cast the font. Pick the star and the flop, and score when you agree with everyone who cast it before you."));
+    app.append(el("h1", "big", "Casting Call"), el("p", "lede", "We wrote the script. You cast the font. Pick the star and the flop, and score when you agree with everyone who cast it before you."));
     app.append(el("p", "eyebrow", "Pick a category · 5 roles"));
     const tiles = el("div", "tiles");
     for (const c of CATS) {
@@ -696,13 +729,18 @@ main{padding:24px 0 80px}
   function route() {
     const g = (location.hash || "#stand").slice(1);   // the quickest game is the way in
     document.querySelectorAll(".games a").forEach(a => a.dataset.g === g ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    { const gn = document.querySelector(".games"), cur = gn.querySelector("[aria-current]");   // keep the current game in view when the row scrolls (phones)
+      if (cur && (cur.offsetLeft < gn.scrollLeft || cur.offsetLeft + cur.offsetWidth > gn.scrollLeft + gn.clientWidth)) gn.scrollLeft = cur.offsetLeft - 16; }
     if (!FONTS.length) return;
     if (g === "casting") ccLobby();
     else if (window.RizzGames && RizzGames[g]) RizzGames[g]({ app, el, btn, toast, heartBtn, fmtPrice, shotUrl: (f, full = true) => shot(f, full), MAKER, FOUNDRY, LIBS, FONTS, ALL: ALL_FONTS });
     else { tl ? tlBoard() : tlLobby(); }
-    window.scrollTo({ top: 0 });
+    // switching games: keep the masthead's place, but never leave the new game starting above the screen
+    const bar = document.querySelector(".gamesbar");
+    if (bar && window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop });
   }
   window.addEventListener("hashchange", route);
+  { const gn = document.querySelector(".games"), edge = () => gn.classList.toggle("end", gn.scrollLeft + gn.clientWidth >= gn.scrollWidth - 2); gn.addEventListener("scroll", edge, { passive: true }); addEventListener("resize", edge); edge(); }
   (async () => {
     try {
       const ovReq = fetch(VOTE_API.url + "/rest/v1/font_overrides?select=font_id,category,name,hidden", { headers: { apikey: VOTE_API.key, Authorization: "Bearer " + VOTE_API.key } }).then(x => x.ok ? x.json() : []).catch(() => []);
