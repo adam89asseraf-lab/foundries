@@ -41,8 +41,11 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet">
+<!-- web fonts don't hold up the first paint (text shows in the fallback, then swaps): on phones these two files took ~0.8 s before anything drew -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://lulglxebjchreghaexjd.supabase.co" crossorigin>
 <style>
 /* Layout idea: a type-specimen index. Bordered tiles share hairlines like a printed specimen grid; one sticky toolbar filters, tests and adds. */
 :root{
@@ -783,6 +786,16 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   try { voterId = localStorage.getItem("fdx-voter") || ""; if (!voterId) { voterId = crypto.randomUUID(); localStorage.setItem("fdx-voter", voterId); } myVotes = new Set(JSON.parse(localStorage.getItem("fdx-voted") || "[]")); } catch(e) { voterId = voterId || crypto.randomUUID(); }
   const saveMine = () => { try { localStorage.setItem("fdx-voted", JSON.stringify([...myVotes])); } catch(e){} };
   const sb = (path, opt = {}) => fetch(VOTES.url.replace(/\/$/, "") + "/rest/v1/" + path, { ...opt, headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key, "Content-Type": "application/json", ...(opt.headers||{}) } });
+  // data.json carries last night's hearts and tier lists (f.pop, crawler/pop-scores.mjs), so the Fonts tab opens in its
+  // final order. When the live counts arrive the cards stay where they are (re-sorting moved every card and made phones
+  // download the first pictures twice): only the heart numbers update, and the next re-sort uses the live counts.
+  let popBaked = false;
+  const seedPop = () => { popBaked = false; for (const f of fonts) { const p = f.pop; if (!p) continue; popBaked = true;
+    if (p.v && !voteCount.has(f.id)) voteCount.set(f.id, p.v); if (p.tn && !tierScore.has(f.id)) tierScore.set(f.id, { n: p.tn, total: p.tt || 0 }); } };
+  const liveRefresh = () => {
+    if (!(popBaked && tab() === "fonts")) return render();
+    document.querySelectorAll(".vote[data-key]").forEach(b => { const n = b.querySelector(".vn"); if (n) n.textContent = voteCount.get(b.dataset.key) || ""; });
+  };
   async function loadVotes(){
     if (!votesOn) return;
     try {
@@ -792,7 +805,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         const rows = await r.json(); rows.forEach(x => voteCount.set(x.font_id, x.n));
         if (rows.length < 1000) break;
       }
-      render();
+      liveRefresh();
     } catch(e) {}
   }
   // popularity: tier lists from the games page (S=5 … D=1), averaged with a pull towards B so one ranking
@@ -819,7 +832,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         const rows = await r.json(); rows.forEach(x => tierScore.set(x.font_id, { n: x.n, total: x.total }));
         if (rows.length < 1000) break;
       }
-      render();
+      liveRefresh();
     } catch(e) {}
   }
   // "Best paired with": Pair or Dare results (supabase/elo.sql → pairing_scores). A headline font lists the body fonts
@@ -1054,7 +1067,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function openCompare(){ if (cmp.length < 2) return; if (!$("#lb").hidden) closeLb(); cmpReturn = document.activeElement; if (!pvStarted) pvStarted = Date.now(); pollPaid(); renderCompare(); $("#cmp").hidden = false; document.body.classList.add("cmpopen"); document.documentElement.style.overflow = "hidden"; $("#cmpClose").focus(); }
   function closeCompare(){ $("#cmp").hidden = true; document.body.classList.remove("cmpopen"); document.documentElement.style.overflow = ""; if (cmpReturn && cmpReturn.focus) cmpReturn.focus(); }
   const LANGS = [["latin","Latin"],["latin-ext","Extended Latin","Central & Eastern European, Turkish, Baltic"],["cyrillic","Cyrillic"],["greek","Greek"],["hebrew","Hebrew"],["arabic","Arabic"],["vietnamese","Vietnamese"],["devanagari","Devanagari"],["thai","Thai"],["japanese","Japanese"],["korean","Korean"],["chinese-simplified","Chinese"]];
-  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:60 };
+  // phones (one column): fewer cards per batch, so a search or filter rebuilds ~18 cards rather than 60
+  const NARROW = matchMedia("(max-width:600px)").matches;
+  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
   const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
   let shuffleKey = Math.random();
   const state = { q:"", kind:null, onlyNew:false, tags:new Set(), sort:"order", view:"grid" };
@@ -1093,10 +1108,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const bust = u => u.replace(/(\.webp(?:\?[^ ,]*)?)/g, m => m + (m.includes("?") ? "&" : "?") + "r=1");
     setTimeout(() => { if (img.srcset) img.srcset = bust(img.srcset); img.src = bust(img.src); }, 1500);
   }; };
-  const setImg = (img, it, w) => { img.src = shotUrl(it); img.srcset = shotUrl(it) + " 800w, " + shotUrl(it, true) + " 1600w"; img.sizes = (w || 400) + "px"; };
+  // phones: the 800px thumbnail only. A one-column card is ~360px wide, so a 3x screen would otherwise pick the 1600px picture (~2.4x the bytes)
+  const setImg = (img, it, w) => { img.src = shotUrl(it); if (NARROW) return; img.srcset = shotUrl(it) + " 800w, " + shotUrl(it, true) + " 1600w"; img.sizes = (w || 400) + "px"; };
   // italic picture (Italics filter) and weight strip, both drawn by the crawler beside the thumbnail
   const variantUrl = (it, suffix) => "shots/" + it.shotId.split("/").map(encodeURIComponent).join("/") + suffix + "?v=" + (Date.parse(it.weightsAt || it.shotAt) || 0);
-  const setItalicImg = (img, it, w) => { const t = variantUrl(it, ".italic.thumb.webp"), fu = variantUrl(it, ".italic.webp"); img.src = t; img.srcset = t + " 800w, " + fu + " 1600w"; img.sizes = (w || 400) + "px"; };
+  const setItalicImg = (img, it, w) => { const t = variantUrl(it, ".italic.thumb.webp"), fu = variantUrl(it, ".italic.webp"); img.src = t; if (NARROW) return; img.srcset = t + " 800w, " + fu + " 1600w"; img.sizes = (w || 400) + "px"; };
   const WNAMES = { 100:"Thin", 200:"ExtraLight", 300:"Light", 350:"Book", 400:"Regular", 500:"Medium", 600:"SemiBold", 700:"Bold", 800:"ExtraBold", 900:"Black", 950:"ExtraBlack", 1000:"ExtraBlack" };
   const canHover = matchMedia("(hover: hover) and (pointer: fine)");
   const pickW = new Map(); // phones: the weight each card was left on, so it survives re-renders and filter changes
@@ -1382,7 +1398,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let fontsVisible = [];
   const fIsNew = f => f.newSince && (Date.now() - Date.parse(f.newSince)) < NEW_DAYS*864e5;
   function hashN(s){ let h = 0; for (const c of s) h = (h*31 + c.charCodeAt(0)) | 0; return h; }
-  const PAGE = 60;
+  const PAGE = NARROW ? 18 : 60;
   let io = null, pumpNow = null;
   let pumpQueued = false;
   const onScroll = () => { if (!pumpNow || pumpQueued) return; pumpQueued = true; setTimeout(() => { pumpQueued = false; pumpNow && pumpNow(); }, 100); };
@@ -1501,7 +1517,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
       const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
-      if (f.shotId) { const img = el("img"); img.loading = i < 6 ? "eager" : "lazy"; if (i < 2) img.fetchPriority = "high"; onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.decoding = "async"; sh.append(img); }
+      if (f.shotId) { const img = el("img"); img.loading = i < (NARROW ? 3 : 6) ? "eager" : "lazy"; if (i < 2) img.fetchPriority = "high"; onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.decoding = "async"; sh.append(img); }
       else { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; sh.append(fbk); }
       const body = el("div","fbody");
       const nm = el("div","fname", f.name); if (isRTL(f.name)) nm.dir = "rtl";
@@ -1582,8 +1598,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { const v = localStorage.getItem("fdx-title-play"); if (v) playing = v === "1"; } catch {}
     const paintPB = () => { const l = playing ? "Pause title animation" : "Play title animation"; pb.setAttribute("aria-pressed", playing); pb.setAttribute("aria-label", l); pb.title = l; };
-    // load every face first so each swap is instant (a face that fails to load is skipped)
-    Promise.all(FACES.map(f => document.fonts.load(`${f.weight} 100px ${f.family}`, "Found rizz").then(r => r.length ? f : null, () => null))).then(ok => {
+    // load every face first so each swap is instant (a face that fails to load is skipped). Only after the page has
+    // loaded: the eight other faces are for the animation, so they wait until the first pictures are in
+    const pageLoaded = new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", () => r(), { once: true }));
+    pageLoaded.then(() => Promise.all(FACES.map(f => document.fonts.load(`${f.weight} 100px ${f.family}`, "Found rizz").then(r => r.length ? f : null, () => null)))).then(ok => {
       const faces = ok.filter(Boolean); if (faces.length < 2) return;
       faces.forEach(f => f.x = xh(f)); refX = faces[0].x;
       // measure every face's baseline in one synchronous pass (no paint in between), then line them all up with the first
@@ -1777,10 +1795,12 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   }
   $("#fPriceMax").addEventListener("input", onPrice("max"));
   $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:60 }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
-  $("#fq").addEventListener("input", e => { fstate.q = e.target.value; fstate.limit = PAGE; render(); });
+  // search: rebuild the list once typing pauses, not on every letter (each rebuild redraws the filters and every card)
+  let qTimer = 0; const afterTyping = fn => { clearTimeout(qTimer); qTimer = setTimeout(fn, 220); };
+  $("#fq").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (fstate.q === v) return; fstate.q = v; fstate.limit = PAGE; render(); }); });
   $("#fBest").addEventListener("change", e => { fstate.best = e.target.value || null; fstate.limit = PAGE; window.scrollTo({top:0}); render(); });
   $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); render(); });
-  $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("#q").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (state.q === v) return; state.q = v; render(); }); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
   $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair") && !e.target.closest(".lbw")) closeLb(); };
   // ---- First visit: two short hints, on the compare (+) button and then the like (heart), shown once
@@ -1872,7 +1892,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
       fonts = (snap.fonts||[]).filter(f => safeUrl(f.url) && f.name && !ov.get(f.id)?.hidden)
         .map(f => { const o = ov.get(f.id) || {}; return { ...f, url: safeUrl(f.url), name: String(o.name || f.name), ...(o.category ? { category: o.category } : {}) }; });
-      items = clean(snap.foundries);
+      items = clean(snap.foundries); seedPop();
       const d = snap.updatedAt ? new Date(snap.updatedAt) : null;
       $("#status").textContent = $("#status").dataset.base = d ? "Updated " + d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) : "";
       if (votesOn) { $("#optVotes").hidden = false; $("#optFVotes").hidden = false; }
