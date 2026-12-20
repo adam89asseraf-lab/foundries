@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-20T01:18:07.560Z","total":5495,"families":[
+{"updatedAt":"2026-12-20T19:49:12.071Z","total":5497,"families":[
 {"name":"210 Bucketlist","slug":"bucketlist-210","foundry":"Design210","fonts":3},
 {"name":"210 Byulbitcha","slug":"210-byulbitcha","foundry":"Design210","fonts":3},
 {"name":"210 Cheoeumcheoreom","slug":"cheoeumcheoreom-210","foundry":"Design210","fonts":3},
@@ -406,6 +406,7 @@
 {"name":"Alana","slug":"alana","foundry":"Laura Worthington Design","fonts":2},
 {"name":"Alana Smooth","slug":"alana-smooth","foundry":"Laura Worthington Design","fonts":1},
 {"name":"Alasassy Pro","slug":"alasassy-pro","foundry":"Leksen Design","fonts":8},
+{"name":"Alascripty","slug":"alascripty","foundry":"Leksen Design","fonts":2},
 {"name":"Alber New","slug":"alber-new","foundry":"Moretype","fonts":8},
 {"name":"Albertan","slug":"albertan","foundry":"Canada Type","fonts":14},
 {"name":"Albiona","slug":"albiona","foundry":"Device Fonts","fonts":11},
@@ -2695,6 +2696,7 @@
 {"name":"Kalam","slug":"kalam","foundry":"Google","fonts":3},
 {"name":"Kalinga","slug":"kalinga","foundry":"Microsoft","fonts":2},
 {"name":"Kallisto","slug":"kallisto","foundry":"Device Fonts","fonts":11},
+{"name":"Kanat Latin","slug":"kanat-latin","foundry":"Type-Ø-Tones","fonts":1},
 {"name":"Kandal","slug":"kandal","foundry":"Mark Simonson Studio","fonts":8},
 {"name":"Kandin","slug":"kandin","foundry":"Hashtag Type","fonts":6},
 {"name":"Kaneda Gothic","slug":"kaneda-gothic","foundry":"Dharma Type","fonts":14},
