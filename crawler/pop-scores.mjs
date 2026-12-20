@@ -2,7 +2,7 @@
 // Reads the public views vote_counts and tier_scores, the same ones the Fonts tab reads live, and writes on each font:
 //   pop: { v: hearts, tn: tier-list rankings, tt: their total (S=5 … D=1) }   (fields left out when 0)
 // and, from the view click_counts (supabase/clicks.sql, last 90 days), on fonts and foundries alike:
-//   clk: { l: looks (opened in the viewer), v: visits (clicked out to its site) }   (fields left out when 0)
+//   clk: { l: looks (opened in the viewer), v: visits (clicked out to its site), c: added to compare }   (fields left out when 0)
 // Why: the page can then show "Most popular" in its final order from the first paint. Without it, the order
 // changed twice while the live counts arrived, and phones downloaded the first pictures twice.
 // The live counts still load on the page; they update the heart numbers and count from the next re-sort.
@@ -40,14 +40,14 @@ export function buildPop(votes, tiers) {
 export function buildClicks(rows) {
   const out = {};
   for (const x of rows) {
-    const l = +x.looks || 0, v = +x.visits || 0;
-    if (x.item && (l > 0 || v > 0)) out[x.item] = { ...(l ? { l } : {}), ...(v ? { v } : {}) };
+    const l = +x.looks || 0, v = +x.visits || 0, c = +x.compares || 0;
+    if (x.item && (l > 0 || v > 0 || c > 0)) out[x.item] = { ...(l ? { l } : {}), ...(v ? { v } : {}), ...(c ? { c } : {}) };
   }
   return out;
 }
 
 async function fetchClicks() {
-  try { return buildClicks(await fetchAll("click_counts", "item,looks,visits", "item")); }
+  try { return buildClicks(await fetchAll("click_counts", "item,looks,visits,compares", "item")); }
   catch (e) { log("click counts: skipped,", /HTTP 404/.test(e.message) ? "the click_counts view doesn't exist yet (run supabase/clicks.sql)" : e.message); return null; }
 }
 

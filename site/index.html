@@ -787,7 +787,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const saveMine = () => { try { localStorage.setItem("fdx-voted", JSON.stringify([...myVotes])); } catch(e){} };
   const sb = (path, opt = {}) => fetch(VOTES.url.replace(/\/$/, "") + "/rest/v1/" + path, { ...opt, headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key, "Content-Type": "application/json", ...(opt.headers||{}) } });
   // Clicks count towards popularity (supabase/clicks.sql): "look" = a font opened in the viewer, "visit" = a click out
-  // to a font's or foundry's site. Only a counter per item, kind and day is stored, nothing about the visitor; this
+  // to a font's or foundry's site, "compare" = a font added to the compare list. Only a counter per item, kind and day is stored, nothing about the visitor; this
   // browser counts each at most once a day, and not at all when it asks not to be tracked. The totals come back
   // with the nightly data.json (f.clk), never live, so a click never moves cards around on the page.
   let clicksOn = votesOn && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl;
@@ -835,12 +835,12 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   // heart, and the most it can ever add is 0.6, a little more than one S on a tier list.
   const ELO_WEIGHT = 0.6, ELO_MIN = 10, ELO_HALF = 30;
   const eloLift = f => { const e = f.elo; return e && e.n >= ELO_MIN ? ELO_WEIGHT * Math.max(0, Math.tanh((e.r - 1500) / 200)) * e.n / (e.n + ELO_HALF) : 0; };
-  // Clicks (f.clk = { l: looks, v: visits }, last 90 days, from the nightly crawl) add a small lift: a visit to the
-  // foundry's site counts 1, opening the viewer a quarter (where a card sits decides most of those). Half a heart's
+  // Clicks (f.clk = { l: looks, v: visits, c: compares }, last 90 days, from the nightly crawl) add a small lift: a
+  // visit to the foundry's site or an add to the compare list counts 1, opening the viewer a quarter (where a card sits decides most of those). Half a heart's
   // weight per doubling, and never more than 0.4 in all, less than one S on a tier list: the fonts already on top get
   // clicked the most, and a counter can be inflated, so clicks can nudge the order but never decide it.
   const CLICK_WEIGHT = 0.05, CLICK_MAX = 0.4;
-  const clickN = c => c ? (c.l || 0) / 4 + (c.v || 0) : 0;
+  const clickN = c => c ? (c.l || 0) / 4 + (c.v || 0) + (c.c || 0) : 0;
   const clickLift = f => Math.min(CLICK_MAX, CLICK_WEIGHT * Math.log2(1 + clickN(f.clk)));
   const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0) + eloLift(f) + clickLift(f); };
   // "Best for…": the Casting Call roles where the crowd liked a font (f.cast.roles, best first: [role, score, shown])
@@ -962,7 +962,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function toggleCmp(id){
     const i = cmp.indexOf(id);
     if (i >= 0) cmp.splice(i, 1);
-    else { if (cmp.length >= CMP_MAX) { toast(`You can compare up to ${CMP_MAX} fonts. Remove one first.`); return; } cmp.push(id); }
+    else { if (cmp.length >= CMP_MAX) { toast(`You can compare up to ${CMP_MAX} fonts. Remove one first.`); return; } cmp.push(id); recordClick(id, "compare"); }
     saveCmp(); syncCmp();
   }
   function syncCmp(){
