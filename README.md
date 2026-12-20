@@ -173,6 +173,12 @@ Both store answers anonymously, keyed by the browser's random ID. Visitors can o
 
 Until `casting.sql` has been run the script skips itself, and the dropdown stays hidden while no font has a role. Run it locally with `node crawler/cast-scores.mjs`.
 
+**Clicks count towards popularity.** Run [`supabase/clicks.sql`](supabase/clicks.sql) once in the SQL Editor. The Fonts and Foundries tabs then count three kinds of click: a *look* (a font opened full screen), a *visit* (a click out to a font's or foundry's site: the card, "Open site ↗", "On Adobe Fonts ↗") and a *compare* (a font added to the compare list). Only a counter per item, kind and day is stored, nothing about the visitor; a browser counts each item at most once a day, and not at all when it sends Do Not Track or Global Privacy Control. Each night `crawler/pop-scores.mjs` reads the last 90 days from the `click_counts` view (at most 25 of a kind per item per day count) into a `clk` field (`l` looks, `v` visits, `c` compares) on fonts and foundries. Then:
+- a font's "Most popular" score gains `0.05 × log2(1 + looks/4 + visits + compares)`, capped at 0.4, so clicks nudge the order but can't outweigh the votes and games;
+- a foundry's popularity is its hearts plus `0.5 × log2(1 + its own clicks + the average of its three most-clicked fonts)`. It orders the Foundries tab's "Most popular" sort and breaks ties between fonts.
+
+Until `clicks.sql` has been run, the page stops sending clicks after the first 404 and the nightly script skips the clicks.
+
 ### Last Font Standing, Blind Taste Test and Pair or Dare
 
 [`supabase/elo.sql`](supabase/elo.sql) powers the head-to-head games (`site/games.js`, with shared code in `site/rating.js`). Run it once in the SQL Editor; running it again is safe.

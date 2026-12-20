@@ -732,7 +732,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         <option value="order">Board order</option>
         <option value="az">A to Z</option>
         <option value="new">Newest first</option>
-        <option value="votes" id="optFVotes" hidden>Most voted</option>
+        <option value="votes" id="optFVotes" hidden>Most popular</option>
       </select>
       <div class="gsize"><span class="glabel" aria-hidden="true">Grid size</span><div class="seg cols" role="group" aria-label="Cards per row" title="Cards per row"><button type="button" data-cols="2">2</button><button type="button" data-cols="3">3</button><button type="button" data-cols="4">4</button><button type="button" data-cols="5">5</button></div></div>
     </div>
@@ -786,6 +786,21 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   try { voterId = localStorage.getItem("fdx-voter") || ""; if (!voterId) { voterId = crypto.randomUUID(); localStorage.setItem("fdx-voter", voterId); } myVotes = new Set(JSON.parse(localStorage.getItem("fdx-voted") || "[]")); } catch(e) { voterId = voterId || crypto.randomUUID(); }
   const saveMine = () => { try { localStorage.setItem("fdx-voted", JSON.stringify([...myVotes])); } catch(e){} };
   const sb = (path, opt = {}) => fetch(VOTES.url.replace(/\/$/, "") + "/rest/v1/" + path, { ...opt, headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key, "Content-Type": "application/json", ...(opt.headers||{}) } });
+  // Clicks count towards popularity (supabase/clicks.sql): "look" = a font opened in the viewer, "visit" = a click out
+  // to a font's or foundry's site, "compare" = a font added to the compare list. Only a counter per item, kind and day is stored, nothing about the visitor; this
+  // browser counts each at most once a day, and not at all when it asks not to be tracked. The totals come back
+  // with the nightly data.json (f.clk), never live, so a click never moves cards around on the page.
+  let clicksOn = votesOn && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl;
+  function recordClick(item, kind){
+    if (!clicksOn || !item) return;
+    const day = new Date().toISOString().slice(0, 10), mark = "fdx-clk:" + kind + ":" + item;
+    try { if (localStorage.getItem(mark) === day) return; localStorage.setItem(mark, day); } catch(e) {}
+    sb("rpc/click", { method: "POST", keepalive: true, body: JSON.stringify({ p_item: item, p_kind: kind }) })
+      .then(r => { if (r.status === 404) clicksOn = false; }).catch(() => {});   // clicks.sql not run yet: stop for this visit
+  }
+  // links out carry data-clk="<font id or foundry:<id>>"; one listener counts left, middle and keyboard clicks
+  const onOut = e => { const a = e.target.closest && e.target.closest("a[data-clk]"); if (a && (e.type === "click" || e.button === 1)) recordClick(a.dataset.clk, "visit"); };
+  document.addEventListener("click", onOut, true); document.addEventListener("auxclick", onOut, true);
   // data.json carries last night's hearts and tier lists (f.pop, crawler/pop-scores.mjs), so the Fonts tab opens in its
   // final order. When the live counts arrive the cards stay where they are (re-sorting moved every card and made phones
   // download the first pictures twice): only the heart numbers update, and the next re-sort uses the live counts.
@@ -820,7 +835,14 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   // heart, and the most it can ever add is 0.6, a little more than one S on a tier list.
   const ELO_WEIGHT = 0.6, ELO_MIN = 10, ELO_HALF = 30;
   const eloLift = f => { const e = f.elo; return e && e.n >= ELO_MIN ? ELO_WEIGHT * Math.max(0, Math.tanh((e.r - 1500) / 200)) * e.n / (e.n + ELO_HALF) : 0; };
-  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0) + eloLift(f); };
+  // Clicks (f.clk = { l: looks, v: visits, c: compares }, last 90 days, from the nightly crawl) add a small lift: a
+  // visit to the foundry's site or an add to the compare list counts 1, opening the viewer a quarter (where a card sits decides most of those). Half a heart's
+  // weight per doubling, and never more than 0.4 in all, less than one S on a tier list: the fonts already on top get
+  // clicked the most, and a counter can be inflated, so clicks can nudge the order but never decide it.
+  const CLICK_WEIGHT = 0.05, CLICK_MAX = 0.4;
+  const clickN = c => c ? (c.l || 0) / 4 + (c.v || 0) + (c.c || 0) : 0;
+  const clickLift = f => Math.min(CLICK_MAX, CLICK_WEIGHT * Math.log2(1 + clickN(f.clk)));
+  const popScore = f => { const t = tierScore.get(f.id) || { n: 0, total: 0 }; return (t.total + TIER_PRIOR * TIER_WEIGHT) / (t.n + TIER_WEIGHT) + 0.1 * Math.log2(1 + (voteCount.get(f.id) || 0)) + CAST_WEIGHT * (f.cast?.s || 0) + eloLift(f) + clickLift(f); };
   // "Best for…": the Casting Call roles where the crowd liked a font (f.cast.roles, best first: [role, score, shown])
   const castRole = (f, role) => f.cast?.roles?.find(r => r[0] === role);
   async function loadTierScores(){
@@ -886,6 +908,18 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   // foundries are voted on in the same table, under "foundry:<id>"
   const fkey = id => "foundry:" + id;
   const foundryVotes = id => voteCount.get(fkey(id)) || 0;
+  // A foundry's popularity: its hearts, plus 0.5 per doubling of its clicks (its own card and site link, plus the
+  // average of its three most-clicked fonts, so a big catalogue doesn't win by size alone). Hearts stay ahead:
+  // 15 clicks are worth about 2 hearts. Worked out once per data load (foundryClicks).
+  // Between fonts (the tie-break on the Fonts tab) only the foundry's own clicks count: a font's clicks already lift
+  // that font, and shouldn't also carry every other font of its foundry up the list.
+  let foundryClicks = new Map(), foundryOwnClicks = new Map();
+  const countFoundryClicks = () => { const per = new Map();
+    for (const f of fonts) { const n = clickN(f.clk); if (n) { const a = per.get(f.foundryId) || []; a.push(n); per.set(f.foundryId, a); } }
+    foundryClicks = new Map(); foundryOwnClicks = new Map();
+    for (const it of items) { if (clickN(it.clk)) foundryOwnClicks.set(it.id, clickN(it.clk)); const top = (per.get(it.id) || []).sort((a, b) => b - a).slice(0, 3);
+      const n = clickN(it.clk) + (top.length ? top.reduce((a, b) => a + b, 0) / top.length : 0); if (n) foundryClicks.set(it.id, n); } };
+  const foundryPop = (id, own) => foundryVotes(id) + 0.5 * Math.log2(1 + ((own ? foundryOwnClicks : foundryClicks).get(id) || 0));
   async function toggleVote(key, btn){
     const on = !myVotes.has(key);
     const paint = () => document.querySelectorAll(".vote").forEach(b => { if (b.dataset.key !== key) return; b.setAttribute("aria-pressed", myVotes.has(key)); b.querySelector(".vn").textContent = voteCount.get(key) || ""; });
@@ -928,7 +962,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function toggleCmp(id){
     const i = cmp.indexOf(id);
     if (i >= 0) cmp.splice(i, 1);
-    else { if (cmp.length >= CMP_MAX) { toast(`You can compare up to ${CMP_MAX} fonts. Remove one first.`); return; } cmp.push(id); }
+    else { if (cmp.length >= CMP_MAX) { toast(`You can compare up to ${CMP_MAX} fonts. Remove one first.`); return; } cmp.push(id); recordClick(id, "compare"); }
     saveCmp(); syncCmp();
   }
   function syncCmp(){
@@ -976,9 +1010,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       if (votesOn) rows.push(["Votes", String(voteCount.get(f.id) || 0)]);
       for (const [k, v] of rows) { const dd = el("dd","",v); dl.append(el("dt","",k), dd);
         // "Adobe Fonts: Yes ↗" links to the family on fonts.adobe.com
-        if (k === "Adobe Fonts" && f.adobe) { const ad = el("a","", "Yes ↗"); ad.href = adobeUrl(f); ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; dd.replaceChildren(ad); } }
+        if (k === "Adobe Fonts" && f.adobe) { const ad = el("a","", "Yes ↗"); ad.href = adobeUrl(f); ad.dataset.clk = f.id; ad.target = "_blank"; ad.rel = "noopener noreferrer"; ad.title = "Also in the Adobe Fonts library, included with a Creative Cloud plan"; dd.replaceChildren(ad); } }
       const acts = el("div","cacts");
-      const a = el("a","", "Open site ↗"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      const a = el("a","", "Open site ↗"); a.href = f.url; a.dataset.clk = f.id; a.target = "_blank"; a.rel = "noopener noreferrer";
       const rm = el("button","linkbtn","Remove"); rm.type = "button"; rm.onclick = () => toggleCmp(id);
       acts.append(a, rm);
       if (cmpText && !f.gf) {
@@ -1234,6 +1268,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     else { img.src = shotUrl(it, true); img.alt = "Screenshot of " + name; shotShown = true;
       // a picture that fails to load shows the name tile instead of a broken image (the <img> is reused, so only hide it)
       img.onerror = () => { if ($("#lbName").dataset.id !== (it.id || "")) return; img.hidden = true; tx.hidden = false; const fb = el("div","fallback", it.name); fb.dir = "auto"; tx.replaceChildren(fb); }; }
+    { const key = it.foundryId ? it.id : fkey(it.id); if (lb.hidden && it.foundryId && lbMode !== "cmp") recordClick(key, "look"); $("#lbLink").dataset.clk = key; $("#lbAdobe").dataset.clk = key; }
     $("#lbName").textContent = name; $("#lbLink").href = it.url; { const ad = $("#lbAdobe"); ad.hidden = !it.adobe; if (it.adobe) ad.href = adobeUrl(it); } $("#lbName").dataset.id = it.id || ""; lb.hidden = false; pairLine(it);
     const slot = $("#lbVote"); slot.replaceChildren();
     if (votesOn) { const vb = voteBtn(it, it.foundryId ? it.id : fkey(it.id)); vb.title = "Like (L)"; vb.setAttribute("aria-keyshortcuts", "L"); slot.append(vb); }
@@ -1316,7 +1351,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       order: (a,b) => (a.order ?? 1e9) - (b.order ?? 1e9),
       az: (a,b) => String(a.name).localeCompare(String(b.name), undefined, {sensitivity:"base"}),
       new: (a,b) => String(b.addedAt||"").localeCompare(String(a.addedAt||"")) || (b.order??0)-(a.order??0),
-      votes: (a,b) => foundryVotes(b.id) - foundryVotes(a.id) || (a.order ?? 1e9) - (b.order ?? 1e9)
+      votes: (a,b) => foundryPop(b.id) - foundryPop(a.id) || (a.order ?? 1e9) - (b.order ?? 1e9)
     }[state.sort];
     return out.sort(by);
   }
@@ -1343,7 +1378,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
 
   function card(it, i){
     const c = el("article","card");
-    const a = el("a","hit"); a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", it.name + " — open " + host(it.url));
+    const a = el("a","hit"); a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.dataset.clk = fkey(it.id); a.setAttribute("aria-label", it.name + " — open " + host(it.url));
     c.append(a);
     const nm = el("div","cname", it.name); if (isRTL(it.name)) nm.dir = "rtl";
     if (votesOn) { const hr = el("div","cheadrow"); hr.append(nm, voteBtn(it, fkey(it.id))); c.append(hr); } else c.append(nm);
@@ -1486,8 +1521,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       if (q) { const fd = byId.get(f.foundryId); const hay = (f.name + " " + (fd ? fd.name + " " + (fd.tags||[]).join(" ") : "")).toLowerCase(); if (!hay.includes(q)) return false; }
       return true;
     });
-    // best-voted foundries first, then board order
-    const ford = id => -foundryVotes(id) * 1e4 + ((byId.get(id)||{}).order ?? 1e3);
+    // most popular foundries first (hearts, then clicks), then board order
+    const ford = id => -foundryPop(id, true) * 1e4 + ((byId.get(id)||{}).order ?? 1e3);
     const sorters = {
       popular: (a,b) => popScore(b) - popScore(a) || ford(a.foundryId) - ford(b.foundryId) || (a.order??0) - (b.order??0),
       foundry: (a,b) => ford(a.foundryId) - ford(b.foundryId) || (a.order??0) - (b.order??0),
@@ -1514,7 +1549,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const cardFor = (f, i = 99) => {
       const fd = byId.get(f.foundryId) || {};
       const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel"); if (i < 9) c.style.setProperty("--i", i);
-      const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
+      const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.dataset.clk = f.id; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
       const sh = el("div","fshot");
       const italicPic = f.shotId && f.italicShot && freshWeights(f) && fstate.props.has("Italics"); // the Italics filter shows each font's italic where we have it
       if (f.shotId) { const img = el("img"); img.loading = i < (NARROW ? 3 : 6) ? "eager" : "lazy"; if (i < 2) img.fetchPriority = "high"; onFail(img, () => { const fbk = el("div","fallback", f.name); if (isRTL(f.name)) fbk.dir = "rtl"; return fbk; }); if (italicPic) setItalicImg(img, f, fstate.card); else setImg(img, f, fstate.card); img.alt = (italicPic ? "Italic of " : "") + f.name + " font specimen"; img.decoding = "async"; sh.append(img); }
@@ -1892,7 +1927,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
       fonts = (snap.fonts||[]).filter(f => safeUrl(f.url) && f.name && !ov.get(f.id)?.hidden)
         .map(f => { const o = ov.get(f.id) || {}; return { ...f, url: safeUrl(f.url), name: String(o.name || f.name), ...(o.category ? { category: o.category } : {}) }; });
-      items = clean(snap.foundries); seedPop();
+      items = clean(snap.foundries); seedPop(); countFoundryClicks();
       const d = snap.updatedAt ? new Date(snap.updatedAt) : null;
       $("#status").textContent = $("#status").dataset.base = d ? "Updated " + d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) : "";
       if (votesOn) { $("#optVotes").hidden = false; $("#optFVotes").hidden = false; }
