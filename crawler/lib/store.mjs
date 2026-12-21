@@ -38,8 +38,9 @@ export const slugify = s => String(s || "")
 export const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 
 /* ---------- data.json: one record per line, so git diffs stay small ---------- */
+// (fixes and highlights exist only in the built copy: scripts/site-fixes.mjs)
 export function dump(d) {
-  const L = ["{" + ["updatedAt", "repo"].map(k => JSON.stringify(k) + ":" + JSON.stringify(d[k] ?? null)).join(",") + ","];
+  const L = ["{" + ["updatedAt", "repo", ...["fixes", "highlights"].filter(k => d[k])].map(k => JSON.stringify(k) + ":" + JSON.stringify(d[k] ?? null)).join(",") + ","];
   for (const k of ["foundries", "fonts"]) {
     const rs = d[k] || [];
     L.push(`"${k}":[`);

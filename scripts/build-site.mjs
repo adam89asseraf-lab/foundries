@@ -38,7 +38,8 @@ const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformBody", "sampleTry", "u
   "catalogUrl", "discoverAttemptAt", "discoverFailed"];
 const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; return c; };
 const saved = forSave(data);
-// font fixes and highlighted foundries from admin.html, so the pages needn't wait for Supabase (scripts/site-fixes.mjs)
+// font fixes and highlighted foundries from admin.html, so the pages needn't wait for Supabase (scripts/site-fixes.mjs;
+// dump() in crawler/lib/store.mjs writes only the fields it knows, so a new top-level field has to be added there too)
 const admin = await siteFixes();
 fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
