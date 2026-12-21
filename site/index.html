@@ -1444,6 +1444,19 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const onScroll = () => { if (!pumpNow || pumpQueued) return; pumpQueued = true; setTimeout(() => { pumpQueued = false; pumpNow && pumpNow(); }, 100); };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
+  const HL_GAPS = [3, 4]; // gaps between woven-in cards alternate, so they don't line up in one column of the grid
+  function weaveHL(arr){
+    const q = new Map([...HL.keys()].map(id => [id, []])), rest = [];
+    for (const f of arr) (q.has(f.foundryId) ? q.get(f.foundryId) : rest).push(f);
+    const lanes = [...q.values()].filter(l => l.length); if (!lanes.length || !rest.length) return arr;
+    const out = []; let turn = 0, r = 0, due = 0, g = 0;
+    const nextHL = () => { while (lanes.length) { turn %= lanes.length; const f = lanes[turn].shift(); if (!lanes[turn].length) lanes.splice(turn, 1); else turn++; return f; } return null; };
+    while (out.length < arr.length) {
+      if (out.length >= due && lanes.length) { out.push(nextHL()); due = out.length - 1 + HL_GAPS[g++ % HL_GAPS.length]; }
+      else out.push(r < rest.length ? rest[r++] : nextHL());
+    }
+    return out;
+  }
   function renderFonts(){
     if (io) { io.disconnect(); io = null; } pumpNow = null;
     const byId = new Map(items.map(i => [i.id, i]));
@@ -1543,6 +1556,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // fonts shown as uniform specimens come first (stable, so the chosen order holds within each group);
     // "Most voted" and "Price" stay pure rankings
     if (!["votes", "price"].includes(fstate.sort)) { const u = list.filter(f => f.shot === "uniform"); if (u.length) list = [...u, ...list.filter(f => f.shot !== "uniform")]; }
+    // "Most popular": fonts from highlighted foundries (admin.html → Foundries) are lifted by weaving them in as about every
+    // third or fourth card (HL_GAPS), taking the highlighted foundries in turn (each in its own popularity order), until they run out.
+    // Done inside the uniform and non-uniform groups so the uniform-first look holds; a wall of one foundry never forms.
+    if (fstate.sort === "popular" && !fstate.best && HL.size) { const u = list.filter(f => f.shot === "uniform"); list = [...weaveHL(u), ...weaveHL(list.filter(f => f.shot !== "uniform"))]; }
 
     const out = $("#out"); out.replaceChildren();
     if (!$("#status").dataset.base) $("#status").dataset.base = $("#status").textContent.startsWith("Updated") ? $("#status").textContent : "";
