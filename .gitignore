@@ -4,3 +4,4 @@ _site/
 release-report.md
 review/
 data/looks.json
+data/fallbacks.json
