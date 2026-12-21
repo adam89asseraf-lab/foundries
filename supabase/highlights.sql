@@ -32,3 +32,6 @@ $$;
 drop trigger if exists touch_foundry_highlight on public.foundry_highlights;
 create trigger touch_foundry_highlight before insert or update on public.foundry_highlights
   for each row execute function public.touch_foundry_highlight();
+
+-- refresh the API so it sees the new table straight away
+notify pgrst, 'reload schema';
