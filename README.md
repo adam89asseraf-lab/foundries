@@ -194,7 +194,7 @@ Until `clicks.sql` has been run, the page stops sending clicks after the first 4
 ## Admin: fix fonts yourself
 
 `admin.html` (live at `…/foundries/admin.html`, not linked from the site) lets the owner fix a font's **category**, **name**, or **hide** it, one at a time or in bulk.
-- Changes are stored in Supabase (`font_overrides`) and show on the site straight away. Index and Play read them on load, so no deploy is needed.
+- Changes are stored in Supabase (`font_overrides`) and show on the site at the next visit, no deploy needed. Each deploy copies them (and the highlighted foundries) into `data.json` (`scripts/site-fixes.mjs`), so Index and Play open without waiting for Supabase. The pages then read the live tables in the background: the Fonts tab redraws if something changed and the visitor is still at the top, otherwise at the next filter or sort; Play uses it from the next game opened.
 - **Undo fix** puts the crawler's value back.
 - Signing in uses Supabase Auth with your own email and password, and the session lasts only while the tab is open.
 - Anyone can read the fixes. Only accounts in `public.admins` can write them, which row-level security enforces in the database, not just in the page.

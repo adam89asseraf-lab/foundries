@@ -44,6 +44,14 @@ window.RizzGames = (() => {
   // Every specimen shows the same words at the same size, so it's a fair comparison of the letters.
   // A third of rounds come from a weekly deck of fixed look-alike pairs, so pairs come back and "% agreed" has something to show.
   let bt = null;
+  // play.html has new font lists (a fix from admin.html arrived late): build ours again from them
+  addEventListener("rizz:fonts", () => { btPool.c = null; lfsPool.c = null; btDeck.wk = null; });
+  // the live ratings if they are here within 0.3 s, else last night's from data.json (f.elo: fonts with 10+ matches), so a
+  // slow or silent database never holds up the first pair
+  function eloSoon(ctx) {
+    const baked = () => new Map(ctx.FONTS.filter(f => f.elo).map(f => [f.id, { elo_rating: f.elo.r, matches_played: f.elo.n }]));
+    return Promise.race([R.loadElo(), new Promise(r => setTimeout(() => r(baked()), 300))]);
+  }
   function btPool(ctx) {
     if (!btPool.c) btPool.c = ctx.FONTS.filter(f => f.category && !ctx.LIBS.has(f.foundryId));
     return btPool.c;
@@ -113,7 +121,7 @@ window.RizzGames = (() => {
   }
   async function blindRound(ctx) {
     const { app, el, btn } = ctx;
-    const [elo] = await Promise.all([R.loadElo(), loadLooks()]);
+    const [elo] = await Promise.all([eloSoon(ctx), loadLooks()]);
     const run = bt.run = {};
     let pair = bt.next; bt.next = null;
     if (!pair) { pair = btDeal(ctx, elo); app.replaceChildren(el("p", "empty", "Pouring two fonts…")); await R.imagesReady(pair.map(ctx.shotUrl)); }
@@ -399,6 +407,13 @@ window.RizzGames = (() => {
     run.seen.add(f.id); run.names.add(bare(f)); run.makers.set(f.foundryId, (run.makers.get(f.foundryId) || 0) + 1);
   }
 
+  // the ratings a run is dealt from, and what its "crowd" lines compare with
+  function lfsRate(run, elo) {
+    run.elo = elo; run.snap = new Map(elo);   // ratings as they were before this run, for the "crowd" lines
+    const rated = (run.pool || []).map(f => run.snap.get(f.id)).filter(x => x && x.matches_played >= 5).map(x => x.elo_rating).sort((x, y) => y - x);
+    if (rated.length >= 20) run.favLine = rated[Math.floor(rated.length / 5)];
+  }
+
   async function lfsStart(ctx, group, finalists) {
     const { app, el } = ctx;
     const run = lfs = { kind: finalists ? "final" : "run", step: 0, wins: 0, champ: null, seen: new Set(), names: new Set(), makers: new Map(), winsOf: new Map(), out: [], picks: [], since: 1, pending: [], saved: 0, unsaved: false };
@@ -409,9 +424,9 @@ window.RizzGames = (() => {
       for (let j = 0; j < 2; j++) { const c = el("div", "bt-card lf-card lf-skel"), lab = el("div", "bt-lab"); lab.append(el("span", "", "\u00a0")); c.append(el("figure", "spec gspec"), lab); sk.append(c); }
       app.replaceChildren(lfsBar(ctx, "Which champion stays?", finalists ? finalists.length - 1 : LFS_TAPS, finalists ? null : { text: "…" }).bar, sk);
     } else app.setAttribute("aria-busy", "true");
-    const [elo] = await Promise.all([R.loadElo(), loadLooks()]);
+    const [elo] = await Promise.all([eloSoon(ctx), loadLooks()]);
     if (lfs !== run || !here("stand")) return;
-    run.elo = elo; run.snap = new Map(elo);   // ratings as they were before this run, for the "crowd" lines
+    lfsRate(run, elo);
     let a, b;
     if (finalists) {
       const order = seededShuffle(finalists, String(Math.random()));
@@ -423,9 +438,9 @@ window.RizzGames = (() => {
       a = weighted(run.pool, f => 1 / (1 + (elo.get(f.id)?.matches_played || 0)));
       lfsSee(run, a); b = lfsChallenger(run, a, 0);
       if (!b) { app.removeAttribute("aria-busy"); app.replaceChildren(el("p", "empty", "There aren’t enough fonts for a run right now.")); return; }
-      const rated = run.pool.map(f => run.snap.get(f.id)).filter(x => x && x.matches_played >= 5).map(x => x.elo_rating).sort((x, y) => y - x);
-      if (rated.length >= 20) run.favLine = rated[Math.floor(rated.length / 5)];
     }
+    lfsRate(run, elo);
+    R.loadElo().then(full => { if (full.size && full !== elo) lfsRate(run, full); });   // dealt from last night's ratings: the live ones take over from the next challenger
     lfsSee(run, a); lfsSee(run, b);
     await R.imagesReady([a, b].map(f => ctx.shotUrl(f)));
     if (lfs !== run || !here("stand")) return;

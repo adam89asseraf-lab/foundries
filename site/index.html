@@ -803,6 +803,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const KIND_LABEL = {Foundry:"Foundries", Typeface:"Typefaces", Library:"Libraries & tools"};
   let items = [];           // foundries
   let fonts = [];           // individual typefaces
+  let fontById = new Map(); // font id -> font, kept in step with fonts (setFonts)
   // ---- Votes (Supabase). Paste the project URL and its public anon key to switch voting on; empty = no vote buttons.
   const VOTES = { url: "https://lulglxebjchreghaexjd.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bGdseGViamNocmVnaGFleGpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjMzNTgsImV4cCI6MjExMDk5OTM1OH0.G7g865fMppnvLe9khxq96f67obFMWCdNqHc8jmFX4w4" };
   const votesOn = !!(VOTES.url && VOTES.key);
@@ -912,7 +913,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const slot = $("#lbPair"); slot.replaceChildren();
     if (!it.foundryId) return;
     const all = await loadPairings(); if (!all || $("#lbName").dataset.id !== it.id) return;
-    const best = (all.get(it.id) || []).sort((a, b) => b.rate - a.rate || b.n - a.n).map(p => ({ ...p, f: fonts.find(f => f.id === p.other) })).filter(p => p.f).slice(0, 3);
+    const best = (all.get(it.id) || []).sort((a, b) => b.rate - a.rate || b.n - a.n).map(p => ({ ...p, f: fontById.get(p.other) })).filter(p => p.f).slice(0, 3);
     if (!best.length) return;
     slot.append("Best paired with");
     best.forEach(p => {
@@ -927,9 +928,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let wantFont = null;
   const readFontParam = () => { const m = location.hash.match(/[?&]font=([^&]*)/); wantFont = m ? decodeURIComponent(m[1]) : null; };
   readFontParam();
-  function openFontParam(){
+  // wait = the live admin fixes are still on their way: a font missing now may have been un-hidden since the last deploy
+  function openFontParam(wait){
     if (!wantFont) return;
-    const f = fonts.find(x => x.id === wantFont); wantFont = null; if (f && f.shotId) lightbox(f);
+    const f = fontById.get(wantFont); if (!f && wait) return; wantFont = null; if (f && f.shotId) lightbox(f);
   }
   // foundries are voted on in the same table, under "foundry:<id>"
   const fkey = id => "foundry:" + id;
@@ -981,7 +983,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     return b;
   }
   function paintCmpBtn(b, name){
-    const on = cmp.includes(b.dataset.id); name = name || (fonts.find(x => x.id === b.dataset.id) || {}).name || "font";
+    const on = cmp.includes(b.dataset.id); name = name || (fontById.get(b.dataset.id) || {}).name || "font";
     b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? `Remove ${name} from compare` : `Add ${name} to compare`);
     const card = b.closest(".fcard"); if (card) card.classList.toggle("cmpsel", on);
   }
@@ -992,12 +994,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     saveCmp(); syncCmp();
   }
   function syncCmp(){
-    cmp = cmp.filter(id => fonts.some(f => f.id === id));
-    document.querySelectorAll(".cmpbtn").forEach(b => paintCmpBtn(b));
+    cmp = cmp.filter(id => fontById.has(id));
+    // only the buttons whose state changed: after a long scroll there can be thousands on the page
+    document.querySelectorAll(".cmpbtn").forEach(b => { if (b.getAttribute("aria-pressed") !== String(cmp.includes(b.dataset.id))) paintCmpBtn(b); });
     const tray = $("#cmpTray"), box = $("#cmpThumbs"); box.replaceChildren();
     tray.hidden = !cmp.length; document.body.classList.toggle("tray", !!cmp.length);
     for (const id of cmp) {
-      const f = fonts.find(x => x.id === id); if (!f) continue;
+      const f = fontById.get(id); if (!f) continue;
       const t = el("button","cmpthumb"); t.type = "button"; t.title = "Remove " + f.name; t.setAttribute("aria-label", "Remove " + f.name + " from compare");
       const nmTile = () => { const s = el("span","nm", f.name); s.dir = "auto"; return s; };
       if (f.shotId) { const img = el("img"); img.src = shotUrl(f); img.alt = ""; onFail(img, nmTile); t.append(img); } else t.append(nmTile());
@@ -1013,7 +1016,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     grid.style.setProperty("--cols", cmp.length <= 3 ? cmp.length : cmp.length === 4 ? 2 : 3);
     $("#cmpTitle").textContent = `Comparing ${cmp.length} font${cmp.length === 1 ? "" : "s"}`;
     for (const id of cmp) {
-      const f = fonts.find(x => x.id === id); if (!f) continue;
+      const f = fontById.get(id); if (!f) continue;
       const fd = items.find(i => i.id === f.foundryId) || {};
       const col = el("article","cmpcol");
       const sh = el("div","cshot"), hit = el("button","hit"); hit.type = "button"; hit.title = "View full screen (← → to move between fonts)";
@@ -1050,7 +1053,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       }
       col.append(sh, by, nm, dl, acts); grid.append(col);
     }
-    const list = cmp.map(id => fonts.find(x => x.id === id)).filter(Boolean);
+    const list = cmp.map(id => fontById.get(id)).filter(Boolean);
     const live = list.filter(f => f.gf).length;
     const todo = cmpText ? list.filter(f => !f.gf && canDraw(f) && !paidPv(f.id)) : [];
     const waiting = cmpText ? list.filter(f => !f.gf && (paidPv(f.id) || {}).status === "queued").length : 0;
@@ -1072,7 +1075,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let pvTimer = 0, pvStarted = 0;
   async function drawPaid(){
     const text = pvKey(); if (!text) return;
-    const ids = cmp.map(id => fonts.find(x => x.id === id)).filter(f => f && !f.gf && canDraw(f)).map(f => f.id);
+    const ids = cmp.map(id => fontById.get(id)).filter(f => f && !f.gf && canDraw(f)).map(f => f.id);
     if (!ids.length) return;
     const btn = $("#cmpDraw"); btn.disabled = true;
     try {
@@ -1176,6 +1179,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const setItalicImg = (img, it, w) => { const t = variantUrl(it, ".italic.thumb.webp"), fu = variantUrl(it, ".italic.webp"); img.src = t; if (NARROW) return; img.srcset = t + " 800w, " + fu + " 1600w"; img.sizes = (w || 400) + "px"; };
   const WNAMES = { 100:"Thin", 200:"ExtraLight", 300:"Light", 350:"Book", 400:"Regular", 500:"Medium", 600:"SemiBold", 700:"Bold", 800:"ExtraBold", 900:"Black", 950:"ExtraBlack", 1000:"ExtraBlack" };
   const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const stripsSeen = new Set(); // weight strips already downloaded on this visit
   const pickW = new Map(); // phones: the weight each card was left on, so it survives re-renders and filter changes
   /** Weight scrub on a font card: on desktop the thumbnail is split into one zone per weight and leaving goes back to the
    *  resting picture (the Regular, which is the thumbnail itself); on phones a slim slider along the bottom steps through
@@ -1208,18 +1212,26 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         // a page left open since before the strip was redrawn may expect another number of weights: its frames would
         // land in the wrong places, so that card just keeps its still picture until the page is reloaded
         if (im.naturalWidth && Math.round(im.naturalWidth / 800) !== n) { stale = true; sh.classList.remove("scrub"); sh.querySelectorAll(".wscrub,.wticks,.wlabel,.wslide").forEach(x => x.remove()); return; }
-        layer.style.backgroundImage = `url("${url}")`; ready = true; paint();
+        layer.style.backgroundImage = `url("${url}")`; ready = true; stripsSeen.add(url); paint();
       }).catch(() => { loading = false; });
     };
     const near = w => ws.reduce((a, x, i) => Math.abs(x - w) < Math.abs(ws[a] - w) ? i : a, 0);
     if (!canHover.matches) return weightSlider();
-    const quiet = () => { if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
+    // the strip (~90 KB) downloads once the mouse has stayed on the card for a moment, so sweeping across the grid costs
+    // nothing. Not reset by further moves; at once in Compare (its columns follow each other) and for a strip we already have
+    let waitT = 0;
+    const loadSoon = () => {
+      if (loading || waitT) return;
+      if (opt.onPick || stripsSeen.has(variantUrl(f, ".weights.webp"))) return load();
+      waitT = setTimeout(() => { waitT = 0; if (card.isConnected) load(); }, 150);
+    };
+    const quiet = () => { clearTimeout(waitT); waitT = 0; if (!layer) return; sh.classList.remove("scrub"); at = -1; layer.classList.remove("on"); };
     const leave = () => { const was = at; quiet(); if (was >= 0 && opt.onLeave) opt.onLeave(); };
     card.addEventListener("pointermove", e => {
       if (!canHover.matches || e.pointerType !== "mouse" || stale) return;
       const r = sh.getBoundingClientRect();
       if (e.clientY < r.top || e.clientY > r.bottom - zone) return leave(); // the Examine bar at the bottom keeps its own job
-      build(); load();
+      build(); loadSoon();
       sh.classList.add("scrub");
       const i = Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)));
       if (i !== at) { show(i); if (opt.onPick) opt.onPick(ws[i]); }
@@ -1274,14 +1286,14 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let lbList = [], lbAt = -1, lbMode = null, lbKeep = null, lbFrom = null;
   // Compare opens the viewer with its own fonts; the grid's list comes back when it closes
   function openCmpViewer(id){
-    const list = cmp.map(x => fonts.find(f => f.id === x)).filter(Boolean); const it = list.find(f => f.id === id); if (!it) return;
+    const list = cmp.map(x => fontById.get(x)).filter(Boolean); const it = list.find(f => f.id === id); if (!it) return;
     if (lbMode !== "cmp") lbKeep = lbList;
     lbMode = "cmp"; lbList = list; lbFrom = document.activeElement; lightbox(it);
   }
   function closeLb(){ $("#lb").hidden = true; if (lbMode === "cmp") { lbMode = null; if (lbKeep) lbList = lbKeep; lbKeep = null; if (lbFrom && lbFrom.isConnected && !$("#cmp").hidden) lbFrom.focus(); lbFrom = null; } }
   const lbName = it => { if (!it.foundryId) return it.name; const by = foundryLabel(items.find(i => i.id === it.foundryId) || {}); return it.name + (by ? " · " + by : ""); };
   function lightbox(it){
-    const lb = $("#lb"); lbAt = lbList.indexOf(it);
+    const lb = $("#lb"); lbAt = lbList.findIndex(x => x === it || x.id === it.id); // by id: admin fixes that arrive late rebuild the font objects
     const name = lbName(it);
     const img = lb.querySelector("img"), tx = $("#lbText"); let shotShown = false;
     // opening (not stepping): start on the weight that was being looked at on the card, if any
@@ -1434,7 +1446,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     return c;
   }
 
+  // sliders: the thumb and its label move at once; the cards are rebuilt when it pauses or is let go
+  let slideTimer = 0;
+  const renderSoon = () => { clearTimeout(slideTimer); slideTimer = setTimeout(render, 120); };
+  const renderNow = () => { if (slideTimer) render(); };
+  const paintStyles = () => { $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any"; };
   function render(){
+    clearTimeout(slideTimer); slideTimer = 0; // this redraw covers a waiting slider move
     const t = tab();
     $("#tabFonts").setAttribute("aria-current", t === "fonts" ? "page" : "false");
     $("#tabFoundries").setAttribute("aria-current", t === "foundries" ? "page" : "false");
@@ -1521,7 +1539,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
-    $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any";
+    paintStyles();
     sl.style.setProperty("--p", ((+sl.value - 1) / ((+sl.max - 1) || 1) * 100) + "%");
     const priced = done.filter(f => f.price), maxUsd = Math.max(10, ...priced.map(f => f.price.usd));
     priceRange(Math.ceil(maxUsd / 10) * 10, !priced.length);
@@ -1888,7 +1906,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   out_card(); // apply the saved choice before the first render, whichever tab opens
   const fillSlider = i => i.style.setProperty("--p", ((+i.value - +i.min) / ((+i.max - +i.min) || 1) * 100) + "%");
   for (const id of ["#fStyles"]) { const i = $(id); i.addEventListener("input", () => fillSlider(i)); requestAnimationFrame(() => fillSlider(i)); }
-  $("#fStyles").addEventListener("input", e => { fstate.minStyles = +e.target.value; fstate.limit = PAGE; render(); });
+  $("#fStyles").addEventListener("input", e => { fstate.minStyles = +e.target.value; fstate.limit = PAGE; paintStyles(); renderSoon(); });
+  $("#fStyles").addEventListener("change", renderNow);
   // price range: two thumbs on one track; min at 0 or max at the top means "no limit" on that side
   function priceRange(top, disabled){
     const lo = $("#fPriceMin"), hi = $("#fPriceMax");
@@ -1905,9 +1924,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     let a = +lo.value, b = +hi.value;
     if (a > b) { if (which === "min") a = b; else b = a; } // thumbs can't cross
     fstate.minPrice = a <= 0 ? null : a; fstate.maxPrice = b >= top ? null : b;
-    fstate.limit = PAGE; render();
+    fstate.limit = PAGE; priceRange(top, hi.disabled); renderSoon();
   };
-  $("#fPriceMin").addEventListener("input", onPrice("min"));
+  $("#fPriceMin").addEventListener("input", onPrice("min")); $("#fPriceMin").addEventListener("change", renderNow);
   // personality: four opposite pairs, each a 0–100 range (scores from Claude looking at each screenshot)
   const MOODS = [["Calm","Loud"],["Serious","Playful"],["Classic","Futuristic"],["Clean","Rough"]];
   const moodActive = () => fstate.mood.some(([a, b]) => a > 0 || b < 100);
@@ -1919,8 +1938,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const hi = Object.assign(el("input"), { type:"range", min:0, max:100, step:5, value:100 }); hi.setAttribute("aria-label", `${r} end of ${l}–${r}`);
       const rg = el("div","range"); rg.append(el("div","rtrack"), Object.assign(el("div","rfill"), { id:"fMoodFill"+i }), lo, hi);
       lo.id = "fMoodLo"+i; hi.id = "fMoodHi"+i;
-      const on = which => () => { let a = +lo.value, b = +hi.value; if (a > b) { if (which === "lo") a = b; else b = a; } fstate.mood[i] = [a, b]; fstate.limit = PAGE; render(); };
-      lo.addEventListener("input", on("lo")); hi.addEventListener("input", on("hi"));
+      const on = which => () => { let a = +lo.value, b = +hi.value; if (a > b) { if (which === "lo") a = b; else b = a; } fstate.mood[i] = [a, b]; fstate.limit = PAGE; moodRanges(); renderSoon(); };
+      lo.addEventListener("input", on("lo")); hi.addEventListener("input", on("hi")); lo.addEventListener("change", renderNow); hi.addEventListener("change", renderNow);
       w.append(el("label", "pole", l), rg, el("label", "pole", r)); row.append(w);
     });
   })();
@@ -1931,13 +1950,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const f = $("#fMoodFill"+i); f.style.left = a + "%"; f.style.width = Math.max(0, b - a) + "%";
     });
   }
-  $("#fPriceMax").addEventListener("input", onPrice("max"));
-  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:60 }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
+  $("#fPriceMax").addEventListener("input", onPrice("max")); $("#fPriceMax").addEventListener("change", renderNow);
+  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:PAGE }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
   // search: rebuild the list once typing pauses, not on every letter (each rebuild redraws the filters and every card)
   let qTimer = 0; const afterTyping = fn => { clearTimeout(qTimer); qTimer = setTimeout(fn, 220); };
   $("#fq").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (fstate.q === v) return; fstate.q = v; fstate.limit = PAGE; render(); }); });
   $("#fBest").addEventListener("change", e => { fstate.best = e.target.value || null; fstate.limit = PAGE; window.scrollTo({top:0}); render(); });
-  $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); render(); });
+  $("#fSort").addEventListener("change", e => { fstate.sort = e.target.value; if (e.target.value === "shuffle") shuffleKey = Math.random(); fstate.limit = PAGE; window.scrollTo({top:0}); render(); }); // back to the first batch: redrawing every card scrolled past froze the page
   $("#q").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (state.q === v) return; state.q = v; render(); }); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
   $("#lb").onclick = e => { if (e.target.closest(".lbnav")) { e.stopPropagation(); lbStep(e.target.closest(".lbnav").id === "lbPrev" ? -1 : 1); return; } if (e.target.tagName !== "A" && !e.target.closest(".vote") && !e.target.closest(".lbpair") && !e.target.closest(".lbw")) closeLb(); };
@@ -2019,31 +2038,63 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   /* ---------- data ---------- */
   render();
   $("#status").textContent = "Loading the index…";
+  // every row of a public table, or null when it can't be read
+  async function readLive(path){
+    try {
+      const rows = [];
+      for (let from = 0; ; from += 1000) {
+        const r = await sb(path, { headers: { Range: `${from}-${from+999}` } });
+        if (!r.ok) return null;
+        const page = await r.json(); rows.push(...page);
+        if (page.length < 1000) return rows;
+      }
+    } catch(e) { return null; }
+  }
+  const sameRows = (a, b, keys) => { const flat = rows => JSON.stringify((rows || []).map(r => keys.map(k => r[k] ?? null)).sort((x, y) => x[0] < y[0] ? -1 : 1)); return flat(a) === flat(b); };
+  // always worked out from the untouched list, so undoing a fix on admin.html also undoes it here
+  function setFonts(raw, fixes){
+    const ov = new Map(fixes.map(o => [o.font_id, o]));
+    fonts = (raw||[]).filter(f => safeUrl(f.url) && f.name && !ov.get(f.id)?.hidden)
+      .map(f => { const o = ov.get(f.id) || {}; return { ...f, url: safeUrl(f.url), name: String(o.name || f.name), ...(o.category ? { category: o.category } : {}) }; });
+    fontById = new Map(fonts.map(f => [f.id, f]));
+    seedPop(); countFoundryClicks();
+  }
+  function setHighlights(rows){
+    const known = new Set(items.map(i => i.id));
+    HL = new Map(rows.filter(h => h && known.has(h.foundry_id)).sort((a, b) => (a.position ?? 0) - (b.position ?? 0)).map((h, i) => [h.foundry_id, i]));
+  }
   const clean = arr => (arr||[]).filter(i => safeUrl(i.url)).map(i => ({ ...i, url: safeUrl(i.url), name: String(i.name || nameFromUrl(i.url)), tags: Array.isArray(i.tags) ? i.tags.map(String) : [], typefaces: Array.isArray(i.typefaces) ? i.typefaces.map(String) : [], newReleases: Array.isArray(i.newReleases) ? i.newReleases.map(String) : [] }));
   (async () => {
     try {
-      // fixes made on admin.html (category, name, hidden), read alongside the data
-      const ovReq = VOTES.url ? fetch(VOTES.url + "/rest/v1/font_overrides?select=font_id,category,name,hidden", { headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key } }).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]);
-      // highlighted foundries (admin.html → Foundries); a slow or missing table never holds the page up past 2.5s
-      const hlReq = VOTES.url ? Promise.race([
-        fetch(VOTES.url + "/rest/v1/foundry_highlights?select=foundry_id,position", { headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key } }).then(x => x.ok ? x.json() : []).catch(() => []),
-        new Promise(res => setTimeout(() => res([]), 2500))
-      ]) : Promise.resolve([]);
+      // the owner's font fixes and highlighted foundries (admin.html). data.json carries the copy from the last deploy, so the
+      // cards don't wait for Supabase; the live answer follows in the background. A failed or slow read is null, never
+      // "no fixes": the copy then stays in force.
+      const live = VOTES.url ? Promise.all([readLive("font_overrides?select=font_id,category,name,hidden&order=font_id"), readLive("foundry_highlights?select=foundry_id,position&order=foundry_id")]) : Promise.resolve([null, null]);
+      let liveNow = null; live.then(x => liveNow = x);
       const r = await (window.__dataReq || fetch("data/data.json", { cache: "no-cache" }));
       if (!r.ok) throw new Error(r.status);
       const snap = await r.json();
-      const ov = new Map((await ovReq).map(o => [o.font_id, o]));
-      fonts = (snap.fonts||[]).filter(f => safeUrl(f.url) && f.name && !ov.get(f.id)?.hidden)
-        .map(f => { const o = ov.get(f.id) || {}; return { ...f, url: safeUrl(f.url), name: String(o.name || f.name), ...(o.category ? { category: o.category } : {}) }; });
+      if (!liveNow && !(snap.fixes && snap.highlights)) await Promise.race([live, new Promise(res => setTimeout(res, 2500))]); // built without the copy
       items = clean(snap.foundries);
-      { const known = new Set(items.map(i => i.id)), hls = (await hlReq) || [];
-        HL = new Map((Array.isArray(hls) ? hls : []).filter(h => h && known.has(h.foundry_id)).sort((a, b) => (a.position ?? 0) - (b.position ?? 0)).map((h, i) => [h.foundry_id, i])); }
-      seedPop(); countFoundryClicks();
+      const used = [null, null]; // the fixes and highlights on screen
+      const apply = ([fx, hl]) => { used[0] = fx; used[1] = hl; setFonts(snap.fonts, fx || []); setHighlights(hl || []); };
+      apply([liveNow?.[0] ?? snap.fixes ?? null, liveNow?.[1] ?? snap.highlights ?? null]);
       const d = snap.updatedAt ? new Date(snap.updatedAt) : null;
       $("#status").textContent = $("#status").dataset.base = d ? "Updated " + d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) : "";
       if (votesOn) { $("#optVotes").hidden = false; $("#optFVotes").hidden = false; }
       render(); document.body.classList.remove("boot"); setTimeout(() => document.body.classList.remove("intro"), 1400);
-      loadVotes(); loadTierScores(); syncCmp(); openFontParam();
+      loadVotes(); loadTierScores(); syncCmp(); openFontParam(!liveNow);
+      if (!liveNow) live.then(([fx, hl]) => {
+        const next = [fx ?? used[0], hl ?? used[1]];
+        if (sameRows(next[0], used[0], ["font_id", "category", "name", "hidden"]) && sameRows(next[1], used[1], ["foundry_id", "position"])) { openFontParam(); return; }
+        // changed on admin.html since the last deploy: redraw if the visitor is still at the top (and the intro has played),
+        // otherwise leave the cards where they are until the next filter or sort
+        const redraw = () => { if (document.body.classList.contains("intro")) return setTimeout(redraw, 200);
+          apply(next); syncCmp();
+          if (scrollY < 80 && $("#lb").hidden && $("#cmp").hidden && !document.querySelector(".fpick.open")) render();
+          openFontParam(); };
+        redraw();
+      });
     } catch(e) {
       $("#status").textContent = "The index couldn't load. Reload the page to try again."; document.body.classList.remove("boot", "intro");
     }
