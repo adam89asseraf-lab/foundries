@@ -1,4 +1,4 @@
-// "Possible fallback": for every paid font, the free fonts in the library that look closest to it.
+// "Possible fallback": for every paid font, the one free font in the library that looks closest to it.
 // Every uniform specimen of a script sets the same headline fitted to the same width (crawler/uniform.mjs), so two
 // headlines can be compared as pictures: which way the strokes run in each small patch, plus the letters' weight,
 // width and x-height (scripts/specimen-looks.mjs). A Hebrew headline is only ever compared with a Hebrew one.
@@ -11,8 +11,6 @@ import { ROOT } from "../crawler/lib/store.mjs";
 
 const W = 320, H = 64, CELL = 8, DIRS = 6;      // the headline is squeezed into W×H and read in CELL×CELL patches
 const MIN = 0.85, MIN_HEBREW = 0.82;            // below this the "closest" font no longer looks alike (checked by eye)
-const NEAR_BEST = 0.05;                         // the 2nd and 3rd must be nearly as close as the 1st
-const MAX = 3;
 const isFree = f => !!(f.free || f.gf);        // gf: the build hid its free copy on Google Fonts or Fontshare (dedupe-fonts.mjs)
 const TEXT_KINDS = new Set(["Sans", "Serif", "Slab", "Mono", "Script"]);   // Display can be any of these, so it never clashes
 const EXTRA_SCRIPTS = ["hebrew", "arabic", "cyrillic", "greek"];
@@ -36,7 +34,7 @@ async function strokes(file, [l, t, r, b]) {
   return out;
 }
 
-/** fonts, foundries: from data.json; looks: specimenLooks(fonts). Returns { of: { paidId: [freeId…] }, box: { freeId: [l, t, r, b] } }. */
+/** fonts, foundries: from data.json; looks: specimenLooks(fonts). Returns { of: { paidId: freeId }, box: { freeId: [l, t, r, b] } }. */
 export async function findFallbacks(fonts, looks, foundries = []) {
   // already free some other way (a free foundry, or a price of 0): needs no fallback, but isn't offered as one either,
   // because its licence isn't always as open as Google Fonts' and Fontshare's
@@ -64,22 +62,15 @@ export async function findFallbacks(fonts, looks, foundries = []) {
     for (const a of all) {
       if (!costs(a.f)) continue;
       const kind = a.f.category, needs = EXTRA_SCRIPTS.filter(s => (a.f.scripts || []).includes(s));
-      const ranked = free.map(b => {
-        let dot = 0; for (let i = 0; i < a.s.length; i++) dot += a.s[i] * b.s[i];
-        let score = dot - 0.04 * Math.hypot(a.z[0] - b.z[0], a.z[1] - b.z[1], a.z[2] - b.z[2]);
+      let best = null, top = min;
+      for (const b of free) {
+        let score = 0; for (let i = 0; i < a.s.length; i++) score += a.s[i] * b.s[i];
+        score -= 0.04 * Math.hypot(a.z[0] - b.z[0], a.z[1] - b.z[1], a.z[2] - b.z[2]);
         if (kind !== b.f.category && TEXT_KINDS.has(kind) && TEXT_KINDS.has(b.f.category)) score -= 0.05;
         score -= 0.01 * needs.filter(s => !(b.f.scripts || []).includes(s)).length;   // a fallback should cover the same languages
-        return { b, score };
-      }).sort((p, q) => q.score - p.score);
-      if (!ranked.length || ranked[0].score < min) continue;
-      const names = new Set(), picks = [];
-      for (const p of ranked) {
-        if (picks.length === MAX || p.score < min || p.score < ranked[0].score - NEAR_BEST) break;
-        if (names.has(p.b.f.name)) continue;
-        names.add(p.b.f.name); picks.push(p);
+        if (score >= top) { best = b; top = score; }
       }
-      of[a.f.id] = picks.map(p => p.b.f.id); scores[a.f.id] = picks[0].score;
-      for (const p of picks) box[p.b.f.id] = p.b.box;
+      if (best) { of[a.f.id] = best.f.id; box[best.f.id] = best.box; scores[a.f.id] = top; }
     }
   }
   return { of, box, scores };

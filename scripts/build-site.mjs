@@ -41,7 +41,7 @@ fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, fonts: saved
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
 const looks = await specimenLooks(data.fonts);
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(looks));
-// "Possible fallback" in the font viewer: the free fonts that look closest to each paid one
+// "Possible fallback" in the font viewer: the free font that looks closest to each paid one
 const { of, box } = await findFallbacks(data.fonts, looks, data.foundries);
 fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify({ of, box }));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });

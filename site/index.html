@@ -301,12 +301,12 @@ body.tray.cmpopen .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 90px) * 
 .lightbox #lbPair:empty{display:none}
 .lightbox #lbPair .lbpair{all:unset;cursor:pointer;font:500 13px/1.3 var(--body);text-decoration:underline;text-underline-offset:3px}
 .lightbox #lbPair .lbpair:focus-visible{outline:2px solid #fff;outline-offset:2px}
-/* "Possible fallback": up to three free look-alikes of a paid font, each as its own headline cut from its specimen */
-.lightbox .lbfb{display:flex;align-items:center;gap:10px 14px;color:#fff;cursor:default}
+/* "Possible fallback": the free font closest to a paid one, as its own headline cut from its specimen */
+.lightbox .lbfb{display:flex;align-items:center;gap:14px;color:#fff;cursor:default}
 .lightbox .lbfb[hidden]{display:none}
 .lbfb .fbl{font:400 12px/1.3 var(--mono);opacity:.8;white-space:nowrap}
-.lbfb .fb{all:unset;box-sizing:border-box;cursor:pointer;width:176px;display:grid;gap:5px;min-width:0}
-.lbfb .fbpic{position:relative;height:44px;background:#fff;border-radius:4px;overflow:hidden}
+.lbfb .fb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-width:0}
+.lbfb .fbpic{position:relative;flex:none;width:176px;height:44px;background:#fff;border-radius:4px;overflow:hidden}
 .lbfb .fbpic span{position:absolute;overflow:hidden;left:50%;top:50%;transform:translate(-50%,-50%)}
 .lightbox .lbfb img{position:absolute;max-width:none;max-height:none;border-radius:0;box-shadow:none;background:none}
 .lbfb .fbn{font:500 13px/1.3 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -314,8 +314,8 @@ body.tray.cmpopen .lightbox .lbtext{width:min(1600px,100%,calc((100vh - 90px) * 
 .lbfb .fb:focus-visible,.lbfb .fbback:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .lbfb .fbback{all:unset;cursor:pointer;font:500 13px/1.3 var(--body);padding:8px 0}
 .lightbox.hasfb{background:rgba(10,10,14,.94)}  /* darker, so the names under the pictures don't tangle with the page behind */
-.lightbox.hasfb img{max-height:calc(100vh - 180px)}
-body.tray .lightbox.hasfb img{max-height:calc(100vh - 260px)}
+.lightbox.hasfb img{max-height:calc(100vh - 160px)}
+body.tray .lightbox.hasfb img{max-height:calc(100vh - 240px)}
 .lightbox #lbPos{font:400 12px/1 var(--mono);opacity:.7;font-variant-numeric:tabular-nums}
 /* prev / next: square hairline boxes like the rest of the site's controls, with a drawn arrow. On hover the box inverts
    and the arrow stretches toward where it goes (head moves, shaft grows from the tail); a press, or the ← → keys,
@@ -341,7 +341,6 @@ body.tray .lightbox.hasfb img{max-height:calc(100vh - 260px)}
   body.tray .lightbox{padding-bottom:88px}body.tray.cmpopen .lightbox{padding-bottom:16px}
   .lightbox .lbbar{flex:0 0 100%;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:4px}.lightbox #lbName{flex-basis:100%;order:-1;text-align:center}
   .lightbox .lbfb{flex:0 0 100%;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}.lbfb .fbl{flex-basis:100%;text-align:center}
-  .lbfb .fb{flex:1 1 0;width:auto;max-width:176px}.lbfb .fbpic{height:34px}.lbfb .fbn{text-align:center}
   .lightbox #lbPos{flex-basis:100%;order:1;text-align:center}.lightbox #lbPos:empty{display:none}  /* the "2 / 3260" count always sits alone on the last row of the caption, so it doesn't jump around as the controls change */
 }
 .card .cheadrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
@@ -930,8 +929,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       slot.append(b);
     });
   }
-  // "Possible fallback": the free fonts that look closest to a paid one (scripts/fallbacks.mjs, worked out at build time)
-  // Loaded when the viewer first opens. Opening one shows it in the viewer with a way back to the font it stands in for.
+  // "Possible fallback": the free font that looks closest to a paid one (scripts/fallbacks.mjs, worked out at build time)
+  // Loaded when the viewer first opens. Opening it shows it in the viewer with a way back to the font it stands in for.
   let fallbacks = null, fbFrom = null;
   const loadFallbacks = () => fallbacks || (fallbacks = fetch("data/fallbacks.json").then(r => r.ok ? r.json() : null).catch(() => null));
   function fbPic(f, [l, t, r, b], w, h){
@@ -950,16 +949,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       row.append(b); row.hidden = false; return;
     }
     const all = await loadFallbacks(); if (!all || lb.hidden || $("#lbName").dataset.id !== it.id) return;
-    const list = (all.of[it.id] || []).map(id => fonts.find(f => f.id === id)).filter(f => f && f.shotId && all.box[f.id]);
-    if (!list.length) return;
-    row.append(el("span","fbl","Possible fallback"));
-    const small = innerWidth <= 600, w = small ? Math.min(176, (innerWidth - 32 - 8 * (list.length - 1)) / list.length) : 176;
-    list.forEach(f => {
-      const b = el("button","fb"); b.type = "button"; b.setAttribute("aria-label", `${f.name}, free. Open it`);
-      b.append(fbPic(f, all.box[f.id], w - 20, small ? 20 : 26), el("span","fbn", f.name));
-      b.onclick = e => { e.stopPropagation(); fbFrom = it; lightbox(f); };
-      row.append(b);
-    });
+    const f = fonts.find(x => x.id === all.of[it.id]); if (!f || !f.shotId || !all.box[f.id]) return;
+    const b = el("button","fb"); b.type = "button"; b.setAttribute("aria-label", `${f.name}, free. Open it`);
+    b.append(fbPic(f, all.box[f.id], 156, 26), el("span","fbn", f.name));
+    b.onclick = e => { e.stopPropagation(); fbFrom = it; lightbox(f); };
+    row.append(el("span","fbl","Possible fallback"), b);
     row.hidden = false; lb.classList.add("hasfb");
   }
   // #fonts?font=<id> opens that font in the viewer (the games link here)
