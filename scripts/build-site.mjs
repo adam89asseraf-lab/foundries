@@ -7,6 +7,7 @@ import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "
 import { specimenLooks } from "./specimen-looks.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
 import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
+import { siteFixes } from "./site-fixes.mjs";
 const out = path.join(ROOT, "_site");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "data"), { recursive: true });
@@ -36,9 +37,11 @@ const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformBody", "sampleTry", "u
   "catalogUrl", "discoverAttemptAt", "discoverFailed"];
 const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; return c; };
 const saved = forSave(data);
-fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
+// font fixes and highlighted foundries from admin.html, so the pages needn't wait for Supabase (scripts/site-fixes.mjs)
+const admin = await siteFixes();
+fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(await specimenLooks(data.fonts)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts)`);
+console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);
