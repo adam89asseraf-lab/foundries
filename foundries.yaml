@@ -421,6 +421,9 @@ foundries:
     addedAt: 2026-11-22T08:00:00Z
     price: 35 USD
     fonts:
+      hand-gothic: { category: Serif }
+      bn-nord: { category: Serif }
+      bn-mainz: { category: Serif }
       bn-finland: { category: Serif }
       harrold: { category: Serif, testerName: BN Harrold }
       hellmade: { category: Display }
@@ -595,6 +598,8 @@ foundries:
     order: 53
     addedAt: 2026-11-22T08:00:00Z
     price: 50 EUR
+    fonts:
+      stravinsky: { category: Serif }
   - id: emtype
     name: Emtype
     url: https://emtype.net/
@@ -626,6 +631,7 @@ foundries:
     catalogUrl: https://weltkern.com/typefaces
     fontLinkPattern: /typefaces/[^/]+$
     fonts:
+      ghost: { category: Serif }
       everett: { category: Sans }
   - id: typeverything
     name: Typeverything
@@ -641,6 +647,17 @@ foundries:
     order: 59
     addedAt: 2026-11-22T08:00:00Z
     price: 60 USD
+    fonts:
+      punch: { category: Serif }
+      orleans: { category: Serif }
+      mcclatchy: { category: Serif }
+      guardian-egyptian: { category: Serif }
+      giorgio: { category: Serif }
+      frame: { category: Serif }
+      delusse: { category: Serif }
+      dala-floda: { category: Serif }
+      canela: { category: Serif }
+      austin: { category: Serif }
   - id: dan-reisinger
     name: דן ריזינגר
     by: Dan Reisinger
@@ -941,6 +958,8 @@ foundries:
     kind: Foundry
     order: 79
     addedAt: 2026-11-22T08:00:00Z
+    fonts:
+      sirca: { category: Serif }
   - id: swiss-typefaces
     name: Swiss Typefaces
     url: https://www.swisstypefaces.com/
@@ -966,7 +985,7 @@ foundries:
     addedAt: 2026-11-22T08:00:00Z
     price: 45 GBP
     fonts:
-      ashcroft: { category: Sans }
+      ashcroft: { category: Serif }
   - id: type-mania
     name: Type Mania
     url: https://typemania.eu/
@@ -1465,6 +1484,9 @@ foundries:
       - { url: "https://pangrampangram.com/products/casa-stencil", name: "Casa Stencil" }
       - { url: "https://pangrampangram.com/products/chronos-serif", name: "Chronos Serif" }
     fonts:
+      acma: { category: Serif }
+      woodland: { category: Serif }
+      grafier: { category: Serif }
       air: { category: Sans }
       altera: { category: Sans }
       bitmap-fonts: { category: Display }
@@ -1685,6 +1707,7 @@ foundries:
       - { url: "https://www.typotheque.com/fonts/fedra-mono", name: "Fedra Mono" }
       - { url: "https://www.typotheque.com/fonts/fedra-sans", name: "Fedra Sans" }
     fonts:
+      valter: { category: Serif }
       pristine: { category: Sans }
       chairman-display: { category: Sans }
       zed-text-semi-wide: { category: Sans }
@@ -1704,7 +1727,7 @@ foundries:
       munchenstein-text: { category: Sans }
       munchenstein-display: { category: Sans }
       ping-round: { category: Sans }
-      rapida: { category: Sans }
+      rapida: { category: Serif }
       maro: { category: Serif }
       riggs-condensed: { category: Sans }
       mississippi: { category: Display }
@@ -1752,7 +1775,7 @@ foundries:
       delvard-display: { category: Sans }
       marlene-grande: { category: Serif }
       delvard-gradient: { category: Display }
-      charlie: { category: Sans }
+      charlie: { category: Serif }
       nota: { category: Sans }
       nara: { category: Serif }
       klimax: { category: Sans }

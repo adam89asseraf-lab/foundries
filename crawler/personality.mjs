@@ -31,7 +31,8 @@ const PROMPT = `This is a screenshot of a typeface's specimen (sometimes the fou
 - classic_futuristic: 0 = classic, traditional, historical … 100 = futuristic, techno, experimental
 - clean_rough: 0 = clean, precise, smooth … 100 = rough, textured, distressed, hand-made
 Use the whole range; 50 means truly in between.
-Also give its category: Sans, Serif, Slab, Mono, Display (decorative, stencil, pixel, blackletter, heavily stylised) or Script (handwritten, brush, calligraphic).`;
+Also give its category: Sans, Serif, Slab, Mono, Display (decorative, stencil, pixel, blackletter, heavily stylised) or Script (handwritten, brush, calligraphic).
+Flared, glyphic or wedge-serif letters (stroke ends that widen into small serifs, as in Albertus) count as Serif, not Sans; a plain sans with some stroke contrast stays Sans.`;
 
 /** @returns {Promise<{mood:number[], category:string}|null>} scores in AXES order, plus a category */
 export async function ratePersonality(font) {

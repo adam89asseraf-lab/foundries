@@ -7,7 +7,8 @@ const RULES = [
   ["Slab", /\bslab(\s?serif)?\b/gi, 3],
   ["Script", /\b(script|handwrit\w*|brush|calligraph\w*|hand-?lettered|cursive)\b/gi, 2],
   ["Sans", /\b(sans(-|\s)?serif|sans|grotesk|grotesque|grotesk\w*|neo-?grotesk\w*|geometric sans|humanist sans|gothic)\b/gi, 2],
-  ["Serif", /\b(?<!sans[\s-]?)(?<!slab[\s-]?)(serif|didone|antiqua|old-?style|transitional serif|modern serif|garalde)\b/gi, 2],
+  ["Serif", /\b(?<!sans[\s-]?)(?<!slab[\s-]?)(serif|didone|antiqua|old-?style|transitional serif|modern serif|garalde|glyphic|incised|lapidary|wedge[\s-]?serif|flare[d]?[\s-]?serif)\b/gi, 2],
+  // flared / glyphic designs (Optima, Albertus, Sirca, Ashcroft) read as serifs on Foundrizz, not sans
   ["Display", /\b(display|decorative|stencil|blackletter|fraktur|headline\s+typeface|poster)\b/gi, 1],
 ];
 

@@ -89,6 +89,8 @@ jobs:
           node crawler/cast-scores.mjs
           # head-to-head games: each font's Elo rating, for the "Most popular" order (skips itself if Supabase can't be read)
           node crawler/elo-scores.mjs
+          # hearts + tier lists: a popularity snapshot, so "Most popular" shows in its final order from the first paint
+          node crawler/pop-scores.mjs
 
       - name: Commit changes
         if: always()
