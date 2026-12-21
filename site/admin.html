@@ -85,6 +85,22 @@ label.f{display:grid;gap:6px;font:500 11px/1.4 var(--mono);text-transform:upperc
 input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 .more{display:flex;justify-content:center;padding:24px 0 80px}
 .empty{color:var(--muted);padding:40px 0}
+/* Fonts / Foundries switch */
+.views{display:inline-flex;margin-top:20px}
+.views button{height:38px;padding:0 16px;border:1px solid var(--ink);background:transparent;cursor:pointer;font:600 14px/1 var(--body)}
+.views button + button{margin-left:-1px}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* foundries view */
+.hlhead{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:22px 0 8px}
+.hlnote{color:var(--muted);font-size:14px;margin:4px 0 0;max-width:640px}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr) 120px 92px 90px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.frow.on{background:color-mix(in srgb, var(--accent) 6%, transparent)}
+.frow .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-weight:600;color:var(--muted);font-size:13px;padding:8px;text-align:center}
+.moves{display:flex;gap:4px}
+.moves .btn{width:36px;padding:0;justify-content:center}
+.notice{border:1px solid var(--bad);color:var(--bad);padding:12px 14px;margin:16px 0;font-size:14px}
+.notice code{font:400 13px var(--mono)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 .toast.show{opacity:1}
 @media (max-width:900px){
@@ -93,6 +109,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   .row .sel,.row .hide,.row .state{grid-column:3}
   .row .state{text-align:left}
   .sel{max-width:none;flex:1 1 140px}
+  .frow{grid-template-columns:110px minmax(0,1fr);row-gap:8px}
+  .frow .moves,.frow .hide,.frow .state{grid-column:2}
+  .frow .state{text-align:left}
 }
 </style>
 </head>
@@ -106,7 +125,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 
   <form class="login" id="login" hidden autocomplete="on">
     <h1>Sign in</h1>
-    <p>Fix font categories, names and hidden fonts. Only the owner's account can make changes.</p>
+    <p>Fix font categories, names and hidden fonts, and pick the foundries to highlight. Only the owner's account can make changes.</p>
     <label class="f">Email<input class="inp" id="email" type="email" autocomplete="username" required></label>
     <label class="f">Password<input class="inp" id="password" type="password" autocomplete="current-password" required></label>
     <p class="err" id="loginErr" role="alert"></p>
@@ -114,6 +133,14 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   </form>
 
   <main id="app" hidden>
+    <div class="views" role="group" aria-label="What to edit"><button type="button" id="vFonts" aria-pressed="true">Fonts</button><button type="button" id="vFoundries" aria-pressed="false">Foundries</button></div>
+    <section id="foundriesView" hidden>
+      <p class="hlnote">Highlighted foundries come first on the site's Foundries and Libraries tabs (under Board order), in the order below, with a Featured tag.</p>
+      <div id="hlNotice"></div>
+      <div class="bar"><input class="inp" id="fq2" type="search" placeholder="Search foundries…" aria-label="Search foundries"></div>
+      <div id="frows"></div>
+    </section>
+    <section id="fontsView">
     <div class="bar">
       <input class="inp" id="q" type="search" placeholder="Search fonts, foundries or ids…" aria-label="Search">
       <select class="sel" id="fFoundry" aria-label="Foundry"><option value="">All foundries</option></select>
@@ -135,6 +162,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     </div>
     <div class="rows" id="rows"></div>
     <div class="more"><button class="btn" id="more" type="button" hidden>Show more</button></div>
+    </section>
   </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -194,6 +222,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 
   /* ---------- data ---------- */
   let FONTS = [], OV = new Map(), MAKER = new Map(), shown = PAGE;
+  let SHOPS = [], NFONTS = new Map(), HLS = [], HLERR = null; // foundries view: every foundry/library, font counts, highlighted ids in order
   const sel = new Set();
   const eff = f => { const o = OV.get(f.id) || {}; return { category: o.category || f.category || "", name: o.name || f.name, hidden: !!o.hidden }; };
 
@@ -202,19 +231,24 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     if (ok !== true) { signedOut("This account can sign in but can't make changes. Add it to the admins list (see README → Admin)."); return; }
     $("#login").hidden = true; $("#who").textContent = session.email; $("#who").hidden = false; $("#signout").hidden = false;
     $("#rows").replaceChildren(el("p", "empty", "Loading fonts…")); $("#app").hidden = false;
-    const [snap, rows] = await Promise.all([fetch("data/data.json", { cache: "no-cache" }).then(r => r.json()), api("/rest/v1/font_overrides?select=*")]);
+    // highlights get their own catch: a missing table (highlights.sql not run yet) must not break font fixes
+    const [snap, rows, hls] = await Promise.all([fetch("data/data.json", { cache: "no-cache" }).then(r => r.json()), api("/rest/v1/font_overrides?select=*"),
+      api("/rest/v1/foundry_highlights?select=foundry_id,position").catch(e => { HLERR = e.message || "error"; return []; })]);
     for (const f of snap.foundries || []) MAKER.set(f.id, f.kind === "Typeface" ? (f.by || f.name) : f.name);
+    SHOPS = (snap.foundries || []).filter(f => f.kind !== "Typeface");
+    NFONTS = new Map(); for (const f of snap.fonts || []) if (f.shotId) NFONTS.set(f.foundryId, (NFONTS.get(f.foundryId) || 0) + 1);
+    HLS = (hls || []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || String(a.foundry_id).localeCompare(String(b.foundry_id))).map(h => h.foundry_id);
     FONTS = (snap.fonts || []).filter(f => f.name).sort((a, b) => (MAKER.get(a.foundryId) || "").localeCompare(MAKER.get(b.foundryId) || "") || a.name.localeCompare(b.name));
     OV = new Map((rows || []).map(o => [o.font_id, o]));
     const fsel = $("#fFoundry");
     [...new Set(FONTS.map(f => f.foundryId))].sort((a, b) => (MAKER.get(a) || a).localeCompare(MAKER.get(b) || b))
       .forEach(id => fsel.append(Object.assign(el("option", "", MAKER.get(id) || id), { value: id })));
-    readUrl(); draw();
+    readUrl(); draw(); drawFoundries(); setView(new URLSearchParams(location.hash.slice(1)).get("view") === "foundries" ? "foundries" : "fonts");
   }
 
   /* ---------- filters (kept in the URL hash, so a reload keeps your place) ---------- */
   function readUrl() { const p = new URLSearchParams(location.hash.slice(1)); $("#q").value = p.get("q") || ""; $("#fFoundry").value = p.get("foundry") || ""; $("#fCat").value = p.get("cat") || ""; }
-  function writeUrl() { const p = new URLSearchParams(); if ($("#q").value) p.set("q", $("#q").value); if ($("#fFoundry").value) p.set("foundry", $("#fFoundry").value); if ($("#fCat").value) p.set("cat", $("#fCat").value); history.replaceState(null, "", "#" + p); }
+  function writeUrl() { const p = new URLSearchParams(); if (!$("#foundriesView").hidden) p.set("view", "foundries"); if ($("#q").value) p.set("q", $("#q").value); if ($("#fFoundry").value) p.set("foundry", $("#fFoundry").value); if ($("#fCat").value) p.set("cat", $("#fCat").value); history.replaceState(null, "", "#" + p); }
   function list() {
     const q = $("#q").value.trim().toLowerCase(), fd = $("#fFoundry").value, cat = $("#fCat").value;
     return FONTS.filter(f => {
@@ -293,6 +327,63 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   }
   const clear = f => save(f, { category: null, name: null, hidden: false });
   function refreshRow(f) { const old = document.querySelector(`.row[data-id="${CSS.escape(f.id)}"]`); if (old) old.replaceWith(row(f)); $("#count").textContent = `${list().length.toLocaleString()} fonts · ${OV.size} fixed here`; }
+
+  /* ---------- foundries: highlight (feature) chosen foundries ---------- */
+  function setView(v) {
+    $("#fontsView").hidden = v !== "fonts"; $("#foundriesView").hidden = v !== "foundries";
+    $("#vFonts").setAttribute("aria-pressed", v === "fonts"); $("#vFoundries").setAttribute("aria-pressed", v === "foundries");
+    writeUrl();
+  }
+  $("#vFonts").onclick = () => setView("fonts"); $("#vFoundries").onclick = () => setView("foundries");
+  $("#fq2").addEventListener("input", () => drawFoundries());
+  const shopShot = s => s.shotId ? "shots/" + s.shotId.split("/").map(encodeURIComponent).join("/") + ".thumb.webp" + (s.shotAt ? "?v=" + (Date.parse(s.shotAt) || 0) : "") : null;
+  function drawFoundries() {
+    const n = $("#hlNotice"); n.replaceChildren();
+    if (HLERR) { const d = el("div", "notice", "Highlights can't be saved yet: run "); d.append(el("code", "", "supabase/highlights.sql"), " once in the Supabase SQL editor, then reload. (" + HLERR + ")"); n.append(d); }
+    const q = $("#fq2").value.trim().toLowerCase(), byId = new Map(SHOPS.map(s => [s.id, s]));
+    const match = s => !q || (s.name + " " + s.id + " " + (s.kind || "")).toLowerCase().includes(q);
+    const box = $("#frows"); box.replaceChildren();
+    box.append(el("div", "hlhead", `Highlighted · ${HLS.length}`));
+    if (!HLS.length) box.append(el("p", "empty", "None yet. Tick Highlight on a foundry below."));
+    HLS.forEach((id, i) => { const s = byId.get(id); if (!s || match(s)) box.append(frow(s || { id, name: id + " (no longer listed)", missing: true }, i)); });
+    const rest = SHOPS.filter(s => !HLS.includes(s.id) && match(s)).sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name));
+    box.append(el("div", "hlhead", `Everything else · ${rest.length}`));
+    rest.forEach(s => box.append(frow(s, -1)));
+  }
+  function frow(s, i) {
+    const on = i >= 0, r = el("div", "frow" + (on ? " on" : "")); r.dataset.id = s.id;
+    const sp = el("a", "spec"); if (s.url) { sp.href = s.url; sp.target = "_blank"; sp.rel = "noopener noreferrer"; sp.title = "Open the foundry's site"; }
+    const src = shopShot(s); if (src) { const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; sp.append(img); } else sp.append(el("span", "fallback", s.name));
+    const meta = el("div", "meta"); meta.append(el("div", "nm", s.name));
+    const nf = NFONTS.get(s.id) || 0;
+    meta.append(el("div", "by", (s.kind === "Library" ? "Library" : "Foundry") + (nf ? ` · ${nf} font${nf === 1 ? "" : "s"}` : "") + " · " + s.id));
+    const mv = el("div", "moves");
+    if (on) {
+      const up = el("button", "btn small", "↑"), dn = el("button", "btn small", "↓");
+      up.type = dn.type = "button"; up.setAttribute("aria-label", "Move " + s.name + " up"); dn.setAttribute("aria-label", "Move " + s.name + " down");
+      up.disabled = i === 0; dn.disabled = i === HLS.length - 1;
+      up.onclick = () => move(i, -1); dn.onclick = () => move(i, 1);
+      mv.append(up, dn);
+    }
+    const hl = el("label", "hide"); const hk = el("input"); hk.type = "checkbox"; hk.checked = on; hl.append(hk, s.missing ? "Keep" : "Highlight");
+    hk.onchange = () => setHighlight(s.id, hk.checked);
+    r.append(sp, meta, mv, hl, el("span", "state"));
+    return r;
+  }
+  // every change rewrites the whole list's positions in one request, so a reorder can never half-apply
+  let hlBusy = false;
+  async function saveHighlights(next, removed) {
+    if (hlBusy) return; hlBusy = true;
+    const before = HLS; HLS = next; drawFoundries();
+    try {
+      if (removed) await api("/rest/v1/foundry_highlights?foundry_id=eq." + encodeURIComponent(removed), { method: "DELETE" });
+      if (next.length) await api("/rest/v1/foundry_highlights?on_conflict=foundry_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(next.map((id, position) => ({ foundry_id: id, position }))) });
+      HLERR = null; toast("Saved. The site shows it on the next page load.");
+    } catch (e) { HLS = before; toast("That change didn't save: " + e.message); }
+    finally { hlBusy = false; drawFoundries(); }
+  }
+  const setHighlight = (id, on) => on ? saveHighlights([...HLS.filter(x => x !== id), id]) : saveHighlights(HLS.filter(x => x !== id), id);
+  const move = (i, d) => { const next = HLS.slice(), j = i + d; if (j < 0 || j >= next.length) return; [next[i], next[j]] = [next[j], next[i]]; saveHighlights(next); };
 
   /* ---------- bulk ---------- */
   function paintBulk() { $("#bulk").hidden = !sel.size; $("#bulkN").textContent = `${sel.size} selected`; }

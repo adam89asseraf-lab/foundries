@@ -133,6 +133,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .tag.price{border-color:var(--ink);font-variant-numeric:tabular-nums}
 .card:hover .tag.price{border-color:currentColor}
 .tag.new{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tag.featured{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .newline{font-size:13px;color:var(--accent);font-weight:600}
 .card:hover .newline{color:var(--paper)}
 .chip.newchip[aria-pressed="false"]{border-color:var(--accent);color:var(--accent)}
@@ -367,7 +368,7 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .tags.joined .tag + .tag{margin-left:-1px}
 .tag.price{border-color:var(--ink)}
 /* a dark-edged tag sits on top of its neighbours in a joined strip, so its edge is never cut by the next tag's grey one */
-.tags.joined .tag.price,.tags.joined .tag.new,.tags.joined .tag[aria-pressed="true"]{position:relative;z-index:1}
+.tags.joined .tag.price,.tags.joined .tag.new,.tags.joined .tag.featured,.tags.joined .tag[aria-pressed="true"]{position:relative;z-index:1}
 /* font card: no box; screenshot in its own rounded frame; small mono foundry above the name */
 .fcard{background:transparent;border:0;border-radius:0;overflow:visible}
 .fcard .fshot{border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -1104,6 +1105,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   // phones (one column): fewer cards per batch, so a search or filter rebuilds ~18 cards rather than 60
   const NARROW = matchMedia("(max-width:600px)").matches;
   const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
+  let HL = new Map(); // highlighted foundry id → position, from Supabase foundry_highlights
   const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
   let shuffleKey = Math.random();
   const state = { q:"", kind:null, onlyNew:false, tags:new Set(), sort:"order", view:"grid" };
@@ -1347,8 +1349,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       }
       return true;
     });
+    // highlighted foundries (admin.html → Foundries) lead the default "Board order", in the order picked there
+    const hl = id => HL.has(id) ? HL.get(id) : Infinity;
     const by = {
-      order: (a,b) => (a.order ?? 1e9) - (b.order ?? 1e9),
+      order: (a,b) => (hl(a.id) - hl(b.id) || 0) || (a.order ?? 1e9) - (b.order ?? 1e9),
       az: (a,b) => String(a.name).localeCompare(String(b.name), undefined, {sensitivity:"base"}),
       new: (a,b) => String(b.addedAt||"").localeCompare(String(a.addedAt||"")) || (b.order??0)-(a.order??0),
       votes: (a,b) => foundryPop(b.id) - foundryPop(a.id) || (a.order ?? 1e9) - (b.order ?? 1e9)
@@ -1391,6 +1395,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (isNew(it)) foot.append(el("div","newline", "New: " + it.newReleases.slice(0,4).join(", ")));
     const line = el("div","footline");
     const tags = el("div","tags joined");
+    if (HL.has(it.id)) { const t = el("span","tag featured","Featured"); t.title = "Highlighted by Found rizz"; tags.append(t); }
     if (isNew(it)) tags.append(el("span","tag new","New"));
     (it.tags||[]).forEach(t => { const b = el("button","tag tagbtn",t); b.type = "button"; b.title = "Show only " + t; b.setAttribute("aria-pressed", state.tags.has(t)); b.onclick = e => { e.preventDefault(); e.stopPropagation(); state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t); window.scrollTo({top:0}); render(); }; tags.append(b); });
     if (it.price && !(it.price.amount === 0 && (it.tags||[]).includes("Free"))) { const t = el("span","tag price", fmtPrice(it.price)); t.title = "Basic price for one weight"; tags.append(t); }
@@ -1921,13 +1926,21 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     try {
       // fixes made on admin.html (category, name, hidden), read alongside the data
       const ovReq = VOTES.url ? fetch(VOTES.url + "/rest/v1/font_overrides?select=font_id,category,name,hidden", { headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key } }).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]);
+      // highlighted foundries (admin.html → Foundries); a slow or missing table never holds the page up past 2.5s
+      const hlReq = VOTES.url ? Promise.race([
+        fetch(VOTES.url + "/rest/v1/foundry_highlights?select=foundry_id,position", { headers: { apikey: VOTES.key, Authorization: "Bearer " + VOTES.key } }).then(x => x.ok ? x.json() : []).catch(() => []),
+        new Promise(res => setTimeout(() => res([]), 2500))
+      ]) : Promise.resolve([]);
       const r = await (window.__dataReq || fetch("data/data.json", { cache: "no-cache" }));
       if (!r.ok) throw new Error(r.status);
       const snap = await r.json();
       const ov = new Map((await ovReq).map(o => [o.font_id, o]));
       fonts = (snap.fonts||[]).filter(f => safeUrl(f.url) && f.name && !ov.get(f.id)?.hidden)
         .map(f => { const o = ov.get(f.id) || {}; return { ...f, url: safeUrl(f.url), name: String(o.name || f.name), ...(o.category ? { category: o.category } : {}) }; });
-      items = clean(snap.foundries); seedPop(); countFoundryClicks();
+      items = clean(snap.foundries);
+      { const known = new Set(items.map(i => i.id)), hls = (await hlReq) || [];
+        HL = new Map((Array.isArray(hls) ? hls : []).filter(h => h && known.has(h.foundry_id)).sort((a, b) => (a.position ?? 0) - (b.position ?? 0)).map((h, i) => [h.foundry_id, i])); }
+      seedPop(); countFoundryClicks();
       const d = snap.updatedAt ? new Date(snap.updatedAt) : null;
       $("#status").textContent = $("#status").dataset.base = d ? "Updated " + d.toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) : "";
       if (votesOn) { $("#optVotes").hidden = false; $("#optFVotes").hidden = false; }
