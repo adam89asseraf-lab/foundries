@@ -188,6 +188,14 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .fplist li.fav.off .bx{border-color:var(--line)}
 .fpkeys{display:flex;flex-wrap:wrap;gap:14px;padding:9px 12px;border-top:1px solid var(--line);font:500 11px/1 var(--mono);text-transform:uppercase;color:var(--muted)}
 @media (hover:none){.fpkeys{display:none}}
+/* sort menus: the native select stays as the source of truth; its open menu is drawn like the foundry picker (Adam, 2026-12-21) */
+.sdd{position:relative;flex:0 0 auto;min-width:0}
+.sdd[hidden],.sdd > select{display:none!important}
+.sddbtn{display:flex;align-items:center;width:100%;height:38px;padding:0 26px 0 8px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:400 15px/1.45 var(--ui);letter-spacing:.01em;text-align:left;cursor:pointer;position:relative}
+.sddbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sddbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sdd.open .fpchev{transform:rotate(180deg)}
+.sdd .fppanel{left:auto;right:0;width:max(100%,280px)}
 .morefonts{position:relative;z-index:2;justify-self:start;margin-top:2px}
 
 /* List */
@@ -253,6 +261,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
   .fppanel{position:static;width:auto;box-shadow:none;margin-top:6px}
   .fplist{max-height:44vh}
   .fplist li{padding:12px}
+  .sdd .fppanel{width:auto}
   header.mast{padding-top:20px}
   .mast h1{font-size:60px}
   .stats{gap:16px}.stats b{font-size:22px}
@@ -556,7 +565,7 @@ header.mast{border-bottom:0;padding:32px 0 20px;gap:24px}
 #fontBar .bar-row:first-child{padding:16px 0 0;gap:16px;flex-wrap:nowrap;align-items:flex-start}
 #fontBar .bar-row:first-child .search{flex:1 1 0;min-width:0}
 #fontBar #fPick{flex:1 1 0;max-width:none;min-width:0}
-#fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:0 0 206px;max-width:206px;min-width:0}
+#fontBar #lPick,#fontBar .sdd{flex:0 0 206px;max-width:206px;min-width:0}
 .search input{font:400 15px/1.45 var(--ui);letter-spacing:.01em}
 .fpinput,select.ctl{font:400 15px/1.45 var(--ui);letter-spacing:.01em}
 select.ctl{height:38px}
@@ -584,7 +593,7 @@ select.ctl{height:38px}
 /* foundries bar: one row — search, divider, sort (200), grid size */
 #foundryBar .bar-row:first-child{padding:12px 0;gap:10px;flex-wrap:nowrap}
 #foundryBar .search{flex:1 1 0;min-width:0}
-#foundryBar #sort{flex:0 0 200px}
+#foundryBar .sdd{flex:0 0 200px}
 #foundryBar .gsize{padding-left:8px}
 .vsep{width:1px;height:24px;background:var(--line);flex:none}
 .tagrow{padding:0 0 12px!important;gap:10px!important}
@@ -628,8 +637,8 @@ select.ctl{height:38px}
   .tabs-main .seg2 a{padding:10px 14px}
   .tabs-main .seg2 a .n{display:none}  /* the stats row above already shows the counts */
   #fontBar .bar-row:first-child,#foundryBar .bar-row:first-child{flex-wrap:wrap;padding:8px 0;gap:8px}
-  #fontBar #fPick,#fontBar #lPick,#fontBar #fSort,#fontBar #fBest,#foundryBar #sort{flex:1 1 100%;max-width:none}
-  #fontBar #lPick,#fontBar #fSort,#fontBar #fBest{flex:1 1 40%;min-width:0} /* language and sort share one line (Adam, 2026-12-09) */
+  #fontBar #fPick,#fontBar #lPick,#fontBar .sdd,#foundryBar .sdd{flex:1 1 100%;max-width:none}
+  #fontBar #lPick,#fontBar .sdd{flex:1 1 40%;min-width:0} /* language and sort share one line (Adam, 2026-12-09) */
   .filtersBtn{height:38px;padding:0 16px;gap:6px;border-color:var(--ink)}
   .filtersBtn .n{font:400 11px/1.3 var(--tagmono);padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
   .vsep{display:none}
@@ -1717,6 +1726,60 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const ids = [...fstate.foundries], h = "#fonts" + (ids.length ? "?foundry=" + ids.map(encodeURIComponent).join(",") : "");
     if (location.hash !== h && !(h === "#fonts" && !location.hash)) history.replaceState(null, "", h);
   }
+  // sort menus: a button + panel drawn like the foundry picker over a hidden native <select>.
+  // The select stays the source of truth: code that sets .value, .hidden or rebuilds options keeps working, and picks fire its "change" event.
+  function enhanceSelect(sel, title){
+    const wrap = el("div", "sdd"), btn = el("button", "sddbtn"), lab = el("span");
+    const panel = el("div", "fppanel"), head = el("div", "fphead", title), list = el("ul", "fplist");
+    const keys = el("div", "fpkeys"); keys.setAttribute("aria-hidden", "true");
+    keys.append(el("span", null, "↑↓ move"), el("span", null, "Enter select"), el("span", null, "Esc close"));
+    const lid = sel.id + "-list"; list.id = lid; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", sel.getAttribute("aria-label") || "Options");
+    btn.type = "button"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", lid);
+    if (sel.getAttribute("aria-label")) btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
+    if (sel.title) btn.title = sel.title;
+    btn.innerHTML = '<svg class="fpchev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    btn.prepend(lab); panel.hidden = true; panel.append(head, list, keys);
+    sel.before(wrap); wrap.append(sel, btn, panel);
+    let opts = [], act = -1;
+    const isOpen = () => !panel.hidden;
+    function sync(){
+      wrap.hidden = sel.hidden;
+      const o = sel.options[sel.selectedIndex]; lab.textContent = o ? o.text : "";
+      if (isOpen()) draw();
+    }
+    function draw(){
+      opts = [...sel.options].filter(o => !o.hidden && !o.disabled);
+      if (act >= opts.length) act = opts.length - 1;
+      list.replaceChildren(...opts.map((o, i) => {
+        const li = el("li"); li.id = lid + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", o.selected);
+        if (i === act) li.classList.add("act");
+        li.append(el("span", "bx"), el("span", "nm", o.text));
+        li.onmousedown = e => e.preventDefault(); // keep focus on the button
+        li.onclick = () => pick(o);
+        return li;
+      }));
+      if (act >= 0) { btn.setAttribute("aria-activedescendant", lid + act); list.children[act]?.scrollIntoView({ block: "nearest" }); } else btn.removeAttribute("aria-activedescendant");
+    }
+    function open(){ if (isOpen()) return; panel.hidden = false; wrap.classList.add("open"); btn.setAttribute("aria-expanded", "true"); act = -1; draw(); act = opts.findIndex(o => o.selected); draw(); }
+    function close(){ if (!isOpen()) return; panel.hidden = true; wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.removeAttribute("aria-activedescendant"); }
+    function pick(o){ close(); if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); } btn.focus(); }
+    btn.addEventListener("click", () => isOpen() ? close() : open());
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!isOpen()) { open(); return; } const n = opts.length; if (!n) return; act = e.key === "ArrowDown" ? (act + 1) % n : (act <= 0 ? n - 1 : act - 1); draw(); }
+      else if ((e.key === "Enter" || e.key === " ") && isOpen()) { e.preventDefault(); if (opts[act]) pick(opts[act]); else close(); }
+      else if (e.key === "Escape" && isOpen()) { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === "Tab") close();
+    });
+    wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) close(); });
+    document.addEventListener("pointerdown", e => { if (isOpen() && !wrap.contains(e.target)) close(); });
+    // code elsewhere writes sel.value directly (reset, restoring a role); keep the label in step
+    const vd = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+    Object.defineProperty(sel, "value", { configurable: true, get(){ return vd.get.call(this); }, set(v){ vd.set.call(this, v); sync(); } });
+    sel.addEventListener("change", sync);
+    new MutationObserver(sync).observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    sync();
+  }
+  enhanceSelect($("#fBest"), "Best for a role"); enhanceSelect($("#fSort"), "Sort by"); enhanceSelect($("#sort"), "Sort by");
   // type-ahead multi-select with chips; used for foundries and languages
   function makePicker({ root, set, noun, nouns, all: allLabel, add: addLabel, favRow: favOpt, onUpdate }){
     const field = root.querySelector(".fpfield"), chips = root.querySelector(".fpchips"), input = root.querySelector(".fpinput"), panel = root.querySelector(".fppanel"), list = root.querySelector(".fplist"), head = root.querySelector(".fphead");
