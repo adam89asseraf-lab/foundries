@@ -93,12 +93,21 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 /* foundries view */
 .hlhead{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:22px 0 8px}
 .hlnote{color:var(--muted);font-size:14px;margin:4px 0 0;max-width:640px}
-.frow{display:grid;grid-template-columns:200px minmax(0,1fr) 120px 92px 90px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:28px 200px minmax(0,1fr) 92px 90px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .frow.on{background:color-mix(in srgb, var(--accent) 6%, transparent)}
 .frow .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frow .fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-weight:600;color:var(--muted);font-size:13px;padding:8px;text-align:center}
-.moves{display:flex;gap:4px}
-.moves .btn{width:36px;padding:0;justify-content:center}
+/* drag to reorder the highlighted list */
+.grip{width:28px;height:44px;border:0;background:none;padding:0;cursor:grab;color:var(--muted);display:flex;align-items:center;justify-content:center;touch-action:none;border-radius:4px}
+.grip svg{display:block}
+.grip:hover,.grip:focus-visible{color:var(--ink);background:color-mix(in srgb, var(--ink) 8%, transparent)}
+.grip:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.grip:disabled{cursor:default;opacity:.3;background:none}
+.hlist .frow .meta{cursor:grab}
+.hlist.searching .frow .meta{cursor:auto}
+.frow.dragging{position:relative;z-index:4;background:var(--tile);box-shadow:0 10px 28px rgba(0,0,0,.18);outline:1px solid var(--ink)}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!important}
+.draghint{font:400 12px/1.3 var(--body);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:10px}
 .notice{border:1px solid var(--bad);color:var(--bad);padding:12px 14px;margin:16px 0;font-size:14px}
 .notice code{font:400 13px var(--mono)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
@@ -109,8 +118,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   .row .sel,.row .hide,.row .state{grid-column:3}
   .row .state{text-align:left}
   .sel{max-width:none;flex:1 1 140px}
-  .frow{grid-template-columns:110px minmax(0,1fr);row-gap:8px}
-  .frow .moves,.frow .hide,.frow .state{grid-column:2}
+  .frow{grid-template-columns:28px 110px minmax(0,1fr);row-gap:8px}
+  .frow .hide,.frow .state{grid-column:3}
   .frow .state{text-align:left}
 }
 </style>
@@ -135,7 +144,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   <main id="app" hidden>
     <div class="views" role="group" aria-label="What to edit"><button type="button" id="vFonts" aria-pressed="true">Fonts</button><button type="button" id="vFoundries" aria-pressed="false">Foundries</button></div>
     <section id="foundriesView" hidden>
-      <p class="hlnote">Highlighted foundries come first on the site's Foundries and Libraries tabs (under Board order), in the order below, with a Featured tag. Their fonts also get a lift in the Fonts tab's Most popular order.</p>
+      <p class="hlnote">Highlighted foundries come first on the site's Foundries and Libraries tabs (under Board order), in the order below (drag to reorder), with a Featured tag. Their fonts also get a lift in the Fonts tab's Most popular order.</p>
       <div id="hlNotice"></div>
       <div class="bar"><input class="inp" id="fq2" type="search" placeholder="Search foundries…" aria-label="Search foundries"></div>
       <div id="frows"></div>
@@ -343,31 +352,37 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     const q = $("#fq2").value.trim().toLowerCase(), byId = new Map(SHOPS.map(s => [s.id, s]));
     const match = s => !q || (s.name + " " + s.id + " " + (s.kind || "")).toLowerCase().includes(q);
     const box = $("#frows"); box.replaceChildren();
-    box.append(el("div", "hlhead", `Highlighted · ${HLS.length}`));
+    const head = el("div", "hlhead", `Highlighted · ${HLS.length}`);
+    if (HLS.length > 1) head.append(el("span", "draghint", q ? "Clear the search to reorder" : "Drag to reorder"));
+    box.append(head);
     if (!HLS.length) box.append(el("p", "empty", "None yet. Tick Highlight on a foundry below."));
-    HLS.forEach((id, i) => { const s = byId.get(id); if (!s || match(s)) box.append(frow(s || { id, name: id + " (no longer listed)", missing: true }, i)); });
+    const hlist = el("div", "hlist" + (q ? " searching" : ""));
+    HLS.forEach((id, i) => { const s = byId.get(id); if (!s || match(s)) hlist.append(frow(s || { id, name: id + " (no longer listed)", missing: true }, i, !!q)); });
+    box.append(hlist);
     const rest = SHOPS.filter(s => !HLS.includes(s.id) && match(s)).sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name));
     box.append(el("div", "hlhead", `Everything else · ${rest.length}`));
     rest.forEach(s => box.append(frow(s, -1)));
   }
-  function frow(s, i) {
+  const GRIP = '<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
+  function frow(s, i, searching) {
     const on = i >= 0, r = el("div", "frow" + (on ? " on" : "")); r.dataset.id = s.id;
     const sp = el("a", "spec"); if (s.url) { sp.href = s.url; sp.target = "_blank"; sp.rel = "noopener noreferrer"; sp.title = "Open the foundry's site"; }
     const src = shopShot(s); if (src) { const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; sp.append(img); } else sp.append(el("span", "fallback", s.name));
     const meta = el("div", "meta"); meta.append(el("div", "nm", s.name));
     const nf = NFONTS.get(s.id) || 0;
     meta.append(el("div", "by", (s.kind === "Library" ? "Library" : "Foundry") + (nf ? ` · ${nf} font${nf === 1 ? "" : "s"}` : "") + " · " + s.id));
-    const mv = el("div", "moves");
+    let grip = el("span");
     if (on) {
-      const up = el("button", "btn small", "↑"), dn = el("button", "btn small", "↓");
-      up.type = dn.type = "button"; up.setAttribute("aria-label", "Move " + s.name + " up"); dn.setAttribute("aria-label", "Move " + s.name + " down");
-      up.disabled = i === 0; dn.disabled = i === HLS.length - 1;
-      up.onclick = () => move(i, -1); dn.onclick = () => move(i, 1);
-      mv.append(up, dn);
+      grip = el("button", "grip"); grip.type = "button"; grip.innerHTML = GRIP;
+      grip.setAttribute("aria-label", `Reorder ${s.name}: position ${i + 1} of ${HLS.length}. Use the up and down arrow keys to move it.`);
+      grip.title = "Drag to reorder (or focus and press ↑ ↓)";
+      grip.disabled = searching || HLS.length < 2;
+      grip.onkeydown = e => { if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); move(i, e.key === "ArrowUp" ? -1 : 1, s.id); } };
+      if (!searching && HLS.length > 1) { grip.addEventListener("pointerdown", e => startDrag(e, r)); meta.addEventListener("pointerdown", e => startDrag(e, r)); }
     }
     const hl = el("label", "hide"); const hk = el("input"); hk.type = "checkbox"; hk.checked = on; hl.append(hk, s.missing ? "Keep" : "Highlight");
     hk.onchange = () => setHighlight(s.id, hk.checked);
-    r.append(sp, meta, mv, hl, el("span", "state"));
+    r.append(grip, sp, meta, hl, el("span", "state"));
     return r;
   }
   // every change rewrites the whole list's positions in one request, so a reorder can never half-apply
@@ -383,7 +398,42 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     finally { hlBusy = false; drawFoundries(); }
   }
   const setHighlight = (id, on) => on ? saveHighlights([...HLS.filter(x => x !== id), id]) : saveHighlights(HLS.filter(x => x !== id), id);
-  const move = (i, d) => { const next = HLS.slice(), j = i + d; if (j < 0 || j >= next.length) return; [next[i], next[j]] = [next[j], next[i]]; saveHighlights(next); };
+  const move = async (i, d, focusId) => {
+    const next = HLS.slice(), j = i + d; if (j < 0 || j >= next.length) return;
+    [next[i], next[j]] = [next[j], next[i]]; await saveHighlights(next);
+    if (focusId) document.querySelector(`.hlist .frow[data-id="${CSS.escape(focusId)}"] .grip`)?.focus(); // keyboard users keep their place
+  };
+  /* drag: the row follows the pointer; the others slide out of its way; dropping saves the new order once.
+     Pointer events, so it works with a mouse, a trackpad and touch alike. */
+  function startDrag(e, row) {
+    if (e.button !== 0 || hlBusy) return;
+    const list = row.parentElement, rows = [...list.children], y0 = e.clientY, id = e.pointerId;
+    const h = row.getBoundingClientRect().height, from = rows.indexOf(row);
+    const tops = rows.map(r => r.getBoundingClientRect().top);
+    let to = from, started = false;
+    const onMove = ev => {
+      if (ev.pointerId !== id) return;
+      const dy = ev.clientY - y0;
+      if (!started) { if (Math.abs(dy) < 4) return; started = true; row.classList.add("dragging"); document.body.classList.add("dragging"); try { row.setPointerCapture(id); } catch (x) {} }
+      ev.preventDefault();
+      const mid = tops[from] + dy + h / 2;
+      to = Math.max(0, Math.min(rows.length - 1, tops.filter((t, k) => k !== from && t + h / 2 < mid).length));
+      rows.forEach((r, k) => {
+        if (r === row) { r.style.transform = `translateY(${dy}px)`; return; }
+        const shift = from < to && k > from && k <= to ? -h : from > to && k >= to && k < from ? h : 0;
+        r.style.transition = "transform .15s"; r.style.transform = shift ? `translateY(${shift}px)` : "";
+      });
+    };
+    const onUp = ev => {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp);
+      document.body.classList.remove("dragging"); row.classList.remove("dragging");
+      rows.forEach(r => { r.style.transition = ""; r.style.transform = ""; });
+      if (!started || ev.type === "pointercancel" || to === from) return;
+      const next = HLS.slice(); next.splice(to, 0, next.splice(from, 1)[0]); saveHighlights(next);
+    };
+    window.addEventListener("pointermove", onMove, { passive: false }); window.addEventListener("pointerup", onUp); window.addEventListener("pointercancel", onUp);
+  }
 
   /* ---------- bulk ---------- */
   function paintBulk() { $("#bulk").hidden = !sel.size; $("#bulkN").textContent = `${sel.size} selected`; }
