@@ -208,4 +208,6 @@ One-time setup, in the Supabase dashboard:
 
 To change your password later: **Authentication → Users →** your user **→ Send password recovery**, or set a new one there.
 
+**Highlighted foundries.** On admin.html → **Foundries**, tick *Highlight* on any foundry or library and order them with ↑ ↓. They come first on the site's Foundries and Libraries tabs under *Board order* (other sorts keep their own order) and carry a *Featured* tag. In the Fonts tab's *Most popular* order their fonts are woven in as about every third or fourth card (`HL_GAPS` in index.html), taking the highlighted foundries in turn. One-time setup: run [`supabase/highlights.sql`](supabase/highlights.sql) in the SQL Editor (after `admin.sql`).
+
 `foundries.yaml` per-font overrides still work and are kept in git. An admin fix applies on top of them.
