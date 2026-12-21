@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "../crawler/lib/store.mjs";
 import { specimenLooks } from "./specimen-looks.mjs";
+import { findFallbacks } from "./fallbacks.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
 import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
 import { siteFixes } from "./site-fixes.mjs";
@@ -41,7 +42,11 @@ const saved = forSave(data);
 const admin = await siteFixes();
 fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
 // how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
-fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(await specimenLooks(data.fonts)));
+const looks = await specimenLooks(data.fonts);
+fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(looks));
+// "Possible fallback" in the font viewer: the free font that looks closest to each paid one
+const { of, box } = await findFallbacks(data.fonts, looks, data.foundries);
+fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify({ of, box }));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);
