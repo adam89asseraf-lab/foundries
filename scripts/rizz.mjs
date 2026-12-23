@@ -15,6 +15,7 @@ const KINDS = ["Sans", "Serif", "Slab", "Display", "Script", "Mono"], NEAR = 20,
 const SMALLEST = 60;      // a script with fewer specimens than this is too small to say what is ordinary
 const CAPS = 0.78;        // letters this tall for their headline are all capitals (checked by eye)
 const CAPS_FROM = 0.35;   // and the plainest of those start here: a font without small letters is never the safest choice
+const SMALL = 0.6;
 const OWN_KIND = 20;      // fewer of a kind than this can't say what is ordinary for it
 const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -41,11 +42,12 @@ const both = score => scripts => ({ ...score(scripts.he), ...score(scripts.main)
 export const rizzScores = both(rizzOf), widthScores = both(widthOf);
 
 /** How wide the letters are, 0 (the most condensed) to 100 (the widest), by rank among the fonts that draw the same
- *  headline. All-capitals fonts are ranked apart, because their headline is a longer line of taller letters. */
+ *  headline. look[1] is the headline's height for its width, so tall means condensed; a small x-height makes it tall
+ *  too, which SMALL evens out (checked on well-known families, from League Gothic to Unbounded). All-capitals fonts are ranked apart, because their headline is a longer line of taller letters. */
 function widthOf(groups) {
   const out = {};
   for (const all of groups.values()) { if (all.length < SMALLEST) continue;
-    for (const c of [false, true]) { const set = all.filter(a => isCaps(a) === c); rank(set.map(a => -a.look[1])).forEach((r, i) => out[set[i].f.id] = Math.round(r * 100)); } }
+    for (const c of [false, true]) { const set = all.filter(a => isCaps(a) === c); rank(set.map(a => -a.look[1] * a.look[2] ** SMALL)).forEach((r, i) => out[set[i].f.id] = Math.round(r * 100)); } }
   return out;
 }
 

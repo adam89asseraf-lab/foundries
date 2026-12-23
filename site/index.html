@@ -44,7 +44,8 @@ if(window.fdxConsent==='granted')fdxLoadGTM();</script>
 <!-- web fonts don't hold up the first paint (text shows in the fallback, then swaps): on phones these two files took ~0.8 s before anything drew -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet"></noscript>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Young+Serif&family=Rethink+Sans:wght@700&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Host+Grotesk:wght@700&family=Funnel+Display:wght@700&family=Crimson+Pro:wght@700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=sharpie@700&f[]=clash-grotesk@700&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet"></noscript>
 <link rel="preconnect" href="https://lulglxebjchreghaexjd.supabase.co" crossorigin>
 <style>
 /* Layout idea: a type-specimen index. Bordered tiles share hairlines like a printed specimen grid; one sticky toolbar filters, tests and adds. */
@@ -366,7 +367,7 @@ body.tray .lightbox.hasfb img{max-height:calc(100vh - 344px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ===== Figma v2 (Nov 2026): green accent, square controls, joined tags, Rethink/Inter Tight/IBM Plex Mono ===== */
-:root{--accent:#00b318;--accent-ink:#ffffff;--ui:"Inter Tight","Instrument Sans",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--tagmono:"DM Mono",ui-monospace,Menlo,monospace;--stat:"Rethink Sans","Instrument Sans",Arial,sans-serif}
+:root{--accent:#00b318;--accent-ink:#ffffff;--ui:"Switzer","Inter Tight","Instrument Sans",Arial,sans-serif;--tight:"Inter Tight","Instrument Sans",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--tagmono:"DM Mono",ui-monospace,Menlo,monospace;--stat:"Rethink Sans","Instrument Sans",Arial,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#2fd94a;--accent-ink:#0e0e11}}
 :root[data-theme="dark"]{--accent:#2fd94a;--accent-ink:#0e0e11}
 body{letter-spacing:.01em}
@@ -466,7 +467,7 @@ select.ctl{border:0;border-bottom:1px solid var(--ink);border-radius:0;backgroun
 .card .cname{font:700 26px/24px var(--stat);letter-spacing:-.02em;font-variation-settings:normal}
 .card .shot{margin:16px 0 0;border-radius:8px}
 .card .foot{padding:16px 0 16px;gap:16px}
-.card .note{font:400 13px/16px var(--ui)}
+.card .note{font:400 13px/16px var(--tight)}
 .card .footline{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .card .morefonts{margin:0;white-space:nowrap;font:400 14px/24px var(--body)}
 .card .zoom{top:72px;right:40px}
@@ -583,7 +584,7 @@ body.tray{padding-bottom:80px}
 header.mast{border-bottom:0;padding:32px 0 24px;gap:24px}
 .mast h1{font-weight:800;font-variation-settings:"wdth" 100,"opsz" 96;letter-spacing:-.035em}
 .stats{gap:40px;padding-right:0;align-self:center;text-align:center}  /* each label centred under its number, the group centred over the tabs */
-.stats b{font:700 28px/32px var(--ui);letter-spacing:-.02em}
+.stats b{font:700 28px/32px var(--tight);letter-spacing:-.02em}
 .tabs-main .seg2 a{height:40px;line-height:38px;display:inline-flex;align-items:baseline;padding:0 16px;box-sizing:border-box}
 /* toolbar rows */
 .bar-row + .bar-row{border-top:0}
@@ -591,8 +592,8 @@ header.mast{border-bottom:0;padding:32px 0 24px;gap:24px}
 #fontBar .bar-row:first-child .search{flex:1 1 0;min-width:0}
 #fontBar #fPick{flex:1 1 0;max-width:none;min-width:0}
 #fontBar #lPick,#fontBar .sdd{flex:0 0 208px;max-width:208px;min-width:0}
-.search input{font:400 15px/24px var(--ui);letter-spacing:.01em}
-.fpinput,select.ctl{font:400 15px/24px var(--ui);letter-spacing:.01em}
+.search input{font:400 15px/24px var(--ui);letter-spacing:0}
+.fpinput,select.ctl,.sddbtn{font:400 15px/24px var(--ui);letter-spacing:0}
 select.ctl{height:40px}
 .frow2{padding:16px 0!important;gap:16px!important;flex-wrap:wrap}
 .frow2 .slider{gap:8px}
@@ -601,8 +602,8 @@ select.ctl{height:40px}
 .frow2 .slider output{min-width:24px}
 .fpick .fpfield{min-height:40px;padding:0 32px 0 8px}
 .fpick .fpchip{height:24px;padding:0 8px}
-/* category chips: 5 joined cells on a 112 x 24 grid; each one reaches 1px up and left, so neighbours share a hairline */
-.cgrid{display:grid!important;grid-template-columns:repeat(5,112px);grid-auto-rows:24px;gap:0!important;overflow:visible!important}
+/* category chips: 3 rows of 4 joined cells, 24 high, which stretch so the row fills the page; each one reaches 1px up and left, so neighbours share a hairline */
+.cgrid{flex:1 1 464px;min-width:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:24px;gap:0!important;overflow:visible!important}
 .cgrid .chip{margin:-1px 0 0 -1px;height:auto;padding:0 8px;display:flex;align-items:center;gap:8px;text-align:left;border-color:var(--line);position:relative}
 .cgrid .chip .n{margin-left:0}
 .cgrid .chip:hover{z-index:1;border-color:var(--ink)}
@@ -614,8 +615,10 @@ select.ctl{height:40px}
 .glabel{font:500 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.01em;color:var(--muted);white-space:nowrap}
 .gsize .seg.cols{height:40px}
 .gsize .seg.cols button{width:40px;min-width:40px;padding:0}
-.frow2 .gsize{align-self:stretch}
-.frow2 .gsize .seg.cols{height:calc(100% + 1px);margin-top:-1px;align-self:flex-start}  /* exactly as tall as the chip block, whose top hairline sits 1px above its box */
+.frow2 .gsize .seg.cols{display:grid;grid-template-columns:40px 40px;height:73px;margin-top:-1px}  /* 2 x 2, exactly as tall as the chip block, whose top hairline sits 1px above its box */
+.frow2 .gsize .seg.cols button{height:auto;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.frow2 .gsize .seg.cols button:nth-child(2n){border-right:0}
+.frow2 .gsize .seg.cols button:nth-child(n+3){border-bottom:0}
 /* foundries bar: one row — search, divider, sort (200), grid size */
 #foundryBar .bar-row:first-child{padding:12px 0;gap:8px;flex-wrap:nowrap}
 #foundryBar .search{flex:1 1 0;min-width:0}
@@ -644,7 +647,7 @@ select.ctl{height:40px}
 /* foundry card: padding 24/32/12, name Inter Tight Bold 26, shot 16 below, foot 16/0/16 */
 .card{padding:24px 32px 12px}
 .card .cheadrow{gap:8px;min-height:24px}
-.card .cname{font:700 26px/24px var(--ui);letter-spacing:-.02em}
+.card .cname{font:700 26px/24px var(--tight);letter-spacing:-.02em}
 .card .shot{margin:16px 0 0;border-radius:8px}
 .card .foot{padding:16px 0 16px;gap:16px}
 .card .footline{gap:8px;align-items:flex-start}
@@ -680,14 +683,27 @@ select.ctl{height:40px}
 }
 @media (max-width:960px){.gsize{display:none!important}}
 @media (max-width:700px){.cgrid .chip{grid-column:auto!important}}
-/* Styles, Price and Rizz: stacked in rows of 24, so together they are as tall as the chip block next to them */
-.sliderset{display:grid;grid-template-columns:auto auto minmax(72px,auto);gap:0 8px;align-items:center}
-.sliderset .slider{display:grid;grid-template-columns:subgrid;grid-column:1 / -1;height:24px}
-@media (min-width:1400px){.frow2 .sliderset .slider input[type=range]:not(.range input),.frow2 .sliderset .slider .range{width:160px}}
+/* four sliders in two columns, Styles over Price and Width over Rizz, on the 72 high row. Price has the longest value
+   ("$20–$140"), so its column keeps room for it and nothing moves while dragging */
+.frow2{align-items:flex-start}
+.sliderset{flex:none;display:grid;grid-template-columns:auto auto;gap:16px;align-content:center;height:72px}
+.sliderset .slider{display:grid;grid-template-columns:48px var(--track) var(--val);height:16px}
+.sliderset .slider:nth-child(odd){--track:80px;--val:56px}
+.sliderset .slider:nth-child(even){--track:112px;--val:24px}
+.frow2 .sliderset .slider input[type=range]:not(.range input),.frow2 .sliderset .slider .range{width:var(--track)}
+.frow2 .sliderset .slider .range{margin:-4px 0}
+.frow2 .sliderset .slider input[type=range]:not(.range input){margin:0}
+.sliderset .slider output{text-transform:uppercase;white-space:nowrap}
+.frow2 #fReset{height:73px;margin-top:-1px}
+@media (min-width:1400px){.frow2{gap:24px!important}.sliderset{column-gap:24px}.sliderset .slider:nth-child(odd){--track:112px}}
 @media (max-width:700px){
-  .sliderset{display:flex;flex-wrap:wrap;gap:16px;flex:1 1 100%;min-width:0}
-  .sliderset .slider{display:flex;height:auto}
-  .sliderset #fRizz{flex:1 1 100%}
+  .sliderset{display:flex;flex-wrap:wrap;gap:16px;flex:1 1 100%;min-width:0;height:auto}
+  .sliderset .slider,.sliderset .slider:nth-child(n){display:flex;flex:1 1 calc(50% - 8px);height:auto}
+  .sliderset .slider label{flex:0 0 48px}
+  .frow2 .sliderset .slider input[type=range]:not(.range input),.frow2 .sliderset .slider .range{width:auto;margin:0}
+  .frow2 .sliderset .slider input[type=range]:not(.range input){flex:1 1 0;min-width:0}
+  .cgrid{flex:1 1 100%}
+  .frow2 #fReset{height:40px;margin-top:0}
 }
 /* touch screens: a round expand button on the screenshot instead of the hover bar */
 @media (hover:none),(max-width:700px){
@@ -774,6 +790,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       <div class="gsize"><span class="glabel" aria-hidden="true">Grid size</span><div class="seg cols" role="group" aria-label="Cards per row" title="Cards per row"><button type="button" data-cols="2">2</button><button type="button" data-cols="3">3</button><button type="button" data-cols="4">4</button><button type="button" data-cols="5">5</button></div></div>
       <div class="sliderset">
       <div class="slider"><label for="fStyles">Styles</label><input id="fStyles" type="range" min="1" max="20" value="1"><output id="fStylesOut">Any</output></div>
+      <div class="slider" id="fWidth" hidden><label for="fWidthIn">Width</label><input id="fWidthIn" type="range" min="0" max="100" value="0"><output id="fWidthOut">Any</output></div>
       <div class="slider"><label for="fPriceMin" title="Price per weight">Price</label><div class="range" id="fPrice"><div class="rtrack"></div><div class="rfill" id="fPriceFill"></div><input id="fPriceMin" type="range" min="0" max="200" step="5" value="0" aria-label="Minimum price per weight"><input id="fPriceMax" type="range" min="0" max="200" step="5" value="200" aria-label="Maximum price per weight"></div><output id="fPriceOut">Any</output></div>
       <div class="slider" id="fRizz" hidden><label for="fRizzIn">Rizz</label><input id="fRizzIn" type="range" min="0" max="100" value="0"><output id="fRizzOut">Any</output></div>
       </div>
@@ -1200,7 +1217,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const LANGS = [["latin","Latin"],["latin-ext","Extended Latin","Central & Eastern European, Turkish, Baltic"],["cyrillic","Cyrillic"],["greek","Greek"],["hebrew","Hebrew"],["arabic","Arabic"],["vietnamese","Vietnamese"],["devanagari","Devanagari"],["thai","Thai"],["japanese","Japanese"],["korean","Korean"],["chinese-simplified","Chinese"]];
   // phones (one column): fewer cards per batch, so a search or filter rebuilds ~18 cards rather than 60
   const NARROW = matchMedia("(max-width:600px)").matches;
-  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
+  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, wide:0, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
   let HL = new Map(); // highlighted foundry id → position, from Supabase foundry_highlights
   const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
   let shuffleKey = Math.random();
@@ -1528,11 +1545,15 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let slideTimer = 0;
   const renderSoon = () => { clearTimeout(slideTimer); slideTimer = setTimeout(render, 120); };
   const renderNow = () => { if (slideTimer) render(); };
-  // rizz: how safe (0) or wild (100) a font looks. The slider shows the fonts around one level; all the way left is off
-  const RIZZ_BAND = 10, NERVE = ["Nobody gets fired", "A little character", "People will notice", "You need a brave client", "Full rizz"];
-  const paintRizz = () => { const v = fstate.rizz, i = $("#fRizzIn"), word = NERVE[Math.min(4, Math.floor(v / 20))];
-    i.value = v; i.style.setProperty("--p", v + "%"); i.setAttribute("aria-valuetext", v ? `${v}, ${word}` : "Any"); $("#fRizzOut").textContent = v || "Any";
-    $("#fRizz").title = v ? `${word}. Shows fonts close to this level. Fonts that have no score yet are hidden.` : "How much rizz can you handle? From safe to wild."; };
+  // Width (condensed to wide) and Rizz (safe to wild): each font's rank from 0 to 100, worked out when the site is built
+  // (scripts/rizz.mjs). The slider shows the fonts around one level; all the way left is off.
+  const BAND = 10, LEVELS = {
+    wide: { id: "fWidth", ask: "How wide the letters are. From condensed to wide.", words: ["Condensed", "Narrow", "Normal", "Wide", "Extra wide"] },
+    rizz: { id: "fRizz", ask: "How much rizz can you handle? From safe to wild.", words: ["Nobody gets fired", "A little character", "People will notice", "You need a brave client", "Full rizz"] } };
+  const paintLevel = k => { const { id, ask, words } = LEVELS[k], v = fstate[k], i = $(`#${id}In`), word = words[Math.min(4, Math.floor(v / 20))];
+    i.value = v; i.style.setProperty("--p", v + "%"); i.setAttribute("aria-valuetext", v ? `${v}, ${word}` : "Any"); $(`#${id}Out`).textContent = v || "Any";
+    $("#" + id).title = v ? `${word}. Shows fonts close to this level. Fonts that have not been measured yet are hidden.` : ask; };
+  const offLevel = f => { for (const k in LEVELS) if (fstate[k] && !(Math.abs(f[k] - fstate[k]) <= BAND)) return true; return false; };
   const paintStyles = () => { $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any"; };
   function render(){
     clearTimeout(slideTimer); slideTimer = 0; // this redraw covers a waiting slider move
@@ -1607,8 +1628,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
     const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
-    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe };
-    // order as in the design: All, Free, the categories, Variable (a 5-wide grid of joined cells)
+    const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe, Google: f => !!f.gf && f.gf.provider !== "fontshare" };
+    // order as in the design: All, Free, the categories, Variable (Adobe, Google, and Italics in the last cell: 3 rows of 4)
     const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
       // italics are checked font by font by the crawler: say how far it has got
       if (k === "Italics") { const c = done.filter(f => f.italics != null).length; if (c < done.length) b.title = `Fonts with italic styles. Checked for ${c.toLocaleString()} of ${done.length.toLocaleString()} fonts so far, the rest are still being checked.`; else b.title = "Fonts with italic styles"; }
@@ -1618,9 +1639,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     prop("Free");
     CATS.forEach(c => { const n = done.filter(f => f.category === c).length; const b = mkc(c, n, fstate.cat === c, () => { fstate.cat = fstate.cat === c ? null : c; fstate.limit = PAGE; render(); }); b.classList.add("cat"); if (!n) b.disabled = true, b.style.opacity = .4; ch.append(b); });
     prop("Variable");
+    prop("Adobe");
+    prop("Google");
     prop("Italics");
-    prop("Adobe"); // short, so it fits one even cell of the grid
     { const b = [...ch.children].find(x => x.firstChild?.textContent === "Adobe"); if (b) b.title = "Fonts that are also in the Adobe Fonts library (included with a Creative Cloud plan)"; }
+    { const b = [...ch.children].find(x => x.firstChild?.textContent === "Google"); if (b) b.title = "Fonts that are on Google Fonts, free to use"; }
     const maxStyles = Math.max(1, ...done.map(f => +f.styles || 0));
     const sl = $("#fStyles"); sl.max = Math.max(2, Math.min(60, maxStyles)); sl.value = fstate.minStyles; sl.disabled = maxStyles < 2;
     paintStyles();
@@ -1628,8 +1651,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const priced = done.filter(f => f.price), maxUsd = Math.max(10, ...priced.map(f => f.price.usd));
     priceRange(Math.ceil(maxUsd / 10) * 10, !priced.length);
     $("#fMoods").hidden = !done.some(f => f.mood); moodRanges();
-    const rated = done.filter(f => f.rizz != null).length; // worked out when the site is built (scripts/rizz.mjs)
-    $("#fRizz").hidden = !rated; if (!rated) fstate.rizz = 0; paintRizz();
+    for (const k in LEVELS) { const any = done.some(f => f[k] != null); $("#" + LEVELS[k].id).hidden = !any; if (!any) fstate[k] = 0; paintLevel(k); }
     // language: the writing systems a font can draw (checked by the crawler); several picked = fonts that have all of them
     const checked = done.filter(f => f.scripts), lcount = new Map();
     checked.forEach(f => f.scripts.forEach(k => lcount.set(k, (lcount.get(k) || 0) + 1)));
@@ -1664,7 +1686,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       if (fstate.minStyles > 1 && !((+f.styles||0) >= fstate.minStyles)) return false;
       if (fstate.best && !castRole(f, fstate.best)) return false;
       if (fstate.langs.size && !(f.scripts && [...fstate.langs].every(k => f.scripts.includes(k)))) return false;
-      if (fstate.rizz && !(Math.abs(f.rizz - fstate.rizz) <= RIZZ_BAND)) return false; // fonts without a score are hidden while it is on
+      if (offLevel(f)) return false;
       if (moodActive() && !(f.mood && MOODS.every((_, i) => f.mood[i] >= fstate.mood[i][0] && f.mood[i] <= fstate.mood[i][1]))) return false;
       if ((fstate.minPrice != null || fstate.maxPrice != null) && !(f.price && f.price.usd >= (fstate.minPrice || 0) && f.price.usd <= (fstate.maxPrice ?? Infinity))) return false;
       for (const t of fstate.tags) if (!ftags(f).includes(t)) return false;
@@ -1816,7 +1838,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const open = !bar.classList.contains("open"); bar.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
   });
   function updateFilterCounts(){
-    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + (fstate.rizz?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0) + (fstate.best?1:0);
+    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + (fstate.wide?1:0) + (fstate.rizz?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0) + (fstate.best?1:0);
     const nD = state.tags.size + (state.onlyNew?1:0);
     const a = document.querySelector('#fontBar .filtersBtn .n'), b = document.querySelector('#foundryBar .filtersBtn .n');
     if (a) a.textContent = nF || ""; if (b) b.textContent = nD || "";
@@ -1997,8 +2019,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   for (const id of ["#fStyles"]) { const i = $(id); i.addEventListener("input", () => fillSlider(i)); requestAnimationFrame(() => fillSlider(i)); }
   $("#fStyles").addEventListener("input", e => { fstate.minStyles = +e.target.value; fstate.limit = PAGE; paintStyles(); renderSoon(); });
   $("#fStyles").addEventListener("change", renderNow);
-  $("#fRizzIn").addEventListener("input", e => { fstate.rizz = +e.target.value; fstate.limit = PAGE; paintRizz(); renderSoon(); });
-  $("#fRizzIn").addEventListener("change", renderNow);
+  for (const k in LEVELS) { const i = $(`#${LEVELS[k].id}In`);
+    i.addEventListener("input", () => { fstate[k] = +i.value; fstate.limit = PAGE; paintLevel(k); renderSoon(); }); i.addEventListener("change", renderNow); }
   // price range: two thumbs on one track; min at 0 or max at the top means "no limit" on that side
   function priceRange(top, disabled){
     const lo = $("#fPriceMin"), hi = $("#fPriceMax");
@@ -2042,7 +2064,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     });
   }
   $("#fPriceMax").addEventListener("input", onPrice("max")); $("#fPriceMax").addEventListener("change", renderNow);
-  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:PAGE }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
+  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, wide:0, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:PAGE }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
   // search: rebuild the list once typing pauses, not on every letter (each rebuild redraws the filters and every card)
   let qTimer = 0; const afterTyping = fn => { clearTimeout(qTimer); qTimer = setTimeout(fn, 220); };
   $("#fq").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (fstate.q === v) return; fstate.q = v; fstate.limit = PAGE; render(); }); });
@@ -2110,7 +2132,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     e.preventDefault();
     if (!$("#lb").hidden) closeLb();
     if (!$("#cmp").hidden) closeCompare();
-    Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
+    Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, wide:0, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
     fstate.props.clear(); fstate.tags.clear(); wantFont = null;
     Object.assign(state, { q:"", kind:null, onlyNew:false, sort:"order" }); state.tags.clear();
     $("#fq").value = ""; $("#q").value = ""; $("#fSort").value = "popular"; $("#sort").value = "order"; $("#fBest").value = "";
