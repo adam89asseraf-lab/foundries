@@ -13,7 +13,7 @@ import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from ".
 import { fontshareFamilies } from "./fontshare.mjs";
 import { ratePersonality, personalityEnabled } from "./personality.mjs";
 import { italicEvidence, decideItalics, nameHasItalic } from "./italics.mjs";
-import { SAMPLE, detectFace, renderUniform, axesFor, fallbackGlyphs, placeholderFace, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
+import { SAMPLE, detectFace, renderUniform, axesFor, fallbackGlyphs, placeholderFace, repeatedShape, SCRIPT_TESTS, scriptsFromSubsets, wrongFace, faceQuery } from "./uniform.mjs";
 import { writeSpecimen, frameSet, writeStrip, frameDiff } from "./lib/specimen-frame.mjs";
 import { discoverOne, nameFor, safeDecode, hash } from "./lib/discover.mjs";
 import { weightFaces, drawFrame, sizeForFrames, pickFrames, restFrame, weightsHtml } from "./weights.mjs";
@@ -390,8 +390,10 @@ function testerFor(font, f) {
 const SET_FIELDS = ["shotAt", "uniformAt", "uniformHead", "uniformBody", "weights", "weightsAt", "weightsFull", "weightsTry", "weightsFail", "weightsFullTry", "italicShot"];
 const isHebrew = k => /^hebrew/.test(k || "");
 function dropHebrew(font) { if (font.hebrew) removeShot(font.hebrew.shotId); delete font.hebrew; }
+/** `latin: false` on a font in foundries.yaml: its English letters aren't its own (a stock Myriad or Times, or empty boxes), so it is shown in Hebrew. */
+const noLatin = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.latin === false;
 /** Its picture is a Hebrew specimen though the font has Latin too: due for a Latin one (tried again after 30 days if that fails). */
-const owesLatin = x => x.shot === "uniform" && isHebrew(x.uniformScript) && x.uniformAt >= x.shotAt && !!x.scripts?.includes("latin") && olderThan(x.latinTry, UNIFORM_RETRY_DAYS);
+const owesLatin = x => !noLatin(x) && x.shot === "uniform" && isHebrew(x.uniformScript) && x.uniformAt >= x.shotAt && !!x.scripts?.includes("latin") && olderThan(x.latinTry, UNIFORM_RETRY_DAYS);
 /** The font's Hebrew pictures, as they are, become its Hebrew set, which makes room for the Latin ones. */
 function moveToHebrew(font) {
   dropHebrew(font);
@@ -399,6 +401,13 @@ function moveToHebrew(font) {
   moveShots(id, set.shotId);
   for (const k of SET_FIELDS) { if (font[k] !== undefined) set[k] = font[k]; delete font[k]; }
   font.hebrew = set;
+}
+/** The other way round: the Hebrew set becomes the font's only one again. */
+function backToHebrew(font) {
+  const id = `fonts/${font.id}`, { shotId, ...set } = font.hebrew;
+  removeShot(id, { keepHebrew: true }); moveShots(shotId, id);
+  for (const k of SET_FIELDS) delete font[k];
+  Object.assign(font, set, { uniformScript: set.uniformBody === SAMPLE["hebrew-letters"].body ? "hebrew-letters" : "hebrew" }); delete font.hebrew;
 }
 async function uniformOne(ctx, page, cdp, font, f) {
   const tester = font.gf ? null : testerFor(font, f);
@@ -441,13 +450,14 @@ async function uniformOne(ctx, page, cdp, font, f) {
     await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
     if ((await fallbackGlyphs(cdp)) !== 0) return false;
     if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; return false; }
+    if (await page.evaluate(repeatedShape, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) return false;
     await sleep(250);
     return true;
   };
   // a Hebrew specimen getting its Latin one: only in the face it already shows, and in no other script
   const toLatin = owesLatin(font), own = toLatin ? cands.filter(c => c.fam === font.uniformFace) : cands;
   if (!own.length) return `its face ${font.uniformFace} wasn't on the page this time`;
-  for (const c0 of own) for (const k of toLatin ? ["latin"] : ["latin", "hebrew", "cyrillic", "hebrew-letters"]) {
+  for (const c0 of own) for (const k of toLatin ? ["latin"] : noLatin(font) ? ["hebrew", "hebrew-letters"] : ["latin", "hebrew", "cyrillic", "hebrew-letters"]) {
     const c = axes ? { ...c0, axes } : c0;
     if (!c.named && taken.has(c.fam)) break;
     if (k === "hebrew-letters" && !c.named) break;
@@ -483,6 +493,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
 async function uniform() {
   // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
   // its picture (and its hover strip) and is tried again after UNIFORM_RETRY_DAYS (sampleTry)
+  for (const x of data.fonts) if (x.hebrew && noLatin(x)) { backToHebrew(x); log(`  ↩ ${x.id} shows its Hebrew (latin: false)`); }
   const outdated = (set, k) => !!SAMPLE[k] && (set.uniformHead !== SAMPLE[k].head || set.uniformBody !== SAMPLE[k].body);
   const sampleChanged = x => x.shot === "uniform" && (outdated(x, x.uniformScript) || !!x.hebrew && outdated(x.hebrew, "hebrew") && outdated(x.hebrew, "hebrew-letters"));
   const headChanged = x => sampleChanged(x) && olderThan(x.sampleTry, UNIFORM_RETRY_DAYS);
@@ -584,7 +595,7 @@ async function scripts() {
           const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#__scr_" + k.replace(/\W/g, "_") });
           if (!nodeId) continue;
           const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
-          if (fonts.length && fonts.every(f => f.isCustomFont)) found.push(k);
+          if (fonts.length && fonts.every(f => f.isCustomFont) && !(await page.evaluate(repeatedShape, { stack: face.stack || [face.fam], text: SCRIPT_TESTS[k] }))) found.push(k);
         }
         if (!found.length) throw new Error("the face drew none of the test strings");
         Object.assign(font, { scripts: found, scriptsAt: now() }); ok++;

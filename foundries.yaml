@@ -15,6 +15,7 @@
 #   fonts:                per-font overrides, keyed by font slug (the part after "<id>--")
 #     some-font: { category: Serif, styles: 12, variable: true, free: false, name: "Some Font", price: "40 EUR", skip: true }
 #     uniform: false      (per font) never draw a uniform specimen; keep the page screenshot (its page only offers the wrong face)
+#     latin: false        (per font) show its Hebrew even without the Hebrew filter: its English letters are a stock font's (Myriad, Times) or empty boxes
 #     axes: "\"wdth\" 75"  (per font) variable-font axes for the uniform specimen; by default width words in the name set wdth
 
 foundries:
@@ -1052,13 +1053,27 @@ foundries:
     addedAt: 2026-11-22T12:00:00Z
     price: 500 ILS
     fonts:
-      alenbiserif: { category: Serif }
+      tigrisibiri: { latin: false }
+      aharonig: { latin: false }
+      alenbisans: { latin: false }
+      blenderconsensed: { latin: false }
+      raananextended: { latin: false }
+      raanancondensed: { latin: false }
+      raanan: { latin: false }
+      font37heb: { latin: false }
+      southwest: { latin: false }
+      southv2: { latin: false }
+      infra: { latin: false }
+      hatzvig: { latin: false }
+      semicomeback: { latin: false }
+      blender: { latin: false }
+      alenbiserif: { category: Serif, latin: false }
       colbo: { category: Display }
       thesmokerserif: { category: Serif }
       editorsansprohlar: { category: Sans }
       lava-prohl: { category: Sans }
       newfont: { category: Sans }
-      sirucaheb: { category: Display }
+      sirucaheb: { category: Display, latin: false }
   - id: alefalefalef
     name: Alefalefalef
     url: https://alefalefalef.co.il/
@@ -1151,6 +1166,7 @@ foundries:
     addedAt: 2026-11-25T12:00:00Z
     price: 680 ILS
     fonts:
+      palastina: { latin: false }
       ezerblock: { category: Sans }
       ezeranalytic: { price: 720 ILS }
       ezerdialogue: { price: 690 ILS }
@@ -1815,7 +1831,7 @@ foundries:
     fonts:
       caspomat: { category: Sans }
       franksi: { category: Serif }
-      oselka: { category: Display }
+      oselka: { category: Display, latin: false }
       maccabiah24: { category: Display }
       zaidner: { category: Serif }
       argazim: { category: Display }

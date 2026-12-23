@@ -122,9 +122,9 @@ const shotFiles = name => {
   const dir = path.dirname(path.join(SHOTS, name)), base = path.basename(name);
   return (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(n => n.startsWith(base + ".")).map(n => [path.join(dir, n), n.slice(base.length)]);
 };
-/** Deletes a shot, with the Hebrew set beside it ("<name>.he.webp"…, see crawl.mjs) if there is one. */
-export function removeShot(name) {
-  for (const [file, ext] of shotFiles(name)) if (SHOT_FILE.test(ext.replace(/^\.he\./, "."))) fs.rmSync(file, { force: true });
+/** Deletes a shot, with the Hebrew set beside it ("<name>.he.webp"…, see crawl.mjs) if there is one, unless `keepHebrew`. */
+export function removeShot(name, { keepHebrew = false } = {}) {
+  for (const [file, ext] of shotFiles(name)) if (SHOT_FILE.test(keepHebrew ? ext : ext.replace(/^\.he\./, "."))) fs.rmSync(file, { force: true });
 }
 /** Renames a shot's files, leaving another set's alone. */
 export function moveShots(from, to) {
