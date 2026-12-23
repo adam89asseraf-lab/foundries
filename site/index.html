@@ -680,6 +680,15 @@ select.ctl{height:40px}
 }
 @media (max-width:960px){.gsize{display:none!important}}
 @media (max-width:700px){.cgrid .chip{grid-column:auto!important}}
+/* Styles, Price and Rizz: stacked in rows of 24, so together they are as tall as the chip block next to them */
+.sliderset{display:grid;grid-template-columns:auto auto minmax(72px,auto);gap:0 8px;align-items:center}
+.sliderset .slider{display:grid;grid-template-columns:subgrid;grid-column:1 / -1;height:24px}
+@media (min-width:1400px){.frow2 .sliderset .slider input[type=range]:not(.range input),.frow2 .sliderset .slider .range{width:160px}}
+@media (max-width:700px){
+  .sliderset{display:flex;flex-wrap:wrap;gap:16px;flex:1 1 100%;min-width:0}
+  .sliderset .slider{display:flex;height:auto}
+  .sliderset #fRizz{flex:1 1 100%}
+}
 /* touch screens: a round expand button on the screenshot instead of the hover bar */
 @media (hover:none),(max-width:700px){
   .examine{left:auto;right:8px;top:8px;bottom:auto;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);transform:none}
@@ -763,8 +772,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     <div class="bar-row frow2">
       <div class="chips cgrid" id="fChips"></div>
       <div class="gsize"><span class="glabel" aria-hidden="true">Grid size</span><div class="seg cols" role="group" aria-label="Cards per row" title="Cards per row"><button type="button" data-cols="2">2</button><button type="button" data-cols="3">3</button><button type="button" data-cols="4">4</button><button type="button" data-cols="5">5</button></div></div>
+      <div class="sliderset">
       <div class="slider"><label for="fStyles">Styles</label><input id="fStyles" type="range" min="1" max="20" value="1"><output id="fStylesOut">Any</output></div>
       <div class="slider"><label for="fPriceMin" title="Price per weight">Price</label><div class="range" id="fPrice"><div class="rtrack"></div><div class="rfill" id="fPriceFill"></div><input id="fPriceMin" type="range" min="0" max="200" step="5" value="0" aria-label="Minimum price per weight"><input id="fPriceMax" type="range" min="0" max="200" step="5" value="200" aria-label="Maximum price per weight"></div><output id="fPriceOut">Any</output></div>
+      <div class="slider" id="fRizz" hidden><label for="fRizzIn">Rizz</label><input id="fRizzIn" type="range" min="0" max="100" value="0"><output id="fRizzOut">Any</output></div>
+      </div>
       <button type="button" class="btn small" id="fReset">Reset filters</button>
     </div>
     <div class="bar-row sliders moods" id="fMoods" hidden role="group" aria-label="Filter by personality"><span class="moodtitle">Personality</span></div>
@@ -1188,7 +1200,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const LANGS = [["latin","Latin"],["latin-ext","Extended Latin","Central & Eastern European, Turkish, Baltic"],["cyrillic","Cyrillic"],["greek","Greek"],["hebrew","Hebrew"],["arabic","Arabic"],["vietnamese","Vietnamese"],["devanagari","Devanagari"],["thai","Thai"],["japanese","Japanese"],["korean","Korean"],["chinese-simplified","Chinese"]];
   // phones (one column): fewer cards per batch, so a search or filter rebuilds ~18 cards rather than 60
   const NARROW = matchMedia("(max-width:600px)").matches;
-  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
+  const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
   let HL = new Map(); // highlighted foundry id → position, from Supabase foundry_highlights
   const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
   let shuffleKey = Math.random();
@@ -1516,6 +1528,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   let slideTimer = 0;
   const renderSoon = () => { clearTimeout(slideTimer); slideTimer = setTimeout(render, 120); };
   const renderNow = () => { if (slideTimer) render(); };
+  // rizz: how safe (0) or wild (100) a font looks. The slider shows the fonts around one level; all the way left is off
+  const RIZZ_BAND = 10, NERVE = ["Nobody gets fired", "A little character", "People will notice", "You need a brave client", "Full rizz"];
+  const paintRizz = () => { const v = fstate.rizz, i = $("#fRizzIn"), word = NERVE[Math.min(4, Math.floor(v / 20))];
+    i.value = v; i.style.setProperty("--p", v + "%"); i.setAttribute("aria-valuetext", v ? `${v}, ${word}` : "Any"); $("#fRizzOut").textContent = v || "Any";
+    $("#fRizz").title = v ? `${word}. Shows fonts close to this level. Fonts that have no score yet are hidden.` : "How much rizz can you handle? From safe to wild."; };
   const paintStyles = () => { $("#fStylesOut").textContent = fstate.minStyles > 1 ? fstate.minStyles + "+" : "Any"; };
   function render(){
     clearTimeout(slideTimer); slideTimer = 0; // this redraw covers a waiting slider move
@@ -1611,6 +1628,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const priced = done.filter(f => f.price), maxUsd = Math.max(10, ...priced.map(f => f.price.usd));
     priceRange(Math.ceil(maxUsd / 10) * 10, !priced.length);
     $("#fMoods").hidden = !done.some(f => f.mood); moodRanges();
+    const rated = done.filter(f => f.rizz != null).length; // worked out when the site is built (scripts/rizz.mjs)
+    $("#fRizz").hidden = !rated; if (!rated) fstate.rizz = 0; paintRizz();
     // language: the writing systems a font can draw (checked by the crawler); several picked = fonts that have all of them
     const checked = done.filter(f => f.scripts), lcount = new Map();
     checked.forEach(f => f.scripts.forEach(k => lcount.set(k, (lcount.get(k) || 0) + 1)));
@@ -1645,6 +1664,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       if (fstate.minStyles > 1 && !((+f.styles||0) >= fstate.minStyles)) return false;
       if (fstate.best && !castRole(f, fstate.best)) return false;
       if (fstate.langs.size && !(f.scripts && [...fstate.langs].every(k => f.scripts.includes(k)))) return false;
+      if (fstate.rizz && !(Math.abs(f.rizz - fstate.rizz) <= RIZZ_BAND)) return false; // fonts without a score are hidden while it is on
       if (moodActive() && !(f.mood && MOODS.every((_, i) => f.mood[i] >= fstate.mood[i][0] && f.mood[i] <= fstate.mood[i][1]))) return false;
       if ((fstate.minPrice != null || fstate.maxPrice != null) && !(f.price && f.price.usd >= (fstate.minPrice || 0) && f.price.usd <= (fstate.maxPrice ?? Infinity))) return false;
       for (const t of fstate.tags) if (!ftags(f).includes(t)) return false;
@@ -1796,7 +1816,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const open = !bar.classList.contains("open"); bar.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
   });
   function updateFilterCounts(){
-    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0) + (fstate.best?1:0);
+    const nF = fstate.foundries.size + (fstate.cat?1:0) + fstate.props.size + (fstate.minStyles>1?1:0) + (fstate.rizz?1:0) + ((fstate.minPrice!=null||fstate.maxPrice!=null)?1:0) + (moodActive()?1:0) + fstate.langs.size + fstate.tags.size + (fstate.onlyNew?1:0) + (fstate.best?1:0);
     const nD = state.tags.size + (state.onlyNew?1:0);
     const a = document.querySelector('#fontBar .filtersBtn .n'), b = document.querySelector('#foundryBar .filtersBtn .n');
     if (a) a.textContent = nF || ""; if (b) b.textContent = nD || "";
@@ -1977,6 +1997,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   for (const id of ["#fStyles"]) { const i = $(id); i.addEventListener("input", () => fillSlider(i)); requestAnimationFrame(() => fillSlider(i)); }
   $("#fStyles").addEventListener("input", e => { fstate.minStyles = +e.target.value; fstate.limit = PAGE; paintStyles(); renderSoon(); });
   $("#fStyles").addEventListener("change", renderNow);
+  $("#fRizzIn").addEventListener("input", e => { fstate.rizz = +e.target.value; fstate.limit = PAGE; paintRizz(); renderSoon(); });
+  $("#fRizzIn").addEventListener("change", renderNow);
   // price range: two thumbs on one track; min at 0 or max at the top means "no limit" on that side
   function priceRange(top, disabled){
     const lo = $("#fPriceMin"), hi = $("#fPriceMax");
@@ -2020,7 +2042,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     });
   }
   $("#fPriceMax").addEventListener("input", onPrice("max")); $("#fPriceMax").addEventListener("change", renderNow);
-  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:PAGE }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
+  $("#fReset").onclick = () => { Object.assign(fstate, { q:"", foundries:new Set(), cat:null, onlyNew:false, minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, limit:PAGE }); fstate.props.clear(); fstate.tags.clear(); $("#fq").value = ""; render(); };
   // search: rebuild the list once typing pauses, not on every letter (each rebuild redraws the filters and every card)
   let qTimer = 0; const afterTyping = fn => { clearTimeout(qTimer); qTimer = setTimeout(fn, 220); };
   $("#fq").addEventListener("input", e => { const v = e.target.value; afterTyping(() => { if (fstate.q === v) return; fstate.q = v; fstate.limit = PAGE; render(); }); });
@@ -2088,7 +2110,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     e.preventDefault();
     if (!$("#lb").hidden) closeLb();
     if (!$("#cmp").hidden) closeCompare();
-    Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
+    Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
     fstate.props.clear(); fstate.tags.clear(); wantFont = null;
     Object.assign(state, { q:"", kind:null, onlyNew:false, sort:"order" }); state.tags.clear();
     $("#fq").value = ""; $("#q").value = ""; $("#fSort").value = "popular"; $("#sort").value = "order"; $("#fBest").value = "";
