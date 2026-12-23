@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "../crawler/lib/store.mjs";
 import { specimenLooks } from "./specimen-looks.mjs";
-import { findFallbacks } from "./fallbacks.mjs";
+import { allFallbacks } from "./fallbacks.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
 import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
 import { siteFixes } from "./site-fixes.mjs";
@@ -36,7 +36,7 @@ for (const f of data.fonts) { delete f.adobe; const m = adobe.get(f.id); if (m) 
 const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformBody", "sampleTry", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
   "italicsTry", "weightsFullTry", "listText", "uniformFail", "failReason", "quality", "qualityNote", "scannedAt", "scannedUrl", "catalog", "catalogCheckedAt",
   "catalogUrl", "discoverAttemptAt", "discoverFailed"];
-const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; return c; };
+const lean = o => { const c = { ...o }; for (const k of CRAWLER_ONLY) delete c[k]; if (c.hebrew) c.hebrew = lean(c.hebrew); return c; };
 const saved = forSave(data);
 // font fixes and highlighted foundries from admin.html, so the pages needn't wait for Supabase (scripts/site-fixes.mjs;
 // dump() in crawler/lib/store.mjs writes only the fields it knows, so a new top-level field has to be added there too)
@@ -46,8 +46,7 @@ fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fo
 const looks = await specimenLooks(data.fonts);
 fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(looks));
 // "Possible fallback" in the font viewer: the free font that looks closest to each paid one
-const { of, box } = await findFallbacks(data.fonts, looks, data.foundries);
-fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify({ of, box }));
+fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify(await allFallbacks(data.fonts, looks, data.foundries)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);

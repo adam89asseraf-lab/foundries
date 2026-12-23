@@ -21,15 +21,16 @@ const SAME = { weight: 0.03, width: 0.006, xheight: 0.03 };   // largest gap bet
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const bare = f => String(f.name || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+const script = f => f.hebrew ? "hebrew" : f.uniformScript || "latin";   // a font drawn in both counts as Hebrew
 const uniform = f => f.shot === "uniform" && f.shotId && fs.existsSync(path.join(ROOT, "public/shots", f.shotId + ".thumb.webp"));
 const looks = new Map(), look = f => looks.get(f.id) || looks.set(f.id, measure(path.join(ROOT, "public/shots", f.shotId + ".thumb.webp")).catch(() => null)).get(f.id);
 async function sameDesign(a, b) {
   if (uniform(a) && uniform(b)) {
-    if ((a.uniformScript || "latin") !== (b.uniformScript || "latin")) return false;
+    if (script(a) !== script(b)) return false;
     const [p, q] = await Promise.all([look(a), look(b)]);
     return !!(p && q) && Object.keys(SAME).every(k => Math.abs(p[k] - q[k]) <= SAME[k]);
   }
-  return [a, b].every(f => !uniform(f) || (f.uniformScript || "latin") === "latin");
+  return [a, b].every(f => !uniform(f) || script(f) === "latin");
 }
 
 /** Returns { fonts, dropped: [[platformCopyId, sourceId]] }. */

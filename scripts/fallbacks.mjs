@@ -34,8 +34,8 @@ async function strokes(file, [l, t, r, b]) {
   return out;
 }
 
-/** fonts, foundries: from data.json; looks: specimenLooks(fonts). Returns { of: { paidId: freeId }, box: { freeId: [l, t, r, b] } }. */
-export async function findFallbacks(fonts, looks, foundries = []) {
+/** One script's fallbacks. fonts, foundries: from data.json; looks: specimenLooks(fonts). Returns { of: { paidId: freeId }, box: { freeId: [l, t, r, b] } }. */
+async function findFallbacks(fonts, looks, foundries = []) {
   // already free some other way (a free foundry, or a price of 0): needs no fallback, but isn't offered as one either,
   // because its licence isn't always as open as Google Fonts' and Fontshare's
   const freeFoundry = new Set(foundries.filter(x => (x.tags || []).includes("Free")).map(x => x.id));
@@ -52,13 +52,13 @@ export async function findFallbacks(fonts, looks, foundries = []) {
       } catch (e) {}
     }
   }));
-  const of = {}, box = {}, scores = {};
+  const of = {}, box = {};
   for (const all of groups.values()) {
     const norm = [0, 1, 2].map(k => { const v = all.map(a => a.look[k]), mean = v.reduce((a, b) => a + b, 0) / v.length;
       return { mean, sd: Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length) || 1 }; });
     for (const a of all) a.z = a.look.map((v, k) => (v - norm[k].mean) / norm[k].sd);
     const min = all[0].f.uniformScript === "latin" ? MIN : MIN_HEBREW;
-    const free = all.filter(a => isFree(a.f) && !REGIONAL.test(a.f.name));
+    const free = all.filter(a => isFree(a.f) && !REGIONAL.test(a.f.name) && !(a.f.uniformScript === "latin" && /\bHebrew$/.test(a.f.name)));
     for (const a of all) {
       if (!costs(a.f)) continue;
       const kind = a.f.category, needs = EXTRA_SCRIPTS.filter(s => (a.f.scripts || []).includes(s));
@@ -70,17 +70,25 @@ export async function findFallbacks(fonts, looks, foundries = []) {
         score -= 0.01 * needs.filter(s => !(b.f.scripts || []).includes(s)).length;   // a fallback should cover the same languages
         if (score >= top) { best = b; top = score; }
       }
-      if (best) { of[a.f.id] = best.f.id; box[best.f.id] = best.box; scores[a.f.id] = top; }
+      if (best) { of[a.f.id] = best.f.id; box[best.f.id] = best.box; }
     }
   }
-  return { of, box, scores };
+  return { of, box };
+}
+
+/** What the site reads: { of, box } for the pictures it normally shows, and the same under `he` for the Hebrew ones
+ *  (Hebrew-only fonts, and the Hebrew set of fonts that also draw Latin, matched among themselves). */
+export async function allFallbacks(fonts, looks, foundries) {
+  const isHe = f => /^hebrew/.test(f.uniformScript || "");
+  const hebrew = fonts.filter(f => f.hebrew || isHe(f)).map(f => f.hebrew ? { ...f, ...f.hebrew, uniformScript: "hebrew" } : f);
+  const main = await findFallbacks(fonts.filter(f => !isHe(f)), looks, foundries), he = await findFallbacks(hebrew, {}, foundries);
+  return { of: main.of, box: main.box, he: { of: he.of, box: he.box } };
 }
 
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const { fonts, foundries } = JSON.parse(fs.readFileSync(path.join(ROOT, "data/data.json"), "utf8"));
-  const { of, box, scores } = await findFallbacks(fonts, await specimenLooks(fonts), foundries);
+  const all = await allFallbacks(fonts, await specimenLooks(fonts), foundries);
   const paid = fonts.filter(f => !isFree(f) && f.shot === "uniform").length;
-  console.log(`${Object.keys(of).length} of ${paid} paid fonts with a uniform specimen have a possible fallback`);
-  if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ of, box }));
-  if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(scores));
+  console.log(`${new Set([...Object.keys(all.of), ...Object.keys(all.he.of)]).size} of ${paid} paid fonts with a uniform specimen have a possible fallback`);
+  if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(all));
 }
