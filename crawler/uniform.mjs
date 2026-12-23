@@ -188,6 +188,23 @@ export async function placeholderFace({ stack, text }) {
   return real.length === 0 || new Set(real).size < Math.ceil(chars.length / 2);
 }
 
+/** In page: does this face draw many different letters of `text` as one and the same shape? Some fonts (Elad Type's Oselka)
+ *  carry an empty box for every letter they lack: Chrome counts it as drawn by the webfont, so fallbackGlyphs passes.
+ *  Capitals and small letters of one letter count once (they may look alike); I, l and 1 may too, so it takes four. */
+export function repeatedShape({ stack, text }) {
+  const c = document.createElement("canvas"); c.width = c.height = 80;
+  const x = c.getContext("2d", { willReadFrequently: true }), shapes = new Map();
+  x.font = `400 48px ${stack.map(f => `"${f}"`).join(",")}, serif`;
+  for (const ch of new Set([...text].filter(ch => /\p{L}/u.test(ch)))) {
+    x.clearRect(0, 0, 80, 80); x.fillText(ch, 12, 60);
+    const d = x.getImageData(0, 0, 80, 80).data; let h = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 127) h = (Math.imul(h, 31) + i) | 0;
+    if (!shapes.has(h)) shapes.set(h, new Set());
+    shapes.get(h).add(ch.toLowerCase());
+  }
+  return [...shapes.values()].some(s => s.size >= 4);
+}
+
 /** Node side: which fonts Chrome actually used to draw the specimen (from the DevTools protocol).
  *  Returns the number of glyphs drawn by anything other than the page's own webfont (0 = full coverage). */
 export async function fallbackGlyphs(cdp) {
