@@ -5,7 +5,8 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "../crawler/lib/store.mjs";
 import { specimenLooks } from "./specimen-looks.mjs";
-import { allFallbacks } from "./fallbacks.mjs";
+import { readScripts, allFallbacks } from "./fallbacks.mjs";
+import { rizzScores, widthScores } from "./rizz.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
 import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
 import { siteFixes } from "./site-fixes.mjs";
@@ -31,6 +32,15 @@ const deduped = await dedupeFonts(data.fonts); data.fonts = deduped.fonts;
 // "Adobe Fonts" tag: the slug of the font's family on fonts.adobe.com, where it is safely the same font (scripts/adobe-match.mjs)
 const adobe = matchAdobe(data.fonts, data.foundries, loadAdobe());
 for (const f of data.fonts) { delete f.adobe; const m = adobe.get(f.id); if (m) f.adobe = m.slug; }
+// how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
+const looks = await specimenLooks(data.fonts);
+fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(looks));
+const scripts = await readScripts(data.fonts, looks);
+// "Possible fallback" in the font viewer: the free font that looks closest to each paid one
+fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify(allFallbacks(scripts, data.foundries)));
+// the Rizz and Width sliders: how safe or wild, and how condensed or wide, each font looks, 0-100
+const rizz = rizzScores(scripts), wide = widthScores(scripts);
+for (const f of data.fonts) { delete f.rizz; delete f.wide; if (rizz[f.id] != null) f.rizz = rizz[f.id]; if (wide[f.id] != null) f.wide = wide[f.id]; }
 // crawler bookkeeping (retry times, scan notes, catalogue checks) that no page reads: left out of the visitors' copy
 // so the font list downloads faster. The full record stays in data/data.json in the repo.
 const CRAWLER_ONLY = ["attemptAt", "uniformHead", "uniformBody", "sampleTry", "uniformNamed", "uniformFrame", "scriptsAt", "weightsTry", "italicsAt", "weightsFail",
@@ -42,11 +52,6 @@ const saved = forSave(data);
 // dump() in crawler/lib/store.mjs writes only the fields it knows, so a new top-level field has to be added there too)
 const admin = await siteFixes();
 fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
-// how each specimen looks (weight, width, x-height), so Blind Taste Test pairs fonts with a lot in common
-const looks = await specimenLooks(data.fonts);
-fs.writeFileSync(path.join(out, "data/looks.json"), JSON.stringify(looks));
-// "Possible fallback" in the font viewer: the free font that looks closest to each paid one
-fs.writeFileSync(path.join(out, "data/fallbacks.json"), JSON.stringify(await allFallbacks(data.fonts, looks, data.foundries)));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);
