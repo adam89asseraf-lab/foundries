@@ -24,10 +24,10 @@ for (const h of hits) console.log(h.kind, h.rec.id, "→", h.why);
 console.log(`${hits.length} blocked of ${items.length} checked`);
 if (APPLY && hits.length) {
   for (const h of hits) {
-    removeShot(h.rec.shotId); delete h.rec.shotId; delete h.rec.shotAt;
+    removeShot(h.rec.shotId); delete h.rec.shotId; delete h.rec.shotAt; delete h.rec.hebrew;
     Object.assign(h.rec, { scan: "failed", failReason: h.why, attemptAt: now() });
     if (h.kind === "font") // the rest of that foundry's fonts were shot from the same blocked site
-      for (const x of d.fonts) if (x.foundryId === h.rec.foundryId && x.scan === "done") { removeShot(x.shotId); delete x.shotId; delete x.shotAt; Object.assign(x, { scan: "failed", failReason: h.why, attemptAt: now() }); }
+      for (const x of d.fonts) if (x.foundryId === h.rec.foundryId && x.scan === "done") { removeShot(x.shotId); delete x.shotId; delete x.shotAt; delete x.hebrew; Object.assign(x, { scan: "failed", failReason: h.why, attemptAt: now() }); }
   }
   d.updatedAt = now(); saveData(d); console.log("applied");
 }

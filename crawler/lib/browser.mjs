@@ -116,6 +116,17 @@ export async function writeImageShot(buf, name) {
   await sharp(buf).rotate().resize(800, 500, fit).flatten({ background: bg }).webp({ quality: 78 }).toFile(out + ".thumb.webp");
   return name;
 }
+// a shot's files: <name>.webp and .thumb.webp, and for a font its weight strip, its weights and its italic
+const SHOT_FILE = /^\.(webp|thumb\.webp|weights\.webp|w\d+\.webp|italic\.webp|italic\.thumb\.webp)$/;
+const shotFiles = name => {
+  const dir = path.dirname(path.join(SHOTS, name)), base = path.basename(name);
+  return (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(n => n.startsWith(base + ".")).map(n => [path.join(dir, n), n.slice(base.length)]);
+};
+/** Deletes a shot, with the Hebrew set beside it ("<name>.he.webp"…, see crawl.mjs) if there is one. */
 export function removeShot(name) {
-  for (const ext of [".webp", ".thumb.webp"]) fs.rmSync(path.join(SHOTS, name + ext), { force: true });
+  for (const [file, ext] of shotFiles(name)) if (SHOT_FILE.test(ext.replace(/^\.he\./, "."))) fs.rmSync(file, { force: true });
+}
+/** Renames a shot's files, leaving another set's alone. */
+export function moveShots(from, to) {
+  for (const [file, ext] of shotFiles(from)) if (SHOT_FILE.test(ext)) fs.renameSync(file, path.join(SHOTS, to + ext));
 }

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadData, saveData, forSave, dump, loadYamlDoc, yamlEntries, merge, clearRescanFlags, slugify, now, ROOT } from "./lib/store.mjs";
-import { launch, open, prepare, shoot, writeShot, writeImageShot, removeShot, pool } from "./lib/browser.mjs";
+import { launch, open, prepare, shoot, writeShot, writeImageShot, removeShot, moveShots, pool } from "./lib/browser.mjs";
 import { typeSnippet, qualityCheck, scrollToTypeTester, discoverLinks, pageText, finishAnimations, hideCookieBanners, coverImage } from "./snippets.mjs";
 import { categorise, categoriseWithHaiku, CATS } from "./categorise.mjs";
 import { googleFamilies, specimenHtml, googleFontRecord, googleSubsets } from "./google-fonts.mjs";
@@ -297,6 +297,7 @@ async function finishFont(page, font, f, q) {
     const fonty = /\b(fonts?|typefaces?|glyphs?|otf|ttf|woff2?|opentype|ligatures?)\b/i.test(title + "\n" + text.head + "\n" + text.body);
     if (!fonty || (NOT_FONT.test(title) && !/\b(font|typeface|type family)\b/i.test(title))) {
       removeShot(`fonts/${font.id}`);
+      dropHebrew(font);
       for (const k of ["shotId", "shotAt", "shot", "quality", "qualityNote"]) delete font[k];
       Object.assign(font, { scan: "excluded", failReason: "not a font: " + title.slice(0, 60), attemptAt: now() });
       return { ok: true, score: 0, reasons: [], excluded: true };
@@ -383,6 +384,22 @@ function testerFor(font, f) {
   const name = ov.testerName || font.name;
   return { url: tpl.replace("{name}", encodeURIComponent(name)), name };
 }
+// A font that draws both Latin and Hebrew has two sets of pictures. The font itself carries the Latin one, which the site
+// shows; `font.hebrew` carries the Hebrew one (files "<id>.he.webp", "<id>.he.weights.webp"…, with its own dates and
+// weights), shown while the site's language filter is on Hebrew. A Hebrew-only font has one set, its Hebrew.
+const SET_FIELDS = ["shotAt", "uniformAt", "uniformHead", "uniformBody", "weights", "weightsAt", "weightsFull", "weightsTry", "weightsFail", "weightsFullTry", "italicShot"];
+const isHebrew = k => /^hebrew/.test(k || "");
+function dropHebrew(font) { if (font.hebrew) removeShot(font.hebrew.shotId); delete font.hebrew; }
+/** Its picture is a Hebrew specimen though the font has Latin too: due for a Latin one (tried again after 30 days if that fails). */
+const owesLatin = x => x.shot === "uniform" && isHebrew(x.uniformScript) && x.uniformAt >= x.shotAt && !!x.scripts?.includes("latin") && olderThan(x.latinTry, UNIFORM_RETRY_DAYS);
+/** The font's Hebrew pictures, as they are, become its Hebrew set, which makes room for the Latin ones. */
+function moveToHebrew(font) {
+  dropHebrew(font);
+  const id = `fonts/${font.id}`, set = { shotId: id + ".he" };
+  moveShots(id, set.shotId);
+  for (const k of SET_FIELDS) { if (font[k] !== undefined) set[k] = font[k]; delete font[k]; }
+  font.hebrew = set;
+}
 async function uniformOne(ctx, page, cdp, font, f) {
   const tester = font.gf ? null : testerFor(font, f);
   if (font.gf) {
@@ -418,27 +435,47 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // width/rounded siblings of one variable font: draw at the width the name asks for (`axes` in foundries.yaml overrides)
   const ov = f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
   const axes = ov.axes ?? axesFor(font.name);
+  // draws the sample on the page; true when every letter came from this face
   let placeholder = null;
-  for (const c0 of cands) for (const k of ["hebrew", "latin", "cyrillic", "hebrew-letters"]) {
+  const draws = async (c, k) => {
+    await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
+    if ((await fallbackGlyphs(cdp)) !== 0) return false;
+    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; return false; }
+    await sleep(250);
+    return true;
+  };
+  // a Hebrew specimen getting its Latin one: only in the face it already shows, and in no other script
+  const toLatin = owesLatin(font), own = toLatin ? cands.filter(c => c.fam === font.uniformFace) : cands;
+  if (!own.length) return `its face ${font.uniformFace} wasn't on the page this time`;
+  for (const c0 of own) for (const k of toLatin ? ["latin"] : ["latin", "hebrew", "cyrillic", "hebrew-letters"]) {
     const c = axes ? { ...c0, axes } : c0;
     if (!c.named && taken.has(c.fam)) break;
     if (k === "hebrew-letters" && !c.named) break;
-    await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
-    if ((await fallbackGlyphs(cdp)) !== 0) continue;
-    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; break; }
-    await sleep(250);
+    if (!(await draws(c, k))) continue;
+    const png = await page.screenshot({ type: "png" });
+    if (toLatin) moveToHebrew(font); // before the new picture takes the old one's file name
     // keep the previous screenshot when the face isn't named like the font, so a wrong guess can be undone
     if (!c.named) for (const ext of [".webp", ".thumb.webp"]) { const src = path.join(ROOT, "public/shots/fonts", font.id + ext); if (fs.existsSync(src) && font.shot !== "uniform") fs.copyFileSync(src, src.replace(ext, ".pre" + ext)); }
-    await writeSpecimen(await page.screenshot({ type: "png" }), path.join(ROOT, "public/shots/fonts", font.id), { dir: SAMPLE[k].dir });
+    await writeSpecimen(png, path.join(ROOT, "public/shots/fonts", font.id), { dir: SAMPLE[k].dir });
     // a redraw only because the sample text changed, in the same face: the font's personality rating and its scripts still
     // hold, so they are stamped fresh instead of being worked out again (an LLM call, a page visit)
-    const same = font.shot === "uniform" && font.uniformFace === c.fam && font.uniformScript === k;
-    const keepMood = same && font.moodAt && font.moodAt >= (font.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (font.uniformAt || "");
+    const stamp = toLatin ? font.hebrew : font, sameFace = font.uniformFace === c.fam;
+    const same = font.shot === "uniform" && sameFace && (font.uniformScript === k || toLatin);
+    const keepMood = same && font.moodAt && font.moodAt >= (stamp.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (stamp.uniformAt || "");
     Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2, ...(axes ? { uniformAxes: axes } : {}) });
     if (!axes) delete font.uniformAxes;
     if (keepMood) font.moodAt = now();
     if (keepScripts) font.scriptsAt = now();
-    for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry"]) delete font[key];
+    for (const key of ["quality", "qualityNote", "uniformFail", "sampleTry", "latinTry"]) delete font[key];
+    // the Hebrew set: drawn next to a Latin specimen in the same face (one just moved over is already there)
+    if (k !== "latin" || !sameFace) dropHebrew(font);
+    if (k === "latin" && !toLatin && (c.named || !font.scripts || font.scripts.includes("hebrew"))) for (const h of ["hebrew", "hebrew-letters"]) {
+      if (h === "hebrew-letters" && !c.named || !(await draws(c, h))) continue;
+      const shotId = `fonts/${font.id}.he`;
+      await writeSpecimen(await page.screenshot({ type: "png" }), path.join(ROOT, "public/shots", shotId), { dir: SAMPLE[h].dir });
+      font.hebrew = { ...font.hebrew, shotId, shotAt: now(), uniformAt: now(), uniformHead: SAMPLE[h].head, uniformBody: SAMPLE[h].body };
+      break;
+    }
     return null;
   }
   return placeholder && cands.length === 1 ? `${placeholder} is a placeholder face (every letter the same shape)` : "letters missing in " + cands.map(c => c.fam).join(", ");
@@ -446,12 +483,13 @@ async function uniformOne(ctx, page, cdp, font, f) {
 async function uniform() {
   // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
   // its picture (and its hover strip) and is tried again after UNIFORM_RETRY_DAYS (sampleTry)
-  const sampleChanged = x => x.shot === "uniform" && !!SAMPLE[x.uniformScript] && (x.uniformHead !== SAMPLE[x.uniformScript].head || x.uniformBody !== SAMPLE[x.uniformScript].body);
+  const outdated = (set, k) => !!SAMPLE[k] && (set.uniformHead !== SAMPLE[k].head || set.uniformBody !== SAMPLE[k].body);
+  const sampleChanged = x => x.shot === "uniform" && (outdated(x, x.uniformScript) || !!x.hebrew && outdated(x.hebrew, "hebrew") && outdated(x.hebrew, "hebrew-letters"));
   const headChanged = x => sampleChanged(x) && olderThan(x.sampleTry, UNIFORM_RETRY_DAYS);
   const ids = new Set(foundries.map(f => f.id));
   const noUniform = x => byId.get(x.foundryId)?.cfg?.fonts?.[x.id.split("--").slice(1).join("--")]?.uniform === false; // `uniform: false` in foundries.yaml
   const due = data.fonts.filter(x => ids.has(x.foundryId) && x.scan === "done" && x.shotId && !noUniform(x) &&
-    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x)))
+    (x.uniformFail ? olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) && x.uniformAt < x.shotAt || olderThan(x.uniformAt, UNIFORM_RETRY_DAYS) : !x.uniformAt || x.uniformAt < x.shotAt || headChanged(x) || owesLatin(x)))
     // fonts never drawn come before redraws, so new fonts aren't held back by a big redraw
     .sort((a, b) => (!!a.uniformAt - !!b.uniformAt) || (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order)).slice(0, LIMIT);
   log(`uniform: ${due.length} fonts due`);
@@ -464,13 +502,15 @@ async function uniform() {
       const ctx = await newContext(); const page = await ctx.newPage(); // fresh page per font: no leftovers from the last site
       try {
         const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
-        const redraw = sampleChanged(font) && !font.uniformFail;
+        const toLatin = owesLatin(font), redraw = sampleChanged(font) && !font.uniformFail;
         const why = await uniformOne(ctx, page, cdp, font, f);
-        if (why && redraw) { font.sampleTry = now(); no++; log(`  · ${font.id} kept its picture, new sample didn't draw (${why.slice(0, 60)})`); }
+        if (why && toLatin) { font.latinTry = now(); no++; log(`  · ${font.id} stays in Hebrew, the Latin sample didn't draw (${why.slice(0, 60)})`); }
+        else if (why && redraw) { font.sampleTry = now(); no++; log(`  · ${font.id} kept its picture, new sample didn't draw (${why.slice(0, 60)})`); }
         else if (why) { Object.assign(font, { uniformAt: now(), uniformFail: why.slice(0, 120) }); no++; log(`  · ${font.id} kept its screenshot (${why.slice(0, 60)})`); }
         else { ok++; log(`  ✓ uniform ${font.id} (${font.uniformFace}, ${font.uniformScript})`); }
       } catch (e) {
-        if (sampleChanged(font) && !font.uniformFail) font.sampleTry = now();
+        if (owesLatin(font)) font.latinTry = now();
+        else if (sampleChanged(font) && !font.uniformFail) font.sampleTry = now();
         else Object.assign(font, { uniformAt: now(), uniformFail: String(e.message).slice(0, 120) });
         no++; log("  ✗ uniform", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
@@ -481,6 +521,7 @@ async function uniform() {
   for (const x of data.fonts.filter(x => x.shot === "uniform" && x.uniformNamed === false)) (reused[x.foundryId + "|" + x.uniformFace] ||= []).push(x);
   for (const list of Object.values(reused).filter(l => l.length >= 2)) for (const x of list) {
     for (const ext of [".webp", ".thumb.webp"]) { const pre = path.join(ROOT, "public/shots/fonts", x.id + ".pre" + ext); if (fs.existsSync(pre)) fs.renameSync(pre, pre.replace(".pre" + ext, ext)); }
+    dropHebrew(x);
     for (const k of ["shot", "uniformFace", "uniformScript", "uniformHead", "uniformBody", "uniformNamed"]) delete x[k];
     Object.assign(x, { uniformAt: now(), uniformFail: "the site's own font, not this font" }); ok--; no++;
     log(`  ↩ ${x.id}: ${list[0].uniformFace} is the site's font; earlier screenshot restored`);
@@ -605,9 +646,10 @@ async function usedFace(cdp) {
     return f ? f.postScriptName || f.familyName : null;
   } catch { return null; }
 }
-async function weightsOne(page, cdp, font, f, outDir) {
-  const t0 = Date.now();
-  const rep = { id: font.id, name: font.name, foundry: font.foundryId, face: font.uniformFace, how: "", frames: [], dropped: [], italic: null };
+/** Visits the font's page once and draws the weights of each picture set in `sets` (setsOf below); returns one report per set. */
+async function weightsOne(page, cdp, font, f, outDir, sets) {
+  const blank = () => ({ id: font.id, name: font.name, foundry: font.foundryId, face: font.uniformFace, how: "", frames: [], dropped: [], italic: null });
+  const none = why => sets.map(() => ({ ...blank(), why }));
   const tester = font.gf ? null : testerFor(font, f);
   let face;
   if (font.gf) {
@@ -620,14 +662,18 @@ async function weightsOne(page, cdp, font, f, outDir) {
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
     const found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
     face = found.find(c => c.fam === font.uniformFace);
-    if (!face) return { ...rep, why: `its face ${font.uniformFace} wasn't on the page this time` };
+    if (!face) return none(`its face ${font.uniformFace} wasn't on the page this time`);
   }
   const stacks = { [face.fam]: face.stack || [face.fam] };
   const wf = await page.evaluate(weightFaces, { fam: face.fam, stack: face.stack });
-  rep.how = wf.how;
-  if (wf.upright.length < 2 && !wf.italic) return { ...rep, why: "only one weight found on its page" };
+  if (wf.upright.length < 2 && !wf.italic) return none("only one weight found on its page");
   const regular = wf.upright.length ? restFrame(wf.upright) : { w: 400, fam: face.fam, css: "400", style: "normal", vf: false };
-  const k = font.uniformScript && SAMPLE[font.uniformScript] ? font.uniformScript : "latin", sample = SAMPLE[k];
+  const out = [];
+  for (const set of sets) out.push(await weightsSet(page, cdp, { ...blank(), how: wf.how }, { wf, regular, stacks, set, outDir, recut: !!font.weightsRedo }));
+  return out;
+}
+async function weightsSet(page, cdp, rep, { wf, regular, stacks, set, outDir, recut }) {
+  const t0 = Date.now(), sample = SAMPLE[set.script];
   const text = sample.head + sample.body;
   await page.evaluate(renderUniform, { face: { fam: regular.fam, stack: stacks[regular.fam] }, sample, colors: UNIFORM_COLORS });
   const ups = wf.upright.length ? wf.upright : [regular];
@@ -668,20 +714,20 @@ async function weightsOne(page, cdp, font, f, outDir) {
   const regFramed = (keep.find(x => x.s.fr === regular) || keep[0]).fm;
   const picked = pickFrames(keep);
   const dir = outDir || path.join(ROOT, "public/shots/fonts");
-  const base = path.join(dir, font.id);
+  const base = path.join(dir, set.file);
   fs.mkdirSync(dir, { recursive: true });
-  if (outDir) { const old = path.join(ROOT, "public/shots/fonts", font.id + ".thumb.webp"); if (fs.existsSync(old)) fs.copyFileSync(old, base + ".old.thumb.webp"); }
+  if (outDir) { const old = path.join(ROOT, "public/shots/fonts", set.file + ".thumb.webp"); if (fs.existsSync(old)) fs.copyFileSync(old, base + ".old.thumb.webp"); }
   if (picked.length >= 2) {
     rep.bytes = await writeStrip(picked.map(x => x.fm.thumb), base + ".weights.webp");
     rep.frames = picked.map(x => x.s.fr.w);
     // full-size pictures of each weight for the full-screen viewer's weight slider (<id>.w<weight>.webp, 1600 × 640);
     // the Regular is the specimen itself (<id>.webp). Old ones from an earlier run go first, as the weights can change.
-    for (const old of fs.readdirSync(dir).filter(n => n.startsWith(font.id + ".w") && /^\.w\d+\.webp$/.test(n.slice(font.id.length)))) fs.unlinkSync(path.join(dir, old));
+    for (const old of fs.readdirSync(dir).filter(n => n.startsWith(set.file + ".w") && /^\.w\d+\.webp$/.test(n.slice(set.file.length)))) fs.unlinkSync(path.join(dir, old));
     for (const x of picked) if (x.fm !== regFramed) { fs.writeFileSync(base + `.w${x.s.fr.w}.webp`, x.fm.full); rep.fullBytes = (rep.fullBytes || 0) + x.fm.full.length; }
     rep.full = true;
     // the resting thumbnail is re-cut from the same run, so the first hover doesn't shift the picture
     fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb);
-  } else if (font.weightsRedo && !outDir) {
+  } else if (recut && !outDir) {
     // a one-off redo of a thumbnail drawn too small: the Regular alone is still the right picture
     fs.writeFileSync(base + ".webp", regFramed.full); fs.writeFileSync(base + ".thumb.webp", regFramed.thumb); rep.recut = true;
   }
@@ -704,13 +750,18 @@ function pilotPick(n) {
   const freePick = [...free.filter(x => !x.gf.provider).slice(0, 5), ...free.filter(x => x.gf.provider === "fontshare").slice(0, 3)];
   return [...out.slice(0, Math.max(0, n - freePick.length)), ...freePick];
 }
+/** The font's picture sets: its own (`at` is where its dates and weights are kept) and, beside a Latin one, its Hebrew. */
+const setsOf = x => [{ at: x, file: x.id, script: SAMPLE[x.uniformScript] ? x.uniformScript : "latin" },
+  ...(x.hebrew ? [{ at: x.hebrew, file: x.id + ".he", script: x.hebrew.uniformHead === SAMPLE.hebrew.head && x.hebrew.uniformBody === SAMPLE.hebrew.body ? "hebrew" : "hebrew-letters" }] : [])];
+const stripStale = s => (!s.weightsAt || s.weightsAt < s.uniformAt) && (!s.weightsTry || olderThan(s.weightsTry, WEIGHTS_RETRY_DAYS) || s.weightsTry < s.uniformAt);
+const wantsFull = s => s.weights?.length >= 2 && !s.weightsFull && !s.weightsFullTry && s.weightsAt >= (s.uniformAt || "");
 async function weights() {
   const ids = new Set(foundries.map(f => f.id));
-  const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && x.weightsRedo || ids.has(x.foundryId) && x.shot === "uniform" && (!x.weightsAt || x.weightsAt < x.uniformAt) && (!x.weightsTry || olderThan(x.weightsTry, WEIGHTS_RETRY_DAYS) || x.weightsTry < x.uniformAt))
+  const due = PILOT ? pilotPick(PILOT) : data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && (x.weightsRedo || setsOf(x).some(s => stripStale(s.at))))
     .sort((a, b) => (byId.get(a.foundryId).order - byId.get(b.foundryId).order) || (a.order - b.order));
   // fonts whose weight strip predates the full-size pictures (the viewer's weight slider): one redo each, after the rest
   if (!PILOT) { const inDue = new Set(due.map(x => x.id));
-    due.push(...data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && !inDue.has(x.id) && x.weights?.length >= 2 && !x.weightsFull && !x.weightsFullTry && x.weightsAt >= (x.uniformAt || ""))); }
+    due.push(...data.fonts.filter(x => ids.has(x.foundryId) && x.shot === "uniform" && !inDue.has(x.id) && setsOf(x).some(s => wantsFull(s.at)))); }
   due.splice(LIMIT);
   log(`weights: ${due.length} fonts${PILOT ? " (pilot)" : ""}`);
   const outDir = WEIGHTS_OUT ? path.resolve(WEIGHTS_OUT) : "";
@@ -722,29 +773,35 @@ async function weights() {
     for (const font of list) {
       if (timeUp()) return;
       const ctx = await newContext(); const page = await ctx.newPage();
+      let tried = setsOf(font).slice(0, 1);
       try {
         const cdp = await ctx.newCDPSession(page); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
-        const r = await weightsOne(page, cdp, font, f, outDir);
-        reports.push(r);
+        const sets = PILOT ? setsOf(font).slice(0, 1) : setsOf(font).filter(s => font.weightsRedo || stripStale(s.at) || wantsFull(s.at));
+        tried = sets;
+        const res = await weightsOne(page, cdp, font, f, outDir, sets), redo = font.weightsRedo;
+        reports.push(...res);
         // `weightsRedo` (set by hand in data.json): a one-off redo; a failed one gets one more night, then it is dropped
-        if (r.why) {
-          if (r.recut) { delete font.weights; delete font.weightsRedo; font.weightsAt = now(); } // the old strip no longer matches the new thumbnail
-          else if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
-          if (font.weights && !font.weightsFull) font.weightsFullTry = now(); // a backfill that didn't work: not tried again every night
-          Object.assign(font, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${font.id}: ${r.why.slice(0, 80)}`); }
-        else {
-          Object.assign(font, { weightsTry: now(), weightsAt: now() }); delete font.weightsFail; delete font.weightsRedo;
-          if (r.frames.length >= 2) font.weights = r.frames; else delete font.weights;
-          if (r.full && font.weights) font.weightsFull = true; else delete font.weightsFull;
-          delete font.weightsFullTry;
-          if (r.italic != null) { font.italicShot = true; if (font.italics !== true) Object.assign(font, { italics: true, italicsAt: now() }); } else delete font.italicShot;
-          ok++; log(`  ✓ weights ${font.id}: ${r.frames.join(",") || "-"}${r.italic != null ? " + italic" : ""} (${r.how || "faces"})${r.dropped.length ? " · dropped " + r.dropped.length : ""}`);
-        }
+        if (redo === true && res.some(r => r.why && !r.recut)) font.weightsRedo = 1; else delete font.weightsRedo;
+        res.forEach((r, i) => {
+          const s = sets[i].at, name = sets[i].file;
+          if (r.why) {
+            if (r.recut) { delete s.weights; s.weightsAt = now(); } // the old strip no longer matches the new thumbnail
+            if (s.weights && !s.weightsFull) s.weightsFullTry = now(); // a backfill that didn't work: not tried again every night
+            Object.assign(s, { weightsTry: now(), weightsFail: r.why.slice(0, 120) }); no++; log(`  · weights ${name}: ${r.why.slice(0, 80)}`); }
+          else {
+            Object.assign(s, { weightsTry: now(), weightsAt: now() }); delete s.weightsFail;
+            if (r.frames.length >= 2) s.weights = r.frames; else delete s.weights;
+            if (r.full && s.weights) s.weightsFull = true; else delete s.weightsFull;
+            delete s.weightsFullTry;
+            if (r.italic != null) { s.italicShot = true; if (font.italics !== true) Object.assign(font, { italics: true, italicsAt: now() }); } else delete s.italicShot;
+            ok++; log(`  ✓ weights ${name}: ${r.frames.join(",") || "-"}${r.italic != null ? " + italic" : ""} (${r.how || "faces"})${r.dropped.length ? " · dropped " + r.dropped.length : ""}`);
+          }
+        });
       } catch (e) {
         reports.push({ id: font.id, name: font.name, foundry: font.foundryId, why: String(e.message).slice(0, 160) });
         if (font.weightsRedo === true) font.weightsRedo = 1; else delete font.weightsRedo;
-        if (font.weights && !font.weightsFull) font.weightsFullTry = now();
-        Object.assign(font, { weightsTry: now(), weightsFail: String(e.message).slice(0, 120) }); no++; log("  ✗ weights", font.id, e.message.slice(0, 80));
+        for (const { at: s } of tried) { if (s.weights && !s.weightsFull) s.weightsFullTry = now(); Object.assign(s, { weightsTry: now(), weightsFail: String(e.message).slice(0, 120) }); }
+        no++; log("  ✗ weights", font.id, e.message.slice(0, 80));
       } finally { await ctx.close(); save(); }
     }
   });

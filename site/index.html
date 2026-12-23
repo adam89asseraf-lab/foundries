@@ -966,10 +966,12 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       row.append(b); return;
     }
     const all = await loadFallbacks(); if (!all || lb.hidden || $("#lbName").dataset.id !== it.id) return;
-    const f = fonts.find(x => x.id === all.of[it.id]); if (!f || !f.shotId || !all.box[f.id]) return;
+    // a font shown in Hebrew is matched, and its fallback pictured, in Hebrew
+    const he = /^hebrew/.test(it.uniformScript || ""), set = he ? all.he : all; if (!set) return;
+    const f = fonts.find(x => x.id === set.of[it.id]); if (!f || !f.shotId || !set.box[f.id]) return;
     const b = el("button","fb"); b.type = "button"; b.setAttribute("aria-label", `${f.name}, free. Open it`);
     const pw = innerWidth <= 600 ? 190 : innerHeight <= 560 ? 176 : 300;   // the picture's width in the styles above
-    b.append(fbPic(f, all.box[f.id], pw * 0.88, pw * 0.15), el("span","fbn", f.name));
+    b.append(fbPic(he ? inHebrew(f) : f, set.box[f.id], pw * 0.88, pw * 0.15), el("span","fbn", f.name));
     b.onclick = e => { e.stopPropagation(); fbFrom = it; lightbox(f); };
     row.append(el("span","fbl","Possible fallback"), b);
   }
@@ -1053,7 +1055,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
       const f = fontById.get(id); if (!f) continue;
       const t = el("button","cmpthumb"); t.type = "button"; t.title = "Remove " + f.name; t.setAttribute("aria-label", "Remove " + f.name + " from compare");
       const nmTile = () => { const s = el("span","nm", f.name); s.dir = "auto"; return s; };
-      if (f.shotId) { const img = el("img"); img.src = shotUrl(f); img.alt = ""; onFail(img, nmTile); t.append(img); } else t.append(nmTile());
+      if (f.shotId) { const img = el("img"); img.src = shotUrl(pic(f)); img.alt = ""; onFail(img, nmTile); t.append(img); } else t.append(nmTile());
       t.append(el("span","x","✕")); t.onclick = () => toggleCmp(id); box.append(t);
     }
     $("#cmpCount").textContent = `${cmp.length} / ${CMP_MAX}`;
@@ -1066,7 +1068,8 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     grid.style.setProperty("--cols", cmp.length <= 3 ? cmp.length : cmp.length === 4 ? 2 : 3);
     $("#cmpTitle").textContent = `Comparing ${cmp.length} font${cmp.length === 1 ? "" : "s"}`;
     for (const id of cmp) {
-      const f = fontById.get(id); if (!f) continue;
+      const font = fontById.get(id); if (!font) continue;
+      const f = pic(font);
       const fd = items.find(i => i.id === f.foundryId) || {};
       const col = el("article","cmpcol");
       const sh = el("div","cshot"), hit = el("button","hit"); hit.type = "button"; hit.title = "View full screen (← → to move between fonts)";
@@ -1211,6 +1214,15 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const isNew = it => Array.isArray(it.newReleases) && it.newReleases.length && it.newSince && (Date.now() - Date.parse(it.newSince)) < NEW_DAYS*864e5;
   const shot = (id, at, full) => id ? "shots/" + id.split("/").map(encodeURIComponent).join("/") + (full ? ".webp" : ".thumb.webp") + (at ? "?v=" + (Date.parse(at) || 0) : "") : null;
   const later = (a, b) => (a || "") > (b || "") ? a : b; // ISO times compare as text
+  // Fonts that draw both Latin and Hebrew carry a second set of pictures (`hebrew`, from the crawler). They show their
+  // English unless the language filter is on Hebrew: pic(f) is the font as it should be pictured now, asked for wherever
+  // a specimen is shown. Every picture field is set, so a weight or italic only the Latin set has never shows through.
+  const hebrewOn = () => fstate.langs.has("hebrew");
+  const hebrewPics = new WeakMap();
+  const inHebrew = f => { if (!f.hebrew) return f; if (!hebrewPics.has(f)) { const h = f.hebrew;
+    hebrewPics.set(f, Object.assign(Object.create(f), { shotId: h.shotId, shotAt: h.shotAt, uniformAt: h.uniformAt, weightsAt: h.weightsAt, weights: h.weights, weightsFull: h.weightsFull, italicShot: h.italicShot, uniformScript: "hebrew", hebrew: null })); }
+    return hebrewPics.get(f); };
+  const pic = f => hebrewOn() ? inHebrew(f) : f;
   // the weights run re-cuts the resting thumbnail from its Regular frame, so the newer of the two times versions it
   const shotUrl = (it, full) => shot(it.shotId, later(it.shotAt, it.weightsAt), full);
   // weight strips and italic pictures made before the font's specimen was last redrawn are out of date until the next run
@@ -1307,9 +1319,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         const tw = track.getBoundingClientRect().width || 300, px = 28 + (n > 1 ? i / (n - 1) : 0) * tw, half = (pill.offsetWidth || 70) / 2 + 6, bw = band.offsetWidth || tw + 56;
         pill.style.left = Math.min(bw - half, Math.max(half, px)) + "px";
       };
-      const start = pickW.has(key) ? pickW.get(key) : rest;
+      const start = pickW.has(key) ? near(pickW.get(key)) : rest;
       show(start); if (start !== rest) load();
-      const pick = i => { if (i === at) return; show(i); pickW.set(key, i); if (opt.onPick) opt.onPick(ws[i]); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
+      const pick = i => { if (i === at) return; show(i); pickW.set(key, ws[i]); if (opt.onPick) opt.onPick(ws[i]); if (navigator.vibrate) try { navigator.vibrate(4); } catch {} };
       const idxAt = x => { const r = track.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.round((x - r.left) / r.width * (n - 1)))); };
       let x0 = 0, y0 = 0, before = -1, drag = false, moved = false, id = null, peekT = 0;
       band.addEventListener("pointerdown", e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; before = at; drag = moved = false; load(); });
@@ -1325,11 +1337,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
         if (drag) { band.classList.remove("drag"); band.classList.add("peek"); clearTimeout(peekT); peekT = setTimeout(() => band.classList.remove("peek"), 1000); }
       };
       band.addEventListener("pointerup", end);
-      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(key, before); } end(e); }); // the page took over to scroll
+      band.addEventListener("pointercancel", e => { if (e.pointerId === id && drag) { show(before); pickW.set(key, ws[before]); } end(e); }); // the page took over to scroll
       band.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (!drag && !moved) card.querySelector(".hit")?.click(); drag = false; });
       band.addEventListener("contextmenu", e => e.preventDefault());
       rng.addEventListener("input", () => { load(); pick(+rng.value); });
-      return { follow: w => { if (stale) return; load(); const i = near(w); if (i !== at) { show(i); pickW.set(key, i); } } };
+      return { follow: w => { if (stale) return; load(); const i = near(w); if (i !== at) { show(i); pickW.set(key, ws[i]); } } };
     }
   }
   // full-screen viewer; ← → (or swipe) step through whatever the current tab shows, in its order
@@ -1343,12 +1355,13 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   function closeLb(){ $("#lb").hidden = true; if (lbMode === "cmp") { lbMode = null; if (lbKeep) lbList = lbKeep; lbKeep = null; if (lbFrom && lbFrom.isConnected && !$("#cmp").hidden) lbFrom.focus(); lbFrom = null; } }
   const lbName = it => { if (!it.foundryId) return it.name; const by = foundryLabel(items.find(i => i.id === it.foundryId) || {}); return it.name + (by ? " · " + by : ""); };
   function lightbox(it){
+    it = pic(it);
     const lb = $("#lb"); lbAt = lbList.findIndex(x => x === it || x.id === it.id); // by id: admin fixes that arrive late rebuild the font objects
     const name = lbName(it);
     const img = lb.querySelector("img"), tx = $("#lbText"); let shotShown = false;
     // opening (not stepping): start on the weight that was being looked at on the card, if any
     if (lb.hidden) { const pk = pickW.get(lbMode === "cmp" ? "cmp:" + it.id : it.id);
-      lbW = lastHover && lastHover.id === it.id && Date.now() - lastHover.t < 3000 ? lastHover.w : pk != null && it.weights ? it.weights[pk] : null; }
+      lbW = lastHover && lastHover.id === it.id && Date.now() - lastHover.t < 3000 ? lastHover.w : pk ?? null; }
     const inCmp = lbMode === "cmp" && cmpText && !!it.foundryId, pv = inCmp && !it.gf ? paidPv(it.id) : null;
     tx.hidden = !(inCmp && it.gf); img.hidden = !tx.hidden;
     if (!tx.hidden) tx.replaceChildren(liveText(it, 220));
@@ -1366,7 +1379,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     lbWeights(it, shotShown);
     $("#lbPos").textContent = lbAt >= 0 && lbList.length > 1 ? `${lbAt + 1} / ${lbList.length}` : "";
     $("#lbPrev").hidden = $("#lbNext").hidden = !(lbAt >= 0 && lbList.length > 1);
-    const nb = lbList[lbAt + 1]; if (nb && nb.shotId) new Image().src = shotUrl(nb, true); // preload the next one
+    const nb = lbList[lbAt + 1]; if (nb && nb.shotId) new Image().src = shotUrl(pic(nb), true); // preload the next one
   }
   // weight slider under the full-screen specimen: full-size pictures of each weight (<id>.w<weight>.webp) drawn by the
   // nightly weights run; the chosen weight is kept by value as you step through fonts (each shows its nearest)
@@ -1552,6 +1565,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     }
     return out;
   }
+  let trayHebrew = false;
   function renderFonts(){
     if (io) { io.disconnect(); io = null; } pumpNow = null;
     const byId = new Map(items.map(i => [i.id, i]));
@@ -1663,7 +1677,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (!done.length) { out.append(el("p","empty", items.length ? "No font screenshots yet. They appear here as the crawl captures each foundry's catalogue." : "")); return; }
     if (!list.length) { out.append(el("p","empty","No fonts match. Clear the search or pick another foundry.")); return; }
     fontsVisible = list; lbList = list.filter(f => f.shotId);
-    const cardFor = (f, i = 99) => {
+    if (hebrewOn() !== trayHebrew) { trayHebrew = hebrewOn(); syncCmp(); } // the compare tray's pictures follow the filter too
+    const cardFor = (font, i = 99) => {
+      const f = pic(font);
       const fd = byId.get(f.foundryId) || {};
       const c = el("article","fcard"); if (cmp.includes(f.id)) c.classList.add("cmpsel"); if (i < 9) c.style.setProperty("--i", i);
       const a = el("a","hit"); a.href = f.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.dataset.clk = f.id; a.setAttribute("aria-label", `${f.name} by ${fd.name || "unknown foundry"}`);
