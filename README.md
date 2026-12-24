@@ -23,7 +23,7 @@ Edit [`foundries.yaml`](foundries.yaml) on GitHub and add an entry:
 
 - **Foundry:** the crawler screenshots the homepage, finds the catalogue and screenshots every font.
 - **Typeface:** the page itself is the one font. It appears only in the Fonts list (labelled with its maker from `by`), not as a card in the Foundries list.
-- **Library:** homepage screenshot only. Libraries have their own tab on the site.
+- **Library:** a link only, with no fonts of its own. Not shown on the site since Dec 2026, when the Explore tab took the place of the Libraries tab.
 
 Name, tag and note edits show up on the site within a minute or two, because the Pages deploy merges the YAML. New entries are crawled on the next nightly run. Removing an entry removes it and its screenshots.
 
@@ -208,6 +208,6 @@ One-time setup, in the Supabase dashboard:
 
 To change your password later: **Authentication → Users →** your user **→ Send password recovery**, or set a new one there.
 
-**Highlighted foundries.** On admin.html → **Foundries**, tick *Highlight* on any foundry or library and drag them into order (or focus the handle and press ↑ ↓). They come first on the site's Foundries and Libraries tabs under *Board order* (other sorts keep their own order) and carry a *Featured* tag. In the Fonts tab's *Most popular* order their fonts are woven in as about every third or fourth card (`HL_GAPS` in index.html), taking the highlighted foundries in turn. One-time setup: run [`supabase/highlights.sql`](supabase/highlights.sql) in the SQL Editor (after `admin.sql`).
+**Highlighted foundries.** On admin.html → **Foundries**, tick *Highlight* on any foundry and drag them into order (or focus the handle and press ↑ ↓). They come first on the site's Foundries tab under *Board order* (other sorts keep their own order) and carry a *Featured* tag. In the Fonts tab's *Most popular* order their fonts are woven in as about every third or fourth card (`HL_GAPS` in index.html), taking the highlighted foundries in turn. One-time setup: run [`supabase/highlights.sql`](supabase/highlights.sql) in the SQL Editor (after `admin.sql`).
 
 `foundries.yaml` per-font overrides still work and are kept in git. An admin fix applies on top of them.

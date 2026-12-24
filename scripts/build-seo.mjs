@@ -29,7 +29,7 @@ const count = (arr, key) => arr.reduce((m, x) => (x[key] && m.set(x[key], (m.get
 const perFoundry = count(shown, "foundryId");
 const cats = [...count(shown, "category")].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n})`).join(", ");
 const byKind = k => data.foundries.filter(f => f.kind === k).sort((a, b) => a.name.localeCompare(b.name));
-const foundries = byKind("Foundry"), libraries = byKind("Library");
+const foundries = byKind("Foundry");
 const fmt = n => n.toLocaleString("en-US");
 const line = f => {
   const n = perFoundry.get(f.id);
@@ -48,17 +48,12 @@ The index is refreshed by a nightly crawl of each foundry's website. Last update
 - Filter fonts by category (${cats}), number of styles, price per weight, free fonts, variable fonts, italics and supported languages (Latin, Cyrillic, Hebrew, Arabic, Greek and more).
 - Compare several fonts side by side.
 - Browse foundries: ${SITE}/#foundries
-- Browse free font libraries and type resources: ${SITE}/#libraries
 - Explore the font map, which places fonts from the most ordinary to the wildest: ${SITE}/explore.html
 - Play font games (tier lists, blind tests) that feed crowd rankings: ${SITE}/play.html
 
 ## Type foundries in the index
 
 ${foundries.map(line).join("\n")}
-
-## Font libraries and resources
-
-${libraries.map(line).join("\n")}
 `;
 fs.writeFileSync(path.join(out, "llms.txt"), llms);
 
@@ -77,13 +72,11 @@ console.log(`seo: robots.txt, sitemap.xml (${urls.length} urls), llms.txt (${fou
   const namesOf = id => shown.filter(f => f.foundryId === id).map(f => f.name);
   const summary = `<section class="seo-summary" aria-label="About this index">
 <h2>Find fonts from independent type foundries</h2>
-<p>Foundrizz is a free visual index of ${fmt(shown.length)} fonts from ${foundries.length} independent type foundries and ${libraries.length} free font libraries. Every font is shown with the same specimen so you can compare typefaces side by side, then buy or download them from the foundry. ${fmt(nFree)} fonts are free and ${fmt(nVar)} are variable fonts. Updated ${day}.</p>
+<p>Foundrizz is a free visual index of ${fmt(shown.length)} fonts from ${foundries.length} independent type foundries. Every font is shown with the same specimen so you can compare typefaces side by side, then buy or download them from the foundry. ${fmt(nFree)} fonts are free and ${fmt(nVar)} are variable fonts. Updated ${day}.</p>
 <h3>Fonts by style</h3>
 <ul>${byCat.map(([c, n]) => `<li>${esc(WORD[c] || c)}: ${fmt(n)} fonts</li>`).join("")}</ul>
 <h3>Type foundries and their fonts</h3>
 <ul>${foundries.map(f => { const names = namesOf(f.id); return `<li><a href="${esc(f.url)}">${esc(f.name)}</a>${names.length ? ` (${names.length}): ${esc(names.map(iso).join(", "))}` : ""}</li>`; }).join("\n")}</ul>
-<h3>Free font libraries</h3>
-<ul>${libraries.map(f => `<li><a href="${esc(f.url)}">${esc(f.name)}</a></li>`).join("")}</ul>
 </section>`;
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE}/#index`, url: `${SITE}/`, name: "Foundrizz font index", dateModified: day, isPartOf: { "@id": `${SITE}/#website` },
     mainEntity: { "@type": "ItemList", name: "Type foundries in the Foundrizz index", numberOfItems: foundries.length,

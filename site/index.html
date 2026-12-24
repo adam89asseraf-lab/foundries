@@ -852,11 +852,6 @@ body.intro .bar:not([hidden]){animation-delay:.16s}
 body.intro .fgrid > .fcard:nth-child(-n+9){animation:fdxRise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
 body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-out backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
 @media (prefers-reduced-motion:reduce){body.intro *{animation:none!important}}
-/* tablets: the stats above already show the counts, and five tabs need the room beside the title */
-@media (min-width:701px) and (max-width:1100px){.tabs-main .seg2 a .n{display:none}}
-/* five tabs on a phone */
-@media (max-width:420px){.tabs-main .seg2 a{padding:0 8px;font-size:14px}}
-@media (max-width:340px){.tabs-main .seg2 a{padding:0 4px}}
 </style>
 <script>window.__dataReq = fetch("data/data.json", { cache: "no-cache" }); window.__dataReq.catch(() => {}); /* start the font list download before the page script is read */</script>
 </head>
@@ -867,7 +862,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     <div class="mright">
       <div class="stats" id="stats" aria-live="polite"></div>
       <nav class="tabs-main" aria-label="Views">
-        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="#libraries" id="tabLibraries">Libraries<span class="n" id="nLibraries"></span></a><a href="explore.html" id="tabExplore">Explore</a><a href="play.html" id="tabPlay">Play</a></span>
+        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="explore.html" id="tabExplore">Explore</a><a href="play.html" id="tabPlay">Play</a></span>
       </nav>
     </div>
   </header>
@@ -972,8 +967,6 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const KINDS = ["Foundry","Library"]; // single typefaces live in the Fonts list, not here
-  const KIND_LABEL = {Foundry:"Foundries", Typeface:"Typefaces", Library:"Libraries & tools"};
   let items = [];           // foundries
   let fonts = [];           // individual typefaces
   let fontById = new Map(); // font id -> font, kept in step with fonts (setFonts)
@@ -1356,9 +1349,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   const NARROW = matchMedia("(max-width:600px)").matches;
   const fstate = { q:"", foundries:new Set(), kind:null, cat:null, props:new Set(), minStyles:1, wide:0, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, card:260, tags:new Set(), onlyNew:false, sort:"popular", showQueued:false, limit:NARROW ? 18 : 60 };
   let HL = new Map(); // highlighted foundry id → position, from Supabase foundry_highlights
-  const tab = () => location.hash === "#foundries" ? "foundries" : location.hash === "#libraries" ? "libraries" : "fonts";
+  const tab = () => location.hash === "#foundries" ? "foundries" : "fonts";
   let shuffleKey = Math.random();
-  const state = { q:"", kind:null, onlyNew:false, tags:new Set(), sort:"order", view:"grid" };
+  const state = { q:"", kind:"Foundry", onlyNew:false, tags:new Set(), sort:"order", view:"grid" };
   // grid only (the list view was removed in the design)
 
   /* ---------- helpers ---------- */
@@ -1636,7 +1629,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const s = $("#stats"); s.replaceChildren();
     const count = k => items.filter(i => i.kind === k).length;
     const k = state.kind, list = items.filter(i => i.kind === k);
-    (k === "Library" ? [["Libraries", list.length], ["New", list.filter(isNew).length]] : [["Foundries", list.length], ["New", list.filter(isNew).length]])
+    [["Foundries", list.length], ["New", list.filter(isNew).length]]
       .forEach(([l,n]) => { const d = el("div"); d.append(el("b", null, String(n)), document.createTextNode(l)); s.append(d); });
   }
 
@@ -1697,13 +1690,10 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const t = tab();
     $("#tabFonts").setAttribute("aria-current", t === "fonts" ? "page" : "false");
     $("#tabFoundries").setAttribute("aria-current", t === "foundries" ? "page" : "false");
-    $("#tabLibraries").setAttribute("aria-current", t === "libraries" ? "page" : "false");
-    state.kind = t === "libraries" ? "Library" : "Foundry"; // each tab is one kind
     { const tf = tfIds(); $("#nFonts").textContent = fonts.filter(f => listedFont(f, tf)).length || ""; }
     $("#nFoundries").textContent = items.filter(i => i.kind === "Foundry").length || "";
-    $("#nLibraries").textContent = items.filter(i => i.kind === "Library").length || "";
     $("#fontBar").hidden = t !== "fonts"; $("#foundryBar").hidden = t === "fonts";
-    $("#q").placeholder = t === "libraries" ? "Search libraries, tags, domains" : "Search names, makers, tags, domains";
+    $("#q").placeholder = "Search names, makers, tags, domains";
     updateFilterCounts();
     if (t === "fonts") return renderFonts();
     if (io) { io.disconnect(); io = null; } pumpNow = null;
@@ -2271,7 +2261,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     if (!$("#cmp").hidden) closeCompare();
     Object.assign(fstate, { q:"", foundries:new Set(), kind:null, cat:null, onlyNew:false, minStyles:1, wide:0, rizz:0, minPrice:null, maxPrice:null, mood:[[0,100],[0,100],[0,100],[0,100]], langs:new Set(), best:null, sort:"popular", showQueued:false, limit:PAGE });
     fstate.props.clear(); fstate.tags.clear(); wantFont = null;
-    Object.assign(state, { q:"", kind:null, onlyNew:false, sort:"order" }); state.tags.clear();
+    Object.assign(state, { q:"", onlyNew:false, sort:"order" }); state.tags.clear();
     $("#fq").value = ""; $("#q").value = ""; $("#fSort").value = "popular"; $("#sort").value = "order"; $("#fBest").value = "";
     document.querySelectorAll(".bar.open").forEach(b => b.classList.remove("open"));
     document.querySelectorAll(".filtersBtn").forEach(b => b.setAttribute("aria-expanded", "false"));
