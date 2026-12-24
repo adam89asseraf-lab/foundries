@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "public/**", "seo/**", "foundries.yaml", "scripts/build-site.mjs", "scripts/build-seo.mjs"]
+    paths: ["site/**", "data/**", "public/**", "seo/**", "foundries.yaml", "scripts/build-site.mjs", "scripts/build-seo.mjs", "scripts/font-map.mjs", "scripts/rizz.mjs", "scripts/fallbacks.mjs"]
   workflow_dispatch:
   workflow_call:
 

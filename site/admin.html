@@ -144,7 +144,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
   <main id="app" hidden>
     <div class="views" role="group" aria-label="What to edit"><button type="button" id="vFonts" aria-pressed="true">Fonts</button><button type="button" id="vFoundries" aria-pressed="false">Foundries</button></div>
     <section id="foundriesView" hidden>
-      <p class="hlnote">Highlighted foundries come first on the site's Foundries and Libraries tabs (under Board order), in the order below (drag to reorder), with a Featured tag. Their fonts also get a lift in the Fonts tab's Most popular order.</p>
+      <p class="hlnote">Highlighted foundries come first on the site's Foundries tab (under Board order), in the order below (drag to reorder), with a Featured tag. Their fonts also get a lift in the Fonts tab's Most popular order.</p>
       <div id="hlNotice"></div>
       <div class="bar"><input class="inp" id="fq2" type="search" placeholder="Search foundries…" aria-label="Search foundries"></div>
       <div id="frows"></div>
@@ -231,7 +231,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
 
   /* ---------- data ---------- */
   let FONTS = [], OV = new Map(), MAKER = new Map(), shown = PAGE;
-  let SHOPS = [], NFONTS = new Map(), HLS = [], HLERR = null; // foundries view: every foundry/library, font counts, highlighted ids in order
+  let SHOPS = [], NFONTS = new Map(), HLS = [], HLERR = null; // foundries view: every foundry, font counts, highlighted ids in order
   const sel = new Set();
   const eff = f => { const o = OV.get(f.id) || {}; return { category: o.category || f.category || "", name: o.name || f.name, hidden: !!o.hidden }; };
 
@@ -244,7 +244,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
     const [snap, rows, hls] = await Promise.all([fetch("data/data.json", { cache: "no-cache" }).then(r => r.json()), api("/rest/v1/font_overrides?select=*"),
       api("/rest/v1/foundry_highlights?select=foundry_id,position").catch(e => { HLERR = e.message || "error"; return []; })]);
     for (const f of snap.foundries || []) MAKER.set(f.id, f.kind === "Typeface" ? (f.by || f.name) : f.name);
-    SHOPS = (snap.foundries || []).filter(f => f.kind !== "Typeface");
+    SHOPS = (snap.foundries || []).filter(f => f.kind === "Foundry");
     NFONTS = new Map(); for (const f of snap.fonts || []) if (f.shotId) NFONTS.set(f.foundryId, (NFONTS.get(f.foundryId) || 0) + 1);
     HLS = (hls || []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || String(a.foundry_id).localeCompare(String(b.foundry_id))).map(h => h.foundry_id);
     FONTS = (snap.fonts || []).filter(f => f.name).sort((a, b) => (MAKER.get(a.foundryId) || "").localeCompare(MAKER.get(b.foundryId) || "") || a.name.localeCompare(b.name));
@@ -370,7 +370,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
     const src = shopShot(s); if (src) { const img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; sp.append(img); } else sp.append(el("span", "fallback", s.name));
     const meta = el("div", "meta"); meta.append(el("div", "nm", s.name));
     const nf = NFONTS.get(s.id) || 0;
-    meta.append(el("div", "by", (s.kind === "Library" ? "Library" : "Foundry") + (nf ? ` · ${nf} font${nf === 1 ? "" : "s"}` : "") + " · " + s.id));
+    meta.append(el("div", "by", "Foundry" + (nf ? ` · ${nf} font${nf === 1 ? "" : "s"}` : "") + " · " + s.id));
     let grip = el("span");
     if (on) {
       grip = el("button", "grip"); grip.type = "button"; grip.innerHTML = GRIP;
