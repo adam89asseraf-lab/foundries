@@ -160,8 +160,9 @@ const NERVE=['Nobody gets fired','A little character','People will notice','You 
 let word=innerWidth>700,ax=word?2.2:1,wi=[],raws=[];   // word: draw "Quirky" (the map is stretched sideways to fit it) or only the Q
 let R=30,shown=[],kind='',hint='';   // kind: the one spread out over the whole map; hint: the one being pointed at
 let dial=-1,free=false,dirs=[];
-let fonts=[],qi,heads=[],view={x:0,y:0,s:10},sel=-1,hov=-1,W=0,H=0,raf=0,ink='#121214',bg='#ededea',acc='#00801a',line='#cfcfcb',lit='#00b318';
+let fonts=[],qi,heads=[],view={x:0,y:0,s:10},sel=-1,hov=-1,W=0,H=0,raf=0,ink='#121214',bg='#ededea',acc='#00801a',line='#cfcfcb';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dye=document.createElement('canvas');
 let sheet={};   // the names of the picture sheets (scripts/font-map.mjs)
 const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
 const recolor=(im,c)=>{const o=document.createElement('canvas');o.width=im.naturalWidth;o.height=im.naturalHeight;const x=o.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,o.width,o.height);return o};
@@ -184,16 +185,20 @@ function draw(){if(!raf)raf=requestAnimationFrame(paint)}
 function paint(){raf=0;if(!qi)return;const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
  const s=view.s,near=sel>=0?new Set(ways.filter(k=>k!=null)):null,cx=sx(0),cy=sy(0);
  const ring=(r,w,c)=>{g.beginPath();g.ellipse(cx,cy,r*s*ax,r*s,0,0,7);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
- const lits=dial>=0?shown.filter(f=>Math.abs(f.rizz-dial)<=BAND):[];if(lits.length){const u=lits.map(f=>Math.hypot(f.tx,f.ty)),a=Math.max(0,Math.min(...u)-lits[0].ts*.5),b=Math.max(...u)+lits.at(-1).ts*.5;g.globalAlpha=.16;g.fillStyle=lit;g.beginPath();g.ellipse(cx,cy,b*s*ax,b*s,0,0,7);g.ellipse(cx,cy,a*s*ax,a*s,0,0,7);g.fill('evenodd');g.globalAlpha=1}
  g.globalAlpha=.8;for(const p of[20,40,60,80,100])ring(ringR(p),1,line);g.globalAlpha=1;
  if(near){g.strokeStyle=acc;for(const k of near){g.lineWidth=k===ways[aim]?4:2;g.beginPath();g.moveTo(sx(fonts[sel].x),sy(fonts[sel].y));g.lineTo(sx(fonts[k].x),sy(fonts[k].y));g.stroke()}}
- fonts.forEach((f,k)=>{if(f.a<.02)return;const x=sx(f.x),y=sy(f.y),s=view.s*f.size,wide=s>=(word?110:95);if(x<-s*ax||y<-s||x>W+s*ax||y>H+s)return;const hot=k===sel||k===hov||near?.has(k);
+ // the letters are black pictures, so the ones at the slider's level are drawn on a sheet of their own, which is then dyed green
+ const chosen=f=>dial>=0&&on(f),all=g;let some=false;
+ const letters=(g,f,k)=>{if(f.a<.02)return;const x=sx(f.x),y=sy(f.y),s=view.s*f.size,wide=s>=(word?110:95);if(x<-s*ax||y<-s||x>W+s*ax||y>H+s)return;const hot=k===sel||k===hov||near?.has(k);
   g.globalAlpha=(on(f)||hot?1:.13)*f.a;
   if(hot){g.fillStyle=acc;const r=wide?s*ax*.47:Math.max(s*.5*ax,12),h=wide?s*(word?.46:.3):Math.max(s*.5,12);if(k===sel||k===hov){g.globalAlpha=.18;g.fillRect(x-r,y-h,2*r,2*h);g.globalAlpha=1}}
   if(wide){const c=head(k),m=k%PER,w=s*.88*ax,h=w*HH/HW;if(c)g.drawImage(c,(m%8)*HW,(m/8|0)*HH,HW,HH,x-w/2,y-h/2-6,w,h);
    if(s>=120){g.fillStyle=ink;g.globalAlpha*=.7;g.font='500 12px Switzer,"Inter Tight",sans-serif';g.textAlign='center';let t=f.name;while(t.length>4&&g.measureText(t).width>w)t=t.slice(0,-2);g.fillText(t===f.name?t:t+'…',x,y+h/2+10)}}
   else if(word&&wi.length){const w=Math.max(9,s*ax*.93),h=w*.4,m=k%750,im=wi[k/750|0];if(im)g.drawImage(im,(m%10)*160,(m/10|0)*64,160,64,x-w/2,y-h/2,w,h)}
-  else{const z=Math.max(5,s*.84);g.drawImage(qi,(k%COLS)*64,(k/COLS|0)*64,64,64,x-z/2,y-z/2,z,z)}});
+  else{const z=Math.max(5,s*.84);g.drawImage(qi,(k%COLS)*64,(k/COLS|0)*64,64,64,x-z/2,y-z/2,z,z)}};
+ fonts.forEach((f,k)=>{if(chosen(f))some=true;else letters(all,f,k)});
+ if(some){if(dye.width!==cv.width||dye.height!==cv.height){dye.width=cv.width;dye.height=cv.height}const t=dye.getContext('2d');t.setTransform(d,0,0,d,0,0);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(0,0,W,H);
+  fonts.forEach((f,k)=>{if(chosen(f))letters(t,f,k)});t.globalAlpha=1;t.globalCompositeOperation='source-in';t.fillStyle=acc;t.fillRect(0,0,W,H);g.globalAlpha=1;g.drawImage(dye,0,0,W,H)}
  g.globalAlpha=1;
  const far=s<fit().s*2.2;$('dirs').hidden=!far;
  if(far)[...$('dirs').children].forEach((b,i)=>{const a=dirs[i][1],w=b.offsetWidth,h=b.offsetHeight,x=Math.max(2,Math.min(W-w-2,sx(Math.cos(a)*(R+.4))-w/2)),y=Math.max(2,Math.min(H-h-2,sy(Math.sin(a)*(R+.4))-h/2));b.style.transform=`translate(${x}px,${y}px)`});
@@ -232,7 +237,7 @@ const samples=()=>{const out=[],near=(r,ok)=>{let b=-1,bd=dial>=0?BAND+1:99;font
 const setDial=v=>{const was=dial;dial=v;if((was<0)!==(v<0)&&sel<0)go(fit());$('dial').value=Math.max(0,v);$('dial').style.setProperty('--p',Math.max(0,v)+'%');$('word').textContent=v<0?(kind||'Everything')+', safe to wild':nerve(v);$('num').textContent=v<0?'':v;samples();count();draw()};
 $('dial').oninput=e=>{if(sel>=0)pick(-1);if(view.s>fit().s*1.6)go(fit());setDial(+e.target.value)};
 const count=()=>{const n=fonts.filter(f=>f.ta&&on(f)).length;$('status').textContent=dial<0&&!free&&!kind?'':`${n.toLocaleString('en')} fonts`};
-let raw;function theme(){const c=getComputedStyle(document.body);ink=c.color;bg=c.backgroundColor;const t=document.createElement('i');t.style.color='var(--accent)';document.body.append(t);acc=getComputedStyle(t).color;t.style.color='var(--line)';line=getComputedStyle(t).color;t.style.color='var(--lit)';lit=getComputedStyle(t).color;t.remove();if(raw)qi=recolor(raw,ink);wi=raws.map(r=>recolor(r,ink));heads.forEach(h=>{if(h)h.c=recolor(h.im,ink)});samples();draw()}
+let raw;function theme(){const c=getComputedStyle(document.body);ink=c.color;bg=c.backgroundColor;const t=document.createElement('i');t.style.color='var(--accent)';document.body.append(t);acc=getComputedStyle(t).color;t.style.color='var(--line)';line=getComputedStyle(t).color;t.remove();if(raw)qi=recolor(raw,ink);wi=raws.map(r=>recolor(r,ink));heads.forEach(h=>{if(h)h.c=recolor(h.im,ink)});samples();draw()}
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 let first=true;const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(first){view=fit();first=false}draw()});ro.observe(cv);
 document.fonts?.ready.then(draw);
