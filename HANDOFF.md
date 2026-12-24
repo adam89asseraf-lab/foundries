@@ -64,6 +64,10 @@ Written 2026-11-24 when the owner moved Claude accounts; updated 2026-11-25, 202
   - The tray at the bottom opens a full-screen side-by-side view with category, styles, variable, price and votes.
   - **Your own sentence:** free fonts draw it live. For paid fonts, confirming the sentence queues it in Supabase (`supabase/previews.sql`). That starts `.github/workflows/previews.yml`, where `crawler/previews.mjs` draws it on the foundry's own page in the webfont the uniform specimen found, and uploads a 1600×640 picture. The same sentence and font are drawn only once.
   - Clicking a specimen opens the full-screen viewer; ← → step through the compared fonts.
+  - Side by side is always two columns (one on phones).
+  - **Overlay** and **Knockout** are two more modes in the header, in `site/compare.js` (fetched the first time one is opened; `index.html` keeps the shortlist).
+  - **Overlay** lays one font over another in blue and orange, with a slider that fades either one. It cuts the 17 letters of the headline out of each specimen picture and centres each on its twin at the same x-height. About three quarters of the Latin specimens split cleanly; the rest (joined scripts, tight displays) show with natural spacing. Changing the specimen headline (`SAMPLE` in `crawler/uniform.mjs`) means changing `HEAD` there too.
+  - **Knockout** (three fonts or more): two at a time, the font you keep stays in its place. Nothing is sent to the rankings.
 - **Full-screen viewer:** it has a heart, and L likes or unlikes the font or foundry on screen.
 - **Font cards:** an "Examine font" bar slides up on hover. It's always shown on touch screens.
 - **Title animation:** a pause/play button sits above the title. It remembers the choice, and the animation starts paused under reduced motion.
