@@ -7,13 +7,14 @@ import { ROOT, loadData, loadYamlDoc, yamlEntries, merge, forSave, dump } from "
 import { specimenLooks } from "./specimen-looks.mjs";
 import { readScripts, allFallbacks } from "./fallbacks.mjs";
 import { rizzScores, widthScores } from "./rizz.mjs";
+import { fontMap } from "./font-map.mjs";
 import { dedupeFonts } from "./dedupe-fonts.mjs";
 import { matchAdobe, loadAdobe } from "./adobe-match.mjs";
 import { siteFixes } from "./site-fixes.mjs";
 const out = path.join(ROOT, "_site");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "data"), { recursive: true });
-// every page and its shared files: index (the index), play (games), admin (owner-only font fixes),
+// every page and its shared files: index (the index), play (games), admin (owner-only font fixes), explore (the font map),
 // rating.js (votes and Elo), games.js/.css (Last Font Standing, Blind Taste Test, Pair or Dare)
 for (const f of fs.readdirSync(path.join(ROOT, "site"))) if (/\.(html|js|css)$/.test(f)) fs.copyFileSync(path.join(ROOT, "site", f), path.join(out, f));
 // browsers and GitHub Pages keep .js/.css for a while, so a page could run yesterday's game code after a deploy:
@@ -51,7 +52,9 @@ const saved = forSave(data);
 // font fixes and highlighted foundries from admin.html, so the pages needn't wait for Supabase (scripts/site-fixes.mjs;
 // dump() in crawler/lib/store.mjs writes only the fields it knows, so a new top-level field has to be added there too)
 const admin = await siteFixes();
+// the font map on the Explore tab. Without enough fonts for one, the page says so
+const mapped = await fontMap({ groups: scripts.main, rizz, foundries: data.foundries, fixes: admin.fixes, out });
 fs.writeFileSync(path.join(out, "data/data.json"), dump({ ...saved, ...admin, fonts: saved.fonts.map(lean), foundries: saved.foundries.map(lean) }));
 fs.cpSync(path.join(ROOT, "public/shots"), path.join(out, "shots"), { recursive: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);
+console.log(`built _site/ (${data.foundries.length} foundries, ${data.fonts.length} fonts, ${deduped.dropped.length} platform copies hidden, ${adobe.size} on Adobe Fonts, ${mapped} on the font map, ${admin.fixes ? admin.fixes.length : "no"} font fixes, ${admin.highlights ? admin.highlights.length : "no"} highlights)`);

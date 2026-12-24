@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager: loads only after the visitor accepts analytics cookies (banner: consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.fdxConsent=(function(){try{var c=JSON.parse(localStorage.getItem('fdx-consent')||'null');if(c&&(c.v==='granted'||c.v==='denied')&&Date.now()-c.t<365*864e5)return c.v}catch(e){}return null})();
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:window.fdxConsent==='granted'?'granted':'denied'});
+window.fdxLoadGTM=function(){if(window.fdxGTM)return;window.fdxGTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PPDS54HQ');};
+if(window.fdxConsent==='granted')fdxLoadGTM();</script>
+<script src="consent.js" defer></script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font map: from safe to wild typefaces | Foundrizz</title>
+<meta name="description" content="A zoomable map of thousands of typefaces: the most ordinary ones in the centre, the wildest at the edge. Pick a kind such as Sans or Script, slide from safe to wild, or follow the arrows from any font to a safer or bolder one.">
+<link rel="canonical" href="https://foundrizz.com/explore.html">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48-dark.png?v=2" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foundrizz">
+<meta property="og:url" content="https://foundrizz.com/explore.html">
+<meta property="og:title" content="How much rizz can you handle? The Foundrizz font map">
+<meta property="og:description" content="A zoomable map of thousands of typefaces: the most ordinary ones in the centre, the wildest at the edge. Pick a kind such as Sans or Script, slide from safe to wild, or follow the arrows from any font to a safer or bolder one.">
+<meta property="og:image" content="https://foundrizz.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://foundrizz.com/explore.html","url":"https://foundrizz.com/explore.html","name":"Font map","description":"A zoomable map of thousands of typefaces: the most ordinary ones in the centre, the wildest at the edge. Pick a kind such as Sans or Script, slide from safe to wild, or follow the arrows from any font to a safer or bolder one.","isPartOf":{"@type":"WebSite","@id":"https://foundrizz.com/#website","name":"Foundrizz","url":"https://foundrizz.com/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* the site's colours, with its green (see index.html) dark enough to read as text on the light page; --lit is the bright one */
+:root{--paper:#ededea;--tile:#f7f7f5;--ink:#121214;--muted:#5f5f66;--line:#cfcfcb;--accent:#00801a;--lit:#00b318;color-scheme:light;
+  --side:clamp(16px,3vw,40px);--side:clamp(16px,round(3vw,8px),40px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0e0e11;--tile:#16161a;--ink:#ececee;--muted:#9a9aa4;--line:#2a2a31;--accent:#2fd94a;--lit:#2fd94a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e0e11;--tile:#16161a;--ink:#ececee;--muted:#9a9aa4;--line:#2a2a31;--accent:#2fd94a;--lit:#2fd94a;color-scheme:dark}
+/* ===== Masthead: the same as on Play (play.html) and the home page ===== */
+:root{--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--ui:"Switzer","Inter Tight","Instrument Sans",Arial,sans-serif;--plex:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:none;margin:0;padding:0 clamp(16px,3vw,40px);padding:0 clamp(16px,round(3vw,8px),40px)}
+.mastwrap{border-bottom:1px solid var(--ink)}
+header.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:32px 0 24px}
+.mleft{display:flex;flex-direction:column;gap:0;min-width:0}
+.mast .mbrow{font:400 11px/16px var(--plex);letter-spacing:.01em;text-transform:uppercase;color:var(--muted);margin:0}
+.mtitle{font:800 clamp(56px,11vw,152px)/.85 var(--display);font-variation-settings:"wdth" 100,"opsz" 96;letter-spacing:-.035em;white-space:nowrap}
+.mtitle .title{display:block;height:.85em;line-height:.85;font-synthesis:none}
+.homelink{display:inline-block;color:inherit;text-decoration:none}
+.homelink:focus-visible{outline-offset:4px}
+.mright{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
+.tabs-main{display:flex;align-items:center}
+.tabs-main .seg2{display:inline-flex}
+.tabs-main .seg2 a{height:40px;display:inline-flex;align-items:baseline;box-sizing:border-box;padding:0 16px;border:1px solid var(--line);font:600 15px/38px var(--ui);color:var(--muted);text-decoration:none;white-space:nowrap}
+.tabs-main .seg2 a + a{margin-left:-1px}
+.tabs-main .seg2 a:not([aria-current]):hover{color:var(--ink)}
+.tabs-main .seg2 a[aria-current="page"]{position:relative;z-index:1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media (max-width:700px){
+  header.mast{padding:24px 0;gap:16px;grid-template-columns:1fr;justify-items:center;text-align:center}
+  .mleft{align-items:center;gap:4px}
+  .mtitle{font-size:72px}
+  .mright{align-items:center;gap:16px;width:100%}
+}
+/* five tabs on a phone */
+@media (max-width:700px){.tabs-main .seg2 a{padding:0 12px}}
+@media (max-width:420px){.tabs-main .seg2 a{padding:0 8px;font-size:14px}}
+@media (max-width:340px){.tabs-main .seg2 a{padding:0 4px}}
+/* ===== The map. Sizes: only 2, 4, 12 and multiples of 8. Borders are drawn inside, so they take no space ===== */
+*{box-sizing:border-box}.screen *{min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/24px var(--ui);-webkit-font-smoothing:antialiased}
+/* the page is one screen tall: the map takes the wheel and one-finger drags, so nobody should need to scroll past it.
+   A window too short for that (a phone on its side) keeps room for the font card and scrolls by the header and the slider. */
+.screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.mapbar{display:flex;align-items:center;gap:16px 24px;padding:16px 0}.mapbarwrap{box-shadow:inset 0 -1px var(--line)}
+h1{font:700 24px/32px var(--ui);margin:0;letter-spacing:-.02em;white-space:nowrap}
+/* inside the page only: the cookie banner brings its own buttons */
+:where(.screen) input{height:40px;flex:1 1 184px;max-width:320px;border:0;border-radius:0;box-shadow:inset 0 -1px var(--ink);background:none;color:inherit;font:inherit;padding:0 4px}
+:where(.screen) button{height:40px;flex:none;border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--tile);color:var(--ink);font:600 15px/24px var(--ui);padding:0 16px;cursor:pointer}
+.acts{display:flex;gap:8px;flex:none}
+:where(.screen) button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{flex:1 0 264px;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+#zoom{position:absolute;right:var(--side);top:16px;display:flex;flex-direction:column}
+#zoom button{width:40px;padding:0}#zoom button+button{box-shadow:inset 1px 0 var(--line),inset -1px -1px var(--line)}#zoom #all{font:400 12px/16px var(--plex)}
+#status{position:absolute;left:var(--side);top:16px;margin:0;color:var(--muted);font:400 12px/16px var(--plex);pointer-events:none}
+#dirs button{position:absolute;left:0;top:0;height:32px;padding:0 8px;box-shadow:none;background:var(--ink);color:var(--paper);font:700 16px/24px var(--ui)}#dirs button::after{content:'';position:absolute;inset:-8px}#dirs button:hover,#dirs button[aria-pressed=true]{background:var(--accent);color:var(--paper)}#dirs.on button[aria-pressed=false]:not(:hover){background:var(--tile);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#samples{position:absolute;left:var(--side);top:40px;display:grid;gap:8px;width:240px}#samples button{height:88px;padding:8px;text-align:left}#samples canvas{position:static;width:100%;height:48px;object-fit:contain;object-position:left;cursor:pointer;display:block}#samples span{display:block;margin-top:8px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card{position:absolute;left:var(--side);bottom:16px;width:min(384px,calc(100% - 32px));background:var(--tile);box-shadow:inset 0 0 0 1px var(--ink)}
+#about{height:80px;padding:12px 16px;display:flex;align-items:flex-end;gap:8px}#about div{flex:1}
+#about h2,#about p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#about h2{font:700 20px/24px var(--display)}#about p{margin-top:4px;font-size:15px;line-height:24px;color:var(--muted)}
+#open{flex:none;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;line-height:16px;letter-spacing:.01em;color:var(--accent);text-decoration:none}#open:hover{text-decoration:underline;text-underline-offset:4px}#open svg{width:16px;height:16px;transition:transform .16s}#open:hover svg{transform:translate(2px,-2px)}
+#card canvas{position:static;width:100%;height:72px;padding:0 16px;object-fit:contain;object-position:left;cursor:default;display:block;box-shadow:inset 0 0 0 1px var(--ink)}
+#jump{display:grid;grid-template-columns:1fr 1fr;}
+#jump button{height:64px;box-shadow:none;background:none;padding:0 16px;display:flex;align-items:center;gap:12px;text-align:right;transition:background .16s,color .16s}
+#jump button+button{box-shadow:inset 1px 0 var(--ink);flex-direction:row-reverse;text-align:left}
+#jump div{flex:1;min-width:0}#jump i{display:block;margin-bottom:4px;font:400 12px/16px var(--plex);color:var(--muted);transition:color .16s}#jump span{display:block;font-size:15px;font-weight:600;line-height:16px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jump svg{flex:none;width:24px;height:16px;overflow:visible}#jump path{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+#prev .sh{transform-origin:23px 8px}#next .sh{transform-origin:1px 8px}
+@media(hover:hover){#jump button:not(:disabled):hover{background:var(--ink);color:var(--paper)}#jump button:not(:disabled):hover i{color:inherit}#prev:not(:disabled):hover .hd{transform:translateX(-8px)}#next:not(:disabled):hover .hd{transform:translateX(8px)}#jump button:not(:disabled):hover .sh{transform:scaleX(1.4)}}
+#jump button:not(:disabled):active,#jump button.kick{background:var(--lit)!important;color:#0e0e11!important;transition-duration:0s}#jump :is(button:not(:disabled):active,.kick) i{color:inherit}
+#jump button:disabled{cursor:default;color:var(--muted)}#jump button:disabled svg{opacity:.35}
+@media(prefers-reduced-motion:reduce){#jump path{transform:none!important}}
+#close{position:absolute;right:0;top:0;box-shadow:none;background:none;width:48px;height:40px;padding:0}#about h2{padding-right:32px}
+.dialwrap{box-shadow:inset 0 1px var(--line)}
+.dialbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 32px;align-items:center;padding:12px 0}
+.dialbar label{display:flex;justify-content:space-between;gap:12px;font:700 24px/32px var(--ui);letter-spacing:-.01em}#num{font:500 24px/32px var(--plex);color:var(--accent)}
+.dialbar div{display:flex;align-items:center;gap:16px;font:400 12px/16px var(--plex);text-transform:uppercase;color:var(--muted)}
+.dialbar div span{flex:none;width:32px}.dialbar div span:last-child{text-align:right}
+#dial{-webkit-appearance:none;appearance:none;flex:1;max-width:none;height:48px;margin:0;box-shadow:none;padding:0;cursor:pointer;--p:0%}
+#dial::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--lit) var(--p),var(--line) var(--p))}
+#dial::-moz-range-track{height:4px;background:var(--line)}#dial::-moz-range-progress{height:4px;background:var(--lit)}
+/* the diamond is 32px from tip to tip */
+#dial::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;background:var(--ink);border:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#dial::-moz-range-thumb{width:32px;height:32px;background:var(--ink);border:0;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+/* a low window: the samples would run under the font card's edge, so show two */
+@media(max-height:820px){#samples button:nth-child(n+4){display:none}}
+@media(max-width:700px){.mapbar{flex-wrap:wrap;gap:8px;padding:12px 0}h1{flex:1 0 100%;font-size:22px}#find{max-width:none;flex:1 1 80px}
+.mapbar button{padding:0 12px}
+#dirs button{height:24px;font-size:12px;line-height:16px}#dirs button::after{inset:-12px}
+#card{bottom:16px;width:calc(100% - 2*var(--side))}
+.dialbar{grid-template-columns:minmax(0,1fr);padding:8px 0}.dialbar label,#num{font-size:16px;line-height:24px}#dial{height:40px}
+#samples{right:var(--side);top:auto;bottom:16px;gap:8px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr))}#samples button:nth-child(n+3){display:none}}
+@media(max-width:340px){h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="screen">
+<!-- the same masthead as Play and the home page, so moving between tabs doesn't change the frame -->
+<div class="wrap mastwrap">
+  <header class="mast">
+    <div class="mleft"><div class="eyebrow mbrow">Font map</div><div class="mtitle"><a class="homelink" href="./" aria-label="Foundrizz home"><span class="title">Found rizz</span></a></div></div>
+    <div class="mright">
+      <nav class="tabs-main" aria-label="Sections"><span class="seg2"><a href="./#fonts">Fonts</a><a href="./#foundries">Foundries</a><a href="./#libraries">Libraries</a><a href="explore.html" aria-current="page">Explore</a><a href="play.html">Play</a></span></nav>
+    </div>
+  </header>
+</div>
+<div class="wrap mapbarwrap"><div class="mapbar"><h1>How much rizz can you handle?</h1><input id="find" type="search" placeholder="Find a font" aria-label="Find a font" list="names"><datalist id="names"></datalist><div class="acts"><button id="mode">Show just the Q</button><button id="free" aria-pressed="false">Free only</button></div></div></div>
+<main><canvas id="map" tabindex="0" aria-label="Map of fonts, ordinary in the centre and wild at the edge. Arrow keys move, plus and minus zoom."></canvas>
+<div id="dirs" role="group" aria-label="Kinds of font"></div>
+<p id="status">Loading the fonts…</p><div id="samples"></div>
+<div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="all" aria-label="Show everything">All</button></div>
+<section id="card" hidden aria-live="polite"><button id="close" aria-label="Close">✕</button><div id="about"><div><h2 id="name"></h2><p id="meta"></p></div><a id="open" target="_blank" rel="noopener">View font<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14L13 4M4 4h9v9"/></svg></a></div><canvas id="big" width="696" height="150"></canvas><div id="jump"><button id="prev"><svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="sh" d="M23 8H3"/><path class="hd" d="M9 2L3 8l6 6"/></svg><div><i></i><span></span></div></button><button id="next"><svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="sh" d="M1 8h20"/><path class="hd" d="M15 2l6 6-6 6"/></svg><div><i></i><span></span></div></button></div></section>
+</main>
+<div class="wrap dialwrap"><div class="dialbar"><label for="dial"><b id="word">Everything, safe to wild</b><span id="num"></span></label><div><span>Safe</span><input id="dial" type="range" min="0" max="100" value="0" aria-describedby="word"><span>Wild</span></div></div></div>
+</div>
+<script>{
+// The font map. The fonts, their places and the picture sheets come from scripts/font-map.mjs at every build.
+const $=i=>document.getElementById(i),cv=$('map'),g=cv.getContext('2d'),HW=300,HH=64,PER=304,COLS=48;   // the sheets' cells: SHEETS in scripts/font-map.mjs
+// one line of nerve per fifth of the scale
+const NERVE=['Nobody gets fired','A little character','People will notice','You need a brave client','Full rizz'],BAND=5;
+let word=innerWidth>700,ax=word?2.2:1,wi=[],raws=[];   // word: draw "Quirky" (the map is stretched sideways to fit it) or only the Q
+let R=30,shown=[],kind='',hint='';   // kind: the one spread out over the whole map; hint: the one being pointed at
+let dial=-1,free=false,dirs=[];
+let fonts=[],qi,heads=[],view={x:0,y:0,s:10},sel=-1,hov=-1,W=0,H=0,raf=0,ink='#121214',bg='#ededea',acc='#00801a',line='#cfcfcb',lit='#00b318';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sheet={};   // the names of the picture sheets (scripts/font-map.mjs)
+const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+const recolor=(im,c)=>{const o=document.createElement('canvas');o.width=im.naturalWidth;o.height=im.naturalHeight;const x=o.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,o.width,o.height);return o};
+const head=k=>{const n=k/PER|0;if(heads[n]===undefined){heads[n]=null;load('map/'+sheet.heads[n]).then(im=>{heads[n]={im};heads[n].c=recolor(im,ink);draw()}).catch(()=>{})}return heads[n]?.c};
+const nerve=r=>NERVE[Math.min(4,r/20|0)],on=f=>!f.gone&&(!free||f.free)&&(!hint||kind||f.kind===hint)&&(dial<0||Math.abs(f.rizz-dial)<=BAND),ringR=p=>{if(p<=0)return 0;if(p>=100)return R;const f=shown.find(q=>q.rizz>=p);return f?Math.hypot(f.tx,f.ty):R};
+// one kind on its own: the same rings, safe in the middle, scaled so it fills the map
+function spread(list){const n=list.length,by=[...list].sort((a,b)=>a.rizz-b.rizz),out=[];let k=0,r=.45;
+ while(k<n){let gap=.6+1.9*(k/n)**1.6;r+=gap/2;let m=Math.min(n-k,Math.max(1,Math.floor(2*Math.PI*r/gap)));if(n-k-m<m*.4){m=n-k;gap=Math.min(2*Math.PI*r/m,2.5)}
+  by.slice(k,k+m).sort((a,b)=>a.turn-b.turn).forEach((f,i)=>{const t=2*Math.PI*i/m-Math.PI/2+k;out.push([f,r*Math.cos(t),r*Math.sin(t),gap])});k+=m;r+=gap/2}
+ const z=(R-1.2)/r;for(const[f,x,y,g]of out){f.tx=x*z;f.ty=y*z;f.ts=g*z}}
+let move=0;function setKind(t){kind=t;hint='';hov=-1;
+ for(const f of fonts){f.tx=f.bx;f.ty=f.by;f.ts=f.bs;f.ta=!f.gone&&(!t||f.kind===t)?1:0}
+ const list=t?fonts.filter(f=>f.kind===t&&!f.gone):fonts.filter(f=>!f.gone);if(t)spread(list);shown=[...list].sort((a,b)=>a.rizz-b.rizz);
+ $('dirs').classList.toggle('on',!!t);for(const b of $('dirs').children)b.setAttribute('aria-pressed',b.textContent===t);
+ for(const f of fonts)f.from=[f.x,f.y,f.size,f.a];cancelAnimationFrame(move);const t0=performance.now();
+ const run=now=>{const p=still?1:Math.min(1,(now-t0)/800);for(const f of fonts){const q=Math.max(0,Math.min(1,p*1.35-f.rizz*.0035)),e=1-(1-q)**4,[x,y,z,a]=f.from;f.x=x+(f.tx-x)*e;f.y=y+(f.ty-y)*e;f.size=z+(f.ts-z)*e;f.a=a+(f.ta-a)*Math.min(1,p*2.5)}draw();if(p<1)move=requestAnimationFrame(run)};run(performance.now());setDial(dial)}
+const sx=x=>(x-view.x)*view.s*ax+W/2,sy=y=>(y-view.y)*view.s+H/2;
+const fit=()=>{const side=W>900&&(dial>=0||kind)?296:0,s=Math.min((W-side)/((2*R+2)*ax),H/(2*R+5));return{x:-side/2/s/ax,y:0,s}};
+function draw(){if(!raf)raf=requestAnimationFrame(paint)}
+function paint(){raf=0;if(!qi)return;const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const s=view.s,near=sel>=0?new Set(ways.filter(k=>k!=null)):null,cx=sx(0),cy=sy(0);
+ const ring=(r,w,c)=>{g.beginPath();g.ellipse(cx,cy,r*s*ax,r*s,0,0,7);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const lits=dial>=0?shown.filter(f=>Math.abs(f.rizz-dial)<=BAND):[];if(lits.length){const u=lits.map(f=>Math.hypot(f.tx,f.ty)),a=Math.max(0,Math.min(...u)-lits[0].ts*.5),b=Math.max(...u)+lits.at(-1).ts*.5;g.globalAlpha=.16;g.fillStyle=lit;g.beginPath();g.ellipse(cx,cy,b*s*ax,b*s,0,0,7);g.ellipse(cx,cy,a*s*ax,a*s,0,0,7);g.fill('evenodd');g.globalAlpha=1}
+ g.globalAlpha=.8;for(const p of[20,40,60,80,100])ring(ringR(p),1,line);g.globalAlpha=1;
+ if(near){g.strokeStyle=acc;for(const k of near){g.lineWidth=k===ways[aim]?4:2;g.beginPath();g.moveTo(sx(fonts[sel].x),sy(fonts[sel].y));g.lineTo(sx(fonts[k].x),sy(fonts[k].y));g.stroke()}}
+ fonts.forEach((f,k)=>{if(f.a<.02)return;const x=sx(f.x),y=sy(f.y),s=view.s*f.size,wide=s>=(word?110:95);if(x<-s*ax||y<-s||x>W+s*ax||y>H+s)return;const hot=k===sel||k===hov||near?.has(k);
+  g.globalAlpha=(on(f)||hot?1:.13)*f.a;
+  if(hot){g.fillStyle=acc;const r=wide?s*ax*.47:Math.max(s*.5*ax,12),h=wide?s*(word?.46:.3):Math.max(s*.5,12);if(k===sel||k===hov){g.globalAlpha=.18;g.fillRect(x-r,y-h,2*r,2*h);g.globalAlpha=1}}
+  if(wide){const c=head(k),m=k%PER,w=s*.88*ax,h=w*HH/HW;if(c)g.drawImage(c,(m%8)*HW,(m/8|0)*HH,HW,HH,x-w/2,y-h/2-6,w,h);
+   if(s>=120){g.fillStyle=ink;g.globalAlpha*=.7;g.font='500 12px Switzer,"Inter Tight",sans-serif';g.textAlign='center';let t=f.name;while(t.length>4&&g.measureText(t).width>w)t=t.slice(0,-2);g.fillText(t===f.name?t:t+'…',x,y+h/2+10)}}
+  else if(word&&wi.length){const w=Math.max(9,s*ax*.93),h=w*.4,m=k%750,im=wi[k/750|0];if(im)g.drawImage(im,(m%10)*160,(m/10|0)*64,160,64,x-w/2,y-h/2,w,h)}
+  else{const z=Math.max(5,s*.84);g.drawImage(qi,(k%COLS)*64,(k/COLS|0)*64,64,64,x-z/2,y-z/2,z,z)}});
+ g.globalAlpha=1;
+ const far=s<fit().s*2.2;$('dirs').hidden=!far;
+ if(far)[...$('dirs').children].forEach((b,i)=>{const a=dirs[i][1],w=b.offsetWidth,h=b.offsetHeight,x=Math.max(2,Math.min(W-w-2,sx(Math.cos(a)*(R+.4))-w/2)),y=Math.max(2,Math.min(H-h-2,sy(Math.sin(a)*(R+.4))-h/2));b.style.transform=`translate(${x}px,${y}px)`});
+}
+let anim=0;function go(t){cancelAnimationFrame(anim);if(still){view=t;draw();return}const a={...view},t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/450),e=1-(1-p)**3,s=a.s*(t.s/a.s)**e;view={x:a.x+(t.x-a.x)*e,y:a.y+(t.y-a.y)*e,s};draw();if(p<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+function zoomAt(k,px=W/2,py=H/2){const s=Math.max(fit().s*.8,Math.min(500,view.s*k)),wx=view.x+(px-W/2)/view.s/ax,wy=view.y+(py-H/2)/view.s;view={x:wx-(px-W/2)/s/ax,y:wy-(py-H/2)/s,s};draw()}
+const hit=(px,py)=>{let b=-1,bd=1;const x=view.x+(px-W/2)/view.s/ax,y=view.y+(py-H/2)/view.s;fonts.forEach((f,k)=>{if(!f.ta)return;const d=((f.x-x)**2+(f.y-y)**2)/Math.max((f.size*.6)**2,(10/view.s)**2);if(d<bd){bd=d;b=k}});return b};
+// where each arrow (and its line) leads: 0 safer, 1 bolder. With one kind spread out, stay inside that kind
+let ways=[],trail=[],aim=-1;
+const link=(k,d)=>{const f=fonts[k];if(!kind){const t=d?f.bolder:f.safer;return fonts[t]?.gone?null:t}let b=null,bd=1e9;fonts.forEach((q,n)=>{const up=(q.rizz-f.rizz)*(d?1:-1);if(q.kind!==kind||q.gone||up<5)return;const a=Math.abs(q.turn-f.turn),t=Math.min(a,2*Math.PI-a)+Math.max(0,up-14)*.2;if(t<bd){bd=t;b=n}});return b};
+const step=d=>{if(sel<0||ways[d]==null)return;const from=sel,to=ways[d],b=trail.at(-1);if(b&&b.d!==d)trail.pop();else trail.push({k:from,d});const b2=$(d?'next':'prev');clearTimeout(b2.t);b2.classList.add('kick');b2.t=setTimeout(()=>b2.classList.remove('kick'),160);pick(to,1,1);$('find').value=''};
+function pick(k,fly,keep){sel=k;if(!keep)trail=[];$('card').hidden=k<0;if(k>=0&&kind&&fonts[k].kind!==kind)setKind('');samples();if(k<0)return draw();const f=fonts[k];$('name').textContent=f.name;$('name').title=f.name;$('meta').textContent=[f.foundry,f.kind,f.free?'Free':f.usd?`$${f.usd} a weight`:''].filter(Boolean).join(' · ');$('open').href='./#fonts?font='+encodeURIComponent(f.id);
+ ways=[link(k,0),link(k,1)];const back=trail.at(-1);if(back)ways[1-back.d]=back.k;   // the opposite arrow retraces your steps
+ ['prev','next'].forEach((id,d)=>{const b=$(id),t=fonts[ways[d]];b.disabled=!t;b.querySelector('i').textContent=d?'Bolder':'Safer';b.querySelector('span').textContent=t?t.name:d?'Wildest here':'Safest here'});
+ const c=$('big').getContext('2d');c.clearRect(0,0,696,150);const put=()=>{const h=head(k),m=k%PER;if(sel!==k)return;if(!h)return setTimeout(put,80);c.clearRect(0,0,696,150);c.drawImage(h,(m%8)*HW,(m/8|0)*HH,HW,HH,0,0,696,148)};put();
+ if(fly){const s=Math.max(view.s,(word?52:64)/f.ts),up=W<700?.18*H/s:0;go({x:f.tx,y:f.ty+up,s})}else draw()}
+['prev','next'].forEach((id,d)=>{const b=$(id);b.onclick=()=>step(d);b.onpointerenter=e=>{if(e.pointerType==='mouse'){aim=d;draw()}};b.onpointerleave=()=>{aim=-1;draw()}});
+addEventListener('keydown',e=>{const d=['ArrowLeft','ArrowRight'].indexOf(e.key);if(sel<0||d<0||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();e.stopPropagation();step(d)},true);
+const P=new Map();let moved=0,pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);moved=P.size>1?99:0;pinch=0;cancelAnimationFrame(anim);cv.classList.add('drag')};
+cv.onpointermove=e=>{const p=P.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){const k=hit(e.offsetX,e.offsetY);if(k!==hov){hov=k;cv.title=k<0?'':fonts[k].name;draw()}}return}
+ const dx=e.offsetX-p[0],dy=e.offsetY-p[1];P.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/view.s/ax/P.size;view.y-=dy/view.s/P.size;
+ if(P.size===2){const[a,b]=[...P.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomAt(l/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=l}draw()};
+cv.onpointerup=cv.onpointercancel=e=>{const had=P.delete(e.pointerId);pinch=0;if(!P.size)cv.classList.remove('drag');if(had&&!P.size&&moved<6&&e.type==='pointerup')pick(hit(e.offsetX,e.offsetY))};
+cv.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.offsetX,e.offsetY)},{passive:false});
+cv.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();view.x+=m[0]*80/view.s/ax;view.y+=m[1]*80/view.s;draw()}else if(e.key==='+'||e.key==='=')zoomAt(1.4);else if(e.key==='-')zoomAt(1/1.4);else if(e.key==='Escape')pick(-1)};
+$('in').onclick=()=>go({...view,s:Math.min(500,view.s*1.8)});$('out').onclick=()=>go({...view,s:Math.max(fit().s,view.s/1.8)});$('all').onclick=()=>{pick(-1);dial=-1;setKind('');go(fit())};$('close').onclick=()=>pick(-1);
+$('find').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2)return;let k=fonts.findIndex(f=>!f.gone&&f.name.toLowerCase()===q);if(k<0&&q.length>3)k=fonts.findIndex(f=>!f.gone&&f.name.toLowerCase().startsWith(q));if(k>=0)pick(k,1)};
+const setMode=w=>{word=w;ax=w?2.2:1;$('mode').textContent=w?'Show just the Q':'Show Quirky';go(sel>=0?{...view,x:fonts[sel].tx}:fit())};$('mode').onclick=()=>setMode(!word);if(!word)$('mode').textContent='Show Quirky';
+$('free').onclick=e=>{free=!free;e.currentTarget.setAttribute('aria-pressed',free);samples();count();draw()};
+const headTo=(c,k)=>{const x=c.getContext('2d'),h=head(k),m=k%PER;if(!c.isConnected)return;if(!h)return setTimeout(()=>headTo(c,k),80);x.clearRect(0,0,c.width,c.height);x.drawImage(h,(m%8)*HW,(m/8|0)*HH,HW,HH,0,0,c.width,c.width*HH/HW)};
+const samples=()=>{const out=[],near=(r,ok)=>{let b=-1,bd=dial>=0?BAND+1:99;fonts.forEach((f,k)=>{const d=Math.abs(f.rizz-r);if(ok(f)&&!f.gone&&(!free||f.free)&&d<bd&&!out.includes(k)){bd=d;b=k}});if(b>=0&&out.length<4)out.push(b)};
+ if(sel<0){if(kind)for(const r of dial>=0?[dial,dial,dial,dial]:[5,40,70,97])near(r,f=>f.kind===kind);else if(dial>=0)for(const t of['Serif','Sans','Display','Script','Mono','Slab'])near(dial,f=>f.kind===t)}
+ $('samples').replaceChildren(...out.map(k=>{const b=document.createElement('button'),c=document.createElement('canvas'),l=document.createElement('span');c.width=420;c.height=90;l.textContent=fonts[k].name;b.append(c,l);b.onclick=()=>pick(k,1);return b}));[...$('samples').children].forEach((b,i)=>headTo(b.firstChild,out[i]))};
+const setDial=v=>{const was=dial;dial=v;if((was<0)!==(v<0)&&sel<0)go(fit());$('dial').value=Math.max(0,v);$('dial').style.setProperty('--p',Math.max(0,v)+'%');$('word').textContent=v<0?(kind||'Everything')+', safe to wild':nerve(v);$('num').textContent=v<0?'':v;samples();count();draw()};
+$('dial').oninput=e=>{if(sel>=0)pick(-1);if(view.s>fit().s*1.6)go(fit());setDial(+e.target.value)};
+const count=()=>{const n=fonts.filter(f=>f.ta&&on(f)).length;$('status').textContent=dial<0&&!free&&!kind?'':`${n.toLocaleString('en')} fonts`};
+let raw;function theme(){const c=getComputedStyle(document.body);ink=c.color;bg=c.backgroundColor;const t=document.createElement('i');t.style.color='var(--accent)';document.body.append(t);acc=getComputedStyle(t).color;t.style.color='var(--line)';line=getComputedStyle(t).color;t.style.color='var(--lit)';lit=getComputedStyle(t).color;t.remove();if(raw)qi=recolor(raw,ink);wi=raws.map(r=>recolor(r,ink));heads.forEach(h=>{if(h)h.c=recolor(h.im,ink)});samples();draw()}
+new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+let first=true;const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(first){view=fit();first=false}draw()});ro.observe(cv);
+document.fonts?.ready.then(draw);
+// the owner's font fixes (admin.html) are in the list since the last deploy. The live ones are checked too, as on the other
+// pages: a hidden font leaves the map and a new name shows straight away; a new category moves its font at the next deploy
+let fixes=null;
+const byFixes=()=>{if(!fixes||!fonts.length)return;const of=new Map(fixes.map(o=>[o.font_id,o]));for(const f of fonts){const o=of.get(f.id);if(o?.name)f.name=o.name;if(o?.hidden){f.gone=true;f.a=f.ta=0}}};
+(async()=>{const DB={ url: "https://lulglxebjchreghaexjd.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bGdseGViamNocmVnaGFleGpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjMzNTgsImV4cCI6MjExMDk5OTM1OH0.G7g865fMppnvLe9khxq96f67obFMWCdNqHc8jmFX4w4" };const all=[];for(let at=0;;at+=1000){const r=await fetch(DB.url+'/rest/v1/font_overrides?select=font_id,name,hidden&order=font_id',{headers:{apikey:DB.key,Authorization:'Bearer '+DB.key,Range:`${at}-${at+999}`}});if(!r.ok)return;const some=await r.json();all.push(...some);if(some.length<1000)break}
+ fixes=all;byFixes();if(sel>=0&&fonts[sel].gone)pick(-1);if(fonts.length){samples();count();draw()}})().catch(()=>{});
+// the list is always checked again, the pictures never are: their names change when they do
+fetch('data/map.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{sheet=m;return Promise.all([m.fonts,load('map/'+m.q),...m.words.map(n=>load('map/'+n))])}).then(([f,q,...w])=>{raws=w;fonts=f;raw=q;byFixes();for(const q of f){q.bx=q.x;q.by=q.y;q.bs=q.size;q.a=1;q.turn=Math.atan2(q.y,q.x)}R=Math.max(...f.map(q=>Math.hypot(q.x,q.y)))+1.2;if(sel<0)view=fit();
+ // each kind's direction: the average angle of its fonts in the outer half
+ for(const t of['Sans','Display','Slab','Serif','Script','Mono']){let x=0,y=0;for(const q of f)if(q.kind===t&&q.rizz>50){const l=Math.hypot(q.x,q.y);x+=q.x/l;y+=q.y/l}dirs.push([t,Math.atan2(y,x)])}
+ $('dirs').append(...dirs.map(([t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{pick(-1);setKind(kind===t?'':t);go(fit())};b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!kind){hint=t;draw()}};b.onpointerleave=()=>{if(hint){hint='';draw()}};return b}));
+
+ $('names').append(...[...new Set(f.filter(x=>!x.gone).map(x=>x.name))].map(n=>{const o=document.createElement('option');o.value=n;return o}));theme();setKind('')}).catch(()=>{$('status').textContent='The fonts did not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

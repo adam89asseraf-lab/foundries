@@ -17,7 +17,7 @@ fs.cpSync(path.join(ROOT, "seo"), out, { recursive: true });
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // sitemap.xml: only real pages (hash views like #foundries are the same page to a crawler)
-const urls = [["/", "daily", "1.0"], ["/play.html", "weekly", "0.6"]];
+const urls = [["/", "daily", "1.0"], ["/explore.html", "daily", "0.6"], ["/play.html", "weekly", "0.6"]];
 fs.writeFileSync(path.join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${day}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join("\n") +
@@ -49,6 +49,7 @@ The index is refreshed by a nightly crawl of each foundry's website. Last update
 - Compare several fonts side by side.
 - Browse foundries: ${SITE}/#foundries
 - Browse free font libraries and type resources: ${SITE}/#libraries
+- Explore the font map, which places fonts from the most ordinary to the wildest: ${SITE}/explore.html
 - Play font games (tier lists, blind tests) that feed crowd rankings: ${SITE}/play.html
 
 ## Type foundries in the index

@@ -852,6 +852,11 @@ body.intro .bar:not([hidden]){animation-delay:.16s}
 body.intro .fgrid > .fcard:nth-child(-n+9){animation:fdxRise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
 body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-out backwards;animation-delay:calc(.2s + var(--i,0) * 45ms)}
 @media (prefers-reduced-motion:reduce){body.intro *{animation:none!important}}
+/* tablets: the stats above already show the counts, and five tabs need the room beside the title */
+@media (min-width:701px) and (max-width:1100px){.tabs-main .seg2 a .n{display:none}}
+/* five tabs on a phone */
+@media (max-width:420px){.tabs-main .seg2 a{padding:0 8px;font-size:14px}}
+@media (max-width:340px){.tabs-main .seg2 a{padding:0 4px}}
 </style>
 <script>window.__dataReq = fetch("data/data.json", { cache: "no-cache" }); window.__dataReq.catch(() => {}); /* start the font list download before the page script is read */</script>
 </head>
@@ -862,7 +867,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     <div class="mright">
       <div class="stats" id="stats" aria-live="polite"></div>
       <nav class="tabs-main" aria-label="Views">
-        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="#libraries" id="tabLibraries">Libraries<span class="n" id="nLibraries"></span></a><a href="play.html" id="tabPlay">Play</a></span>
+        <span class="seg2"><a href="#fonts" id="tabFonts">Fonts<span class="n" id="nFonts"></span></a><a href="#foundries" id="tabFoundries">Foundries<span class="n" id="nFoundries"></span></a><a href="#libraries" id="tabLibraries">Libraries<span class="n" id="nLibraries"></span></a><a href="explore.html" id="tabExplore">Explore</a><a href="play.html" id="tabPlay">Play</a></span>
       </nav>
     </div>
   </header>
