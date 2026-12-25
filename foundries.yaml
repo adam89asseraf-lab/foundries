@@ -2270,3 +2270,26 @@ foundries:
       yet-grotesk: { category: Sans }
       rillus: { category: Sans }
       malamocco: { category: Sans }
+  - id: nerya-studio
+    name: Nerya Studio
+    url: https://nerya-studio.com/
+    kind: Foundry
+    tags: [ Hebrew ]
+    order: 118
+    addedAt: 2026-12-25T19:00:00Z
+    # Catalogue page lists 16 released fonts (checked 2026-12-25); "Studio" is announced but has no page yet.
+    price: 350 ILS
+    catalogUrl: https://nerya-studio.com/hebrew-fonts/
+    fontLinkPattern: "nerya-studio\\.com/item/[a-z0-9-]+/?$"
+    fonts:
+      retroserif-font: { name: "RetroSerif", category: Serif }
+      oraitafont: { name: "Oraita", price: 400 ILS }
+      font-tchelet: { name: "Tchelet", price: 400 ILS }
+      panda: { category: Sans }
+      sababa: { price: 49 ILS }
+      botzer: { price: 300 ILS }
+      rimon: { price: 300 ILS }
+      burekas: { price: 300 ILS }
+      sequoia: { price: 300 ILS }
+      migdal: { price: 300 ILS }
+      eliran: { price: free }
