@@ -373,7 +373,7 @@ body.tray .lightbox.hasfb img{max-height:calc(100vh - 344px)}
 :root[data-theme="dark"]{--accent:#2fd94a;--accent-ink:#0e0e11}
 body{letter-spacing:.01em}
 /* masthead: title left; stats over the view toggle on the right */
-header.mast{grid-template-columns:1fr auto;align-items:end}
+header.mast{grid-template-columns:minmax(0,1fr) auto;align-items:end}  /* minmax(0,…): a wide title face can't widen its column and push the stats and tabs */
 .mast h1{display:flex;align-items:flex-end;gap:0;white-space:nowrap;text-wrap:nowrap}
 .mast h1 .title{height:.85em;line-height:.85;overflow:visible;display:inline-block}  /* fixed height: swapping faces never moves the header */
 .mast h1 sup{font:400 11px/16px var(--mono);letter-spacing:.01em;text-transform:uppercase;margin:0 0 .5em 12px;align-self:flex-end;vertical-align:baseline}
@@ -765,9 +765,9 @@ select.ctl{height:40px}
 .card .morefonts{font:400 14px/24px var(--body)}
 /* phones */
 @media (max-width:700px){
-  header.mast{padding:24px 0;gap:16px;grid-template-columns:1fr;justify-items:center;text-align:center}
-  .mleft{align-items:center;gap:4px}
-  .mast h1{font-size:72px;align-items:center}
+  header.mast{padding:24px 0;gap:16px;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .mleft{align-items:center;gap:4px;width:100%}
+  .mast h1{font-size:min(72px,calc((100vw - 32px)/5.2));align-items:center}
   .mright{align-items:center;gap:16px;width:100%}
   .stats{width:100%;justify-content:space-between;padding:0 24px;gap:16px}
   .stats > div{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -840,6 +840,15 @@ select.ctl{height:40px}
 /* until the first data render, #out keeps a screen's height so the status line and "Cookie settings" don't start
    under the header and then get shoved down by the cards */
 body.boot #out{min-height:100vh}
+/* the rotating title may never move the page. The widest face (Crimson Pro) is 5.14 times the title's size, so the size is
+   capped to keep 5.2 times it inside the space it has: here between the margins and the stats and tabs, on phones (≤700px,
+   above) between the margins. A wider face would need a new number. Explore and Play use the same sizes.
+   The tab counts make way for the title up to 1160px; the stats above them show the totals too. */
+.mastwrap{overflow-x:clip}
+@media (min-width:701px) and (max-width:1160px){
+  .mast h1{font-size:min(11vw,calc((100vw - 440px)/5.2))}
+  .tabs-main .seg2 a .n{display:none}
+}
 /* the rotating title is a fixed-height block, so swapping faces can't change the header's height through the line box */
 .mast h1 .title{display:block}
 /* intro, once per page load (body.intro is removed after it plays): header, filter bar and the first cards rise in.

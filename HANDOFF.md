@@ -130,7 +130,7 @@ Written 2026-11-24 when the owner moved Claude accounts; updated 2026-11-25, 202
     - sorts, including "Most voted";
     - endless scroll;
     - an upvote (heart) button on every card.
-  - **Title:** "Found rizz" cycles through 9 typefaces every 800ms. Each face is scaled to the same x-height and shifted onto the same baseline, both measured at runtime.
+  - **Title:** "Found rizz" cycles through 9 typefaces every 800ms. Each face is scaled to the same x-height and shifted onto the same baseline, both measured at runtime. The title never moves the rest of the page: its size is capped so the widest face (Crimson Pro, 5.14 times the title's size) fits the space it has at every width. A wider face needs a new number (5.2) in `index.html`, `explore.html` and `play.html`.
   - **Design tokens:** these follow the Figma file.
 - **Data:** `foundries.yaml` (hand-edited source list) → crawler → `data/data.json` (one record per line) and `public/shots/` (WebP screenshots plus thumbnails). The Pages build (`scripts/build-site.mjs`) merges the YAML into the data at deploy time, so name, tag and price edits go live without a crawl.
 - **Crawler** (`crawler/crawl.mjs`, Node + Playwright): homepages → catalogue discovery → per-font capture → personality. Per-foundry YAML options:

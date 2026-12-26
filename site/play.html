@@ -234,6 +234,7 @@ header.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px
 .mast .mbrow{font:400 11px/16px var(--plex);letter-spacing:.01em;text-transform:uppercase;color:var(--muted);margin:0}
 .mtitle{font:800 clamp(56px,11vw,152px)/.85 var(--display);font-variation-settings:"wdth" 100,"opsz" 96;letter-spacing:-.035em;white-space:nowrap}
 .mtitle .title{display:block;height:.85em;line-height:.85;font-synthesis:none}
+@media (min-width:701px) and (max-width:1160px){.mtitle{font-size:min(11vw,calc((100vw - 440px)/5.2))}}  /* as on the home page, where the rotating faces need the room */
 .homelink{display:inline-block;color:inherit;text-decoration:none}
 .homelink:focus-visible{outline-offset:4px}
 .mright{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
@@ -255,7 +256,7 @@ main{max-width:1440px;padding:32px 0 80px}
 @media (max-width:700px){
   header.mast{padding:24px 0;gap:16px;grid-template-columns:1fr;justify-items:center;text-align:center}
   .mleft{align-items:center;gap:4px}
-  .mtitle{font-size:72px}
+  .mtitle{font-size:min(72px,calc((100vw - 32px)/5.2))}
   .mright{align-items:center;gap:16px;width:100%}
   .tabs-main .seg2 a{padding:0 12px}
   .games{padding:8px 1px 8px 0}
