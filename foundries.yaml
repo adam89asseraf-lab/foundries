@@ -2284,12 +2284,12 @@ foundries:
     fonts:
       retroserif-font: { name: "RetroSerif", category: Serif }
       oraitafont: { name: "Oraita", price: 400 ILS }
-      font-tchelet: { name: "Tchelet", price: 400 ILS }
+      font-tchelet: { name: "Tchelet", price: 400 ILS, weightNames: { 500: Brush } }
       panda: { category: Sans }
       sababa: { price: 49 ILS }
-      botzer: { price: 300 ILS }
+      botzer: { price: 300 ILS, weightNames: { 500: Rusty, 600: Black } }
       rimon: { price: 300 ILS }
       burekas: { price: 300 ILS }
-      sequoia: { price: 300 ILS }
+      sequoia: { price: 300 ILS, weightNames: { 700: Italic } }
       migdal: { price: 300 ILS }
       eliran: { price: free }

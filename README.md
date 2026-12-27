@@ -57,6 +57,8 @@ All overrides are optional and go on the foundry entry:
 
 `testerUrl` points at a type tester that loads the real webfont, for foundries whose font pages show their fonts only in pictures. The uniform specimen is drawn from it. On the foundry it is a template where `{name}` is the font's name; `testerName` on a font gives its name in the tester when ours differs; `testerUrl: false` on a font leaves it out, and a full URL on a font replaces the template. On a tester page only a face named like the font is accepted. `uniform: false` keeps the page screenshot instead.
 
+`weightNames` names styles that a font's files number as weights but that aren't, e.g. `sequoia: { weightNames: { 700: Italic } }`. The weight slider shows that name instead of "Bold 700".
+
 A manual `category` always wins over the crawler's guess. Categories are Sans, Serif, Slab, Mono, Display and Script.
 
 ## How capture works

@@ -125,6 +125,8 @@ export function merge(data, entries) {
     if (p) x.price = p; else delete x.price;
     // a manual category in foundries.yaml always wins (applied here too, so it goes live without a recapture)
     if (fov.category) x.category = fov.category;
+    // names for styles the font's files number as weights but that aren't (an italic saved as 700): shown on the weight slider
+    if (fov.weightNames) x.weightNames = fov.weightNames; else delete x.weightNames;
   }
   const removed = [...byId.keys()];
   const removedFonts = data.fonts.filter(f => removed.includes(f.foundryId));
