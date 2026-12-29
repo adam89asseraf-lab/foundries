@@ -223,10 +223,12 @@ async function discover(release = false) {
 // Per foundry in foundries.yaml: `capture: image` to use the cover image, `capture: page` to force a page shot.
 const NOT_FONT = /\b(icons?|icon set|mockups?|templates?|presets?|brush(es)?|textures?|lightroom|procreate|stickers?|illustrations?|ui kit|wallpapers?|logos?|patterns?|luts?|app kit|ui kit|website|landing page)\b/i;
 const IMAGE_HOSTS = /(^|\.)gumroad\.com$/i;
-const wantsCover = (font, f) => f.cfg?.capture === "image" || (f.cfg?.capture !== "page" && IMAGE_HOSTS.test(new URL(font.url).hostname));
+const ovOf = (font, f) => f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
+const wantsCover = (font, f) => !!ovOf(font, f).cover || f.cfg?.capture === "image" || (f.cfg?.capture !== "page" && IMAGE_HOSTS.test(new URL(font.url).hostname));
 
-async function captureCover(page, font) {
-  const c = await page.evaluate(coverImage).catch(() => null);
+async function captureCover(page, font, f) {
+  const cover = ovOf(font, f).cover; // `cover` on a font in foundries.yaml: the picture to use
+  const c = cover ? { src: cover } : await page.evaluate(coverImage).catch(() => null);
   if (!c?.src) return false;
   const res = await page.request.get(c.src, { timeout: 30000 }).catch(() => null);
   if (!res?.ok() || !/^image\//.test(res.headers()["content-type"] || "")) return false;
@@ -262,7 +264,7 @@ async function captureOne(page, font, f) {
     await writeShot(await shoot(page), `fonts/${font.id}`);
     return finishFont(page, font, f, q);
   }
-  if (wantsCover(font, f) && await captureCover(page, font)) return finishFont(page, font, f, { ok: true, score: 9, reasons: [], cover: true });
+  if (wantsCover(font, f) && await captureCover(page, font, f)) return finishFont(page, font, f, { ok: true, score: 9, reasons: [], cover: true });
   await page.evaluate(typeSnippet);
   await sleep(900);
   await page.evaluate(finishAnimations).catch(() => {});
@@ -409,6 +411,15 @@ function backToHebrew(font) {
   for (const k of SET_FIELDS) delete font[k];
   Object.assign(font, set, { uniformScript: set.uniformBody === SAMPLE["hebrew-letters"].body ? "hebrew-letters" : "hebrew" }); delete font.hebrew;
 }
+/** `face` on a font in foundries.yaml names the webfont to draw with (a type tester listing its Thin first, one half of a
+ *  font duo). Waits for the page to offer it and loads it; [] when it doesn't. */
+async function pinnedFace(page, name) {
+  const there = await page.waitForFunction(async n => {
+    const own = [...document.fonts].filter(x => x.family.replace(/^["']|["']$/g, "") === n);
+    return own.length > 0 && (await Promise.all(own.map(x => x.load().then(() => true, () => false)))).some(Boolean);
+  }, name, { timeout: 20000 }).then(() => true, () => false);
+  return there ? [{ fam: name, named: true }] : [];
+}
 async function uniformOne(ctx, page, cdp, font, f) {
   const tester = font.gf ? null : testerFor(font, f);
   if (font.gf) {
@@ -432,6 +443,9 @@ async function uniformOne(ctx, page, cdp, font, f) {
       found = await page.evaluate(detectFace, faceQuery(font, f, data.fonts));
     }
   }
+  const pin = ovOf(font, f).face;
+  if (pin) found = await pinnedFace(page, pin);
+  if (pin && !found.length) return `its face ${pin} wasn't on the page this time`;
   if (!found.length) return "no webfont for this font on its page";
   // never draw with a face that is plainly another design or font (a mono sibling, the site's font, another family);
   // on a type tester only a face named like the font counts (an unknown name shows some other font)
@@ -671,7 +685,8 @@ async function weightsOne(page, cdp, font, f, outDir, sets) {
     await open(page, tester?.url || font.url); await prepare(page);
     for (let i = 0; i < 4; i++) { await page.evaluate(() => { document.scrollingElement.scrollTop += innerHeight; }); await sleep(300); } // lazy webfonts
     await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
-    const found = await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
+    const pin = ovOf(font, f).face;
+    const found = pin ? await pinnedFace(page, pin) : await page.evaluate(detectFace, tester ? tester.name : faceQuery(font, f, data.fonts));
     face = found.find(c => c.fam === font.uniformFace);
     if (!face) return none(`its face ${font.uniformFace} wasn't on the page this time`);
   }

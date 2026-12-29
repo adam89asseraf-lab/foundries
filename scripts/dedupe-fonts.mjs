@@ -17,6 +17,9 @@ export const PLATFORMS = new Set(["fontshare", "future", "contemporary-type"]); 
 // Between two platforms, a finished release outranks Future Fonts' in-progress one: a Future Fonts copy is also hidden when
 // Contemporary Type sells the same font (checked 2026-12-14: all 13 shared names are by the same foundry on both).
 const RANK = { future: 0 }, rank = id => RANK[id] ?? 1;
+// Platform fonts that only share a name with another foundry's font and have no uniform specimen to tell them apart:
+// Hex's Margo on Future Fonts isn't Jen Wagner's.
+const DISTINCT = new Set(["future--margo"]);
 const SAME = { weight: 0.03, width: 0.006, xheight: 0.03 };   // largest gap between two captures of one design
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -39,7 +42,7 @@ export async function dedupeFonts(fonts) {
   for (const f of fonts) { const k = bare(f); if (!k) continue; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(f); }
   const drop = new Map(), gave = new Map();
   for (const group of byName.values()) {
-    for (const copy of group.filter(f => PLATFORMS.has(f.foundryId))) {
+    for (const copy of group.filter(f => PLATFORMS.has(f.foundryId) && !DISTINCT.has(f.id))) {
       // sources first, then platforms that outrank this copy's
       const sources = group.filter(f => !PLATFORMS.has(f.foundryId)).concat(group.filter(f => PLATFORMS.has(f.foundryId) && rank(f.foundryId) > rank(copy.foundryId)));
       for (const src of sources) {
