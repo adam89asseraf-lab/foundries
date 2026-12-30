@@ -16,6 +16,8 @@
 #     some-font: { category: Serif, styles: 12, variable: true, free: false, name: "Some Font", price: "40 EUR", skip: true }
 #     uniform: false      (per font) never draw a uniform specimen; keep the page screenshot (its page only offers the wrong face)
 #     latin: false        (per font) show its Hebrew even without the Hebrew filter: its English letters are a stock font's (Myriad, Times) or empty boxes
+#     face: "DallasRegular"  (per font) the webfont on its page to draw with, when the crawler picks the wrong style (Thin) or half of a duo
+#     comma: false  (per font) it has no comma: draw the sample text without its commas
 #     axes: "\"wdth\" 75"  (per font) variable-font axes for the uniform specimen; by default width words in the name set wdth
 
 foundries:
@@ -2293,3 +2295,154 @@ foundries:
       sequoia: { price: 300 ILS, weightNames: { 700: Italic } }
       migdal: { price: 300 ILS }
       eliran: { price: free }
+  - id: jen-wagner
+    name: Jen Wagner Type
+    by: Jen Wagner
+    url: https://jenwagner.co/
+    kind: Foundry
+    order: 119
+    addedAt: 2026-12-29T20:00:00Z
+    catalogUrl: https://jenwagner.co/shop-all-fonts/
+    # All 75 products of /shop-all-fonts/ (checked 2026-12-29) except the logo font bundle and the two-style "Editor's Note" and
+    # "Perfectly Nineties", whose Regular and Italic are in the 16-font families of the same name. Font duos are one card.
+    # Prices: smallest desktop licence, from the shop's product data. Multi-weight sets sold only whole (Phoenix 34 USD,
+    # Runaways 24, Halifax 22, Dallas 49…) get none, as the price is for one weight.
+    # Left out because their pages show no live font, only pictures: Figura Sans, Editor's Note Text, Quiet Poet, Rome.
+    fontUrls:
+      - { url: "https://jenwagner.co/products/jw-type-hand/", name: "JW Type Hand" }
+      - { url: "https://jenwagner.co/products/dallas-sans-a-modern-6-weight-sans-family/", name: "Dallas Sans" }
+      - { url: "https://jenwagner.co/products/perfectly-nineties-handwritten/", name: "Perfectly Nineties Handwritten" }
+      - { url: "https://jenwagner.co/products/founders-hand-handwritten-notes-font/", name: "Founder's Hand" }
+      - { url: "https://jenwagner.co/products/aperitif-serif-tonic/", name: "Apéritif Serif" }
+      - { url: "https://jenwagner.co/products/suffix-serif-a-6-weight-text-serif-family/", name: "Suffix Serif" }
+      - { url: "https://jenwagner.co/products/royals-serif-a-6-weight-timeless-serif-family/", name: "Royals Serif" }
+      - { url: "https://jenwagner.co/products/editors-note-display-a-16-font-editorial-serif-family/", name: "Editor's Note Display" }
+      - { url: "https://jenwagner.co/products/paso-robles-handwritten-script/", name: "Paso Robles" }
+      - { url: "https://jenwagner.co/products/ethic-serif-6-weight-timeless-font-family/", name: "Ethic Serif" }
+      - { url: "https://jenwagner.co/products/neue-swiss-an-8-weight-swiss-inspired-typeface/", name: "Neue Swiss" }
+      - { url: "https://jenwagner.co/products/carefree-serif-family-a-16-font-magazine-inspired-serif-family/", name: "Carefree Serif" }
+      - { url: "https://jenwagner.co/products/editors-note-family-a-16-font-editorial-serif-family/", name: "Editor's Note" }
+      - { url: "https://jenwagner.co/products/perfectly-nineties-family-a-10-font-nostalgic-serif-family/", name: "Perfectly Nineties" }
+      - { url: "https://jenwagner.co/products/sozzani-a-classy-text-serif/", name: "Sozzani" }
+      - { url: "https://jenwagner.co/products/promenade-a-calligraphic-serif/", name: "Promenade" }
+      - { url: "https://jenwagner.co/products/sailing-club-a-nostalgic-serif-revival/", name: "Sailing Club" }
+      - { url: "https://jenwagner.co/products/essential-sans-an-8-weight-geometric-typeface/", name: "Essential Sans" }
+      - { url: "https://jenwagner.co/products/editors-hand-a-handwritten-notes-quotes-font/", name: "Editor's Hand" }
+      - { url: "https://jenwagner.co/products/nineties-headliner-a-bold-nostalgic-sans/", name: "Nineties Headliner" }
+      - { url: "https://jenwagner.co/products/lima-a-strong-playful-logo-sans/", name: "Lima" }
+      - { url: "https://jenwagner.co/products/california-coast-a-modern-decorative-serif/", name: "California Coast" }
+      - { url: "https://jenwagner.co/products/casa-sol-sharp-display-serif/", name: "Casa Sol" }
+      - { url: "https://jenwagner.co/products/mochi-a-quirky-playful-sans-font/", name: "Mochi" }
+      - { url: "https://jenwagner.co/products/mezcal-a-luxury-ligature-serif/", name: "Mezcal" }
+      - { url: "https://jenwagner.co/products/avanti-a-casual-script-in-bold-thin/", name: "Avanti" }
+      - { url: "https://jenwagner.co/products/runaways-a-powerful-bold-display-sans/", name: "Runaways" }
+      - { url: "https://jenwagner.co/products/levitate-a-serif-sans-combo-2/", name: "Levitate" }
+      - { url: "https://jenwagner.co/products/montmartre-a-romantic-serif-display/", name: "Montmartre" }
+      - { url: "https://jenwagner.co/products/barnaby-a-minimalist-text-serif/", name: "Barnaby" }
+      - { url: "https://jenwagner.co/products/kyrie-a-luxe-calligraphic-serif/", name: "Kyrie" }
+      - { url: "https://jenwagner.co/products/bonne-nuit-a-magical-font-w-dingbats/", name: "Bonne Nuit" }
+      - { url: "https://jenwagner.co/products/bastia-a-retro-serif-bonus-sans-2/", name: "Bastia" }
+      - { url: "https://jenwagner.co/products/ostuni-script-a-messy-signature-script/", name: "Ostuni Script" }
+      - { url: "https://jenwagner.co/products/oliver-label-a-pencil-svg-font/", name: "Oliver Label" }
+      - { url: "https://jenwagner.co/products/palmer-lake-a-quotable-font-duo/", name: "Palmer Lake" }
+      - { url: "https://jenwagner.co/products/cypress-a-classic-ligature-sans/", name: "Cypress" }
+      - { url: "https://jenwagner.co/products/love-stella-powerful-feminine-duo/", name: "Love, Stella" }
+      - { url: "https://jenwagner.co/products/bastille-modern-font-duo/", name: "Bastille" }
+      - { url: "https://jenwagner.co/products/halifax-a-modern-minimalist-sans/", name: "Halifax" }
+      - { url: "https://jenwagner.co/products/spectre-font-duo-sans-serif/", name: "Spectre" }
+      - { url: "https://jenwagner.co/products/palmer-a-classic-serif/", name: "Palmer" }
+      - { url: "https://jenwagner.co/products/tangerine-skies-font-duo/", name: "Tangerine Skies" }
+      - { url: "https://jenwagner.co/products/rylan-modern-serif-w-free-extras/", name: "Rylan" }
+      - { url: "https://jenwagner.co/products/kyoto-wedding-font-duo-w-extras/", name: "Kyoto Wedding" }
+      - { url: "https://jenwagner.co/products/capri-font-duo-w-6-free-logos/", name: "Capri" }
+      - { url: "https://jenwagner.co/products/margo-font-duo-w-6-bonus-logos/", name: "Margo" }
+      - { url: "https://jenwagner.co/products/norfolk-a-traditional-sans/", name: "Norfolk" }
+      - { url: "https://jenwagner.co/products/modena-duo-with-6-free-logos/", name: "Modena" }
+      - { url: "https://jenwagner.co/products/versailles-a-classic-sans/", name: "Versailles" }
+      - { url: "https://jenwagner.co/products/albany-an-autumn-script/", name: "Albany" }
+      - { url: "https://jenwagner.co/products/phoenix-a-multi-weight-sans/", name: "Phoenix" }
+      - { url: "https://jenwagner.co/products/paris-font-duo-svg-with-extras/", name: "Paris" }
+      - { url: "https://jenwagner.co/products/dallas-a-vintage-sans/", name: "Dallas" }
+      - { url: "https://jenwagner.co/products/calgary-an-essential-serif/", name: "Calgary" }
+      - { url: "https://jenwagner.co/products/adelaide-a-bohemian-script/", name: "Adelaide" }
+      - { url: "https://jenwagner.co/products/oxford-an-essential-sans-serif/", name: "Oxford" }
+      - { url: "https://jenwagner.co/products/milan-a-vintage-sans-serif/", name: "Milan" }
+      - { url: "https://jenwagner.co/products/sydney-font-duo-12-free-logos-2/", name: "Sydney" }
+      - { url: "https://jenwagner.co/products/newport-a-beachy-handwritten-font/", name: "Newport" }
+      - { url: "https://jenwagner.co/products/charleston-font-duo-florals/", name: "Charleston" }
+      - { url: "https://jenwagner.co/products/stockholm-two-weight-font-set/", name: "Stockholm" }
+      - { url: "https://jenwagner.co/products/glasgow-iconic-sans-serif/", name: "Glasgow" }
+      - { url: "https://jenwagner.co/products/louisville-a-multi-weight-font/", name: "Louisville" }
+      - { url: "https://jenwagner.co/products/anchorage-a-modern-sans-serif/", name: "Anchorage" }
+      - { url: "https://jenwagner.co/products/manhattan-a-high-class-serif/", name: "Manhattan" }
+      - { url: "https://jenwagner.co/products/seattle-multi-weight-font/", name: "Seattle" }
+      - { url: "https://jenwagner.co/products/dana-point-simple-handwritten-font/", name: "Dana Point" }
+    fonts:
+      jw-type-hand: { name: "JW Type Hand", category: Script, price: 59 USD }
+      dallas-sans-a-modern-6-weight-sans-family: { name: "Dallas Sans", category: Sans, price: 59 USD, face: DallasSansRegular }
+      perfectly-nineties-handwritten: { name: "Perfectly Nineties Handwritten", category: Serif, price: 49 USD }
+      founders-hand-handwritten-notes-font: { name: "Founder's Hand", category: Script, price: 39 USD }
+      aperitif-serif-tonic: { name: "Apéritif Serif", category: Serif, price: 57 USD }
+      suffix-serif-a-6-weight-text-serif-family: { name: "Suffix Serif", category: Serif, price: 49 USD }
+      royals-serif-a-6-weight-timeless-serif-family: { name: "Royals Serif", category: Serif, price: 49 USD, face: RoyalsSerifRegular }
+      editors-note-display-a-16-font-editorial-serif-family: { name: "Editor's Note Display", category: Serif, price: 49 USD, face: EditorsNoteDisplayRegular }
+      paso-robles-handwritten-script: { name: "Paso Robles", category: Script, price: 39 USD }
+      ethic-serif-6-weight-timeless-font-family: { name: "Ethic Serif", category: Serif, price: 49 USD, face: EthicSerifRegular }
+      neue-swiss-an-8-weight-swiss-inspired-typeface: { name: "Neue Swiss", category: Sans, price: 49 USD }
+      carefree-serif-family-a-16-font-magazine-inspired-serif-fami: { name: "Carefree Serif", category: Serif, price: 49 USD }
+      editors-note-family-a-16-font-editorial-serif-family: { name: "Editor's Note", category: Serif, price: 49 USD }
+      perfectly-nineties-family-a-10-font-nostalgic-serif-family: { name: "Perfectly Nineties", category: Serif, price: 49 USD }
+      sozzani-a-classy-text-serif: { name: "Sozzani", category: Serif, price: 49 USD }
+      promenade-a-calligraphic-serif: { name: "Promenade", category: Serif, price: 49 USD }
+      sailing-club-a-nostalgic-serif-revival: { name: "Sailing Club", category: Serif, price: 49 USD }
+      essential-sans-an-8-weight-geometric-typeface: { name: "Essential Sans", category: Sans, price: 49 USD, face: EssentialSansRegular }
+      editors-hand-a-handwritten-notes-quotes-font: { name: "Editor's Hand", category: Script, price: 16 USD }
+      nineties-headliner-a-bold-nostalgic-sans: { name: "Nineties Headliner", category: Sans, price: 17 USD }
+      lima-a-strong-playful-logo-sans: { name: "Lima", category: Display, price: 29 USD }
+      california-coast-a-modern-decorative-serif: { name: "California Coast", category: Serif, price: 39 USD }
+      casa-sol-sharp-display-serif: { name: "Casa Sol", category: Display, price: 14 USD }
+      mochi-a-quirky-playful-sans-font: { name: "Mochi", category: Display, price: 14 USD }
+      mezcal-a-luxury-ligature-serif: { name: "Mezcal", category: Serif, price: 17 USD }
+      avanti-a-casual-script-in-bold-thin: { name: "Avanti", category: Script }
+      runaways-a-powerful-bold-display-sans: { name: "Runaways", category: Sans, face: RunawaysRegular }
+      levitate-a-serif-sans-combo-2: { name: "Levitate", category: Serif, price: 17 USD }
+      montmartre-a-romantic-serif-display: { name: "Montmartre", category: Serif, price: 22 USD }
+      barnaby-a-minimalist-text-serif: { name: "Barnaby", category: Serif }
+      kyrie-a-luxe-calligraphic-serif: { name: "Kyrie", category: Serif, price: 17 USD }
+      bonne-nuit-a-magical-font-w-dingbats: { name: "Bonne Nuit", category: Script, price: 17 USD }
+      bastia-a-retro-serif-bonus-sans-2: { name: "Bastia", category: Serif, price: 19 USD }
+      ostuni-script-a-messy-signature-script: { name: "Ostuni Script", category: Script, price: 15 USD }
+      oliver-label-a-pencil-svg-font: { name: "Oliver Label", category: Script, price: 18 USD }
+      palmer-lake-a-quotable-font-duo: { name: "Palmer Lake", category: Script, price: 17 USD }
+      cypress-a-classic-ligature-sans: { name: "Cypress", category: Sans, price: 14 USD }
+      love-stella-powerful-feminine-duo: { name: "Love, Stella", category: Script, face: LoveStellaScriptRegular }
+      bastille-modern-font-duo: { name: "Bastille", category: Script, price: 22 USD }
+      halifax-a-modern-minimalist-sans: { name: "Halifax", category: Sans }
+      spectre-font-duo-sans-serif: { name: "Spectre", category: Serif, price: 19 USD }
+      palmer-a-classic-serif: { name: "Palmer", category: Serif, price: 15 USD }
+      tangerine-skies-font-duo: { name: "Tangerine Skies", category: Script, price: 22 USD }
+      rylan-modern-serif-w-free-extras: { name: "Rylan", category: Serif, price: 22 USD }
+      kyoto-wedding-font-duo-w-extras: { name: "Kyoto Wedding", category: Script, price: 22 USD, face: KyotoWeddingScriptRegular }
+      capri-font-duo-w-6-free-logos: { name: "Capri", category: Serif, price: 22 USD, face: CapriSerifRegular }
+      margo-font-duo-w-6-bonus-logos: { name: "Margo", category: Script, price: 22 USD, face: MargoScriptRegular }
+      norfolk-a-traditional-sans: { name: "Norfolk", category: Sans, price: 14 USD }
+      modena-duo-with-6-free-logos: { name: "Modena", category: Sans, price: 22 USD }   # its type tester only offers the sans half
+      versailles-a-classic-sans: { name: "Versailles", category: Sans, price: 15 USD }
+      albany-an-autumn-script: { name: "Albany", category: Script, price: 17 USD }
+      phoenix-a-multi-weight-sans: { name: "Phoenix", category: Sans }
+      paris-font-duo-svg-with-extras: { name: "Paris", category: Script, price: 19 USD, face: ParisScriptRegular }
+      dallas-a-vintage-sans: { name: "Dallas", category: Sans, face: DallasRegular }
+      calgary-an-essential-serif: { name: "Calgary", category: Serif, price: 15 USD }
+      adelaide-a-bohemian-script: { name: "Adelaide", category: Script, price: 15 USD }
+      oxford-an-essential-sans-serif: { name: "Oxford", category: Sans }
+      milan-a-vintage-sans-serif: { name: "Milan", category: Sans, price: 15 USD }
+      sydney-font-duo-12-free-logos-2: { name: "Sydney", category: Script, price: 16 USD }
+      newport-a-beachy-handwritten-font: { name: "Newport", category: Script, price: 12 USD }
+      charleston-font-duo-florals: { name: "Charleston", category: Script, price: 15 USD, face: CharlestonScript }
+      stockholm-two-weight-font-set: { name: "Stockholm", category: Sans }
+      glasgow-iconic-sans-serif: { name: "Glasgow", category: Sans, face: Glasgow___Regular }
+      louisville-a-multi-weight-font: { name: "Louisville", category: Script }
+      anchorage-a-modern-sans-serif: { name: "Anchorage", category: Sans }
+      manhattan-a-high-class-serif: { name: "Manhattan", category: Serif, price: 15 USD }
+      seattle-multi-weight-font: { name: "Seattle", category: Script, comma: false }
+      dana-point-simple-handwritten-font: { name: "Dana Point", category: Script, price: 12 USD }
