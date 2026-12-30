@@ -17,7 +17,7 @@
 #     uniform: false      (per font) never draw a uniform specimen; keep the page screenshot (its page only offers the wrong face)
 #     latin: false        (per font) show its Hebrew even without the Hebrew filter: its English letters are a stock font's (Myriad, Times) or empty boxes
 #     face: "DallasRegular"  (per font) the webfont on its page to draw with, when the crawler picks the wrong style (Thin) or half of a duo
-#     cover: "https://…jpg"  (per font) use this picture of the font from the shop, when its page offers no complete webfont
+#     comma: false  (per font) it has no comma: draw the sample text without its commas
 #     axes: "\"wdth\" 75"  (per font) variable-font axes for the uniform specimen; by default width words in the name set wdth
 
 foundries:
@@ -2306,8 +2306,8 @@ foundries:
     # All 75 products of /shop-all-fonts/ (checked 2026-12-29) except the logo font bundle and the two-style "Editor's Note" and
     # "Perfectly Nineties", whose Regular and Italic are in the 16-font families of the same name. Font duos are one card.
     # Prices: smallest desktop licence, from the shop's product data. Multi-weight sets sold only whole (Phoenix 34 USD,
-    # Runaways 24, Halifax 22, Editor's Note Text 79, Dallas 49…) get none, as the price is for one weight.
-    # No usable webfont, so the shop's own picture: Figura Sans, Editor's Note Text, Quiet Poet, Rome (no type tester) and Seattle (no comma).
+    # Runaways 24, Halifax 22, Dallas 49…) get none, as the price is for one weight.
+    # Left out because their pages show no live font, only pictures: Figura Sans, Editor's Note Text, Quiet Poet, Rome.
     fontUrls:
       - { url: "https://jenwagner.co/products/jw-type-hand/", name: "JW Type Hand" }
       - { url: "https://jenwagner.co/products/dallas-sans-a-modern-6-weight-sans-family/", name: "Dallas Sans" }
@@ -2319,9 +2319,6 @@ foundries:
       - { url: "https://jenwagner.co/products/editors-note-display-a-16-font-editorial-serif-family/", name: "Editor's Note Display" }
       - { url: "https://jenwagner.co/products/paso-robles-handwritten-script/", name: "Paso Robles" }
       - { url: "https://jenwagner.co/products/ethic-serif-6-weight-timeless-font-family/", name: "Ethic Serif" }
-      - { url: "https://jenwagner.co/products/figura-sans-a-12-font-luxe-sans-family/", name: "Figura Sans" }
-      - { url: "https://jenwagner.co/products/editors-note-text-a-3-weight-editorial-text-serif/", name: "Editor's Note Text" }
-      - { url: "https://jenwagner.co/products/quiet-poet-a-handwritten-quotes-font/", name: "Quiet Poet" }
       - { url: "https://jenwagner.co/products/neue-swiss-an-8-weight-swiss-inspired-typeface/", name: "Neue Swiss" }
       - { url: "https://jenwagner.co/products/carefree-serif-family-a-16-font-magazine-inspired-serif-family/", name: "Carefree Serif" }
       - { url: "https://jenwagner.co/products/editors-note-family-a-16-font-editorial-serif-family/", name: "Editor's Note" }
@@ -2365,7 +2362,6 @@ foundries:
       - { url: "https://jenwagner.co/products/albany-an-autumn-script/", name: "Albany" }
       - { url: "https://jenwagner.co/products/phoenix-a-multi-weight-sans/", name: "Phoenix" }
       - { url: "https://jenwagner.co/products/paris-font-duo-svg-with-extras/", name: "Paris" }
-      - { url: "https://jenwagner.co/products/rome-a-stunning-sans-serif/", name: "Rome" }
       - { url: "https://jenwagner.co/products/dallas-a-vintage-sans/", name: "Dallas" }
       - { url: "https://jenwagner.co/products/calgary-an-essential-serif/", name: "Calgary" }
       - { url: "https://jenwagner.co/products/adelaide-a-bohemian-script/", name: "Adelaide" }
@@ -2392,9 +2388,6 @@ foundries:
       editors-note-display-a-16-font-editorial-serif-family: { name: "Editor's Note Display", category: Serif, price: 49 USD, face: EditorsNoteDisplayRegular }
       paso-robles-handwritten-script: { name: "Paso Robles", category: Script, price: 39 USD }
       ethic-serif-6-weight-timeless-font-family: { name: "Ethic Serif", category: Serif, price: 49 USD, face: EthicSerifRegular }
-      figura-sans-a-12-font-luxe-sans-family: { name: "Figura Sans", category: Sans, price: 49 USD, cover: "https://i0.wp.com/jenwagner.co/wp-content/uploads/2023/07/Figura-Sans-jen-wagner-type-typeface.jpg" }
-      editors-note-text-a-3-weight-editorial-text-serif: { name: "Editor's Note Text", category: Serif, cover: "https://i0.wp.com/jenwagner.co/wp-content/uploads/2023/06/Editors-Note-Text-jen-wagner-type-fonts.jpg" }
-      quiet-poet-a-handwritten-quotes-font: { name: "Quiet Poet", category: Script, price: 17 USD, cover: "https://i0.wp.com/jenwagner.co/wp-content/uploads/2023/04/Quiet-Poet-jen-wagner-type-co-fonts.jpg" }
       neue-swiss-an-8-weight-swiss-inspired-typeface: { name: "Neue Swiss", category: Sans, price: 49 USD }
       carefree-serif-family-a-16-font-magazine-inspired-serif-fami: { name: "Carefree Serif", category: Serif, price: 49 USD }
       editors-note-family-a-16-font-editorial-serif-family: { name: "Editor's Note", category: Serif, price: 49 USD }
@@ -2438,7 +2431,6 @@ foundries:
       albany-an-autumn-script: { name: "Albany", category: Script, price: 17 USD }
       phoenix-a-multi-weight-sans: { name: "Phoenix", category: Sans }
       paris-font-duo-svg-with-extras: { name: "Paris", category: Script, price: 19 USD, face: ParisScriptRegular }
-      rome-a-stunning-sans-serif: { name: "Rome", category: Sans, cover: "https://i0.wp.com/jenwagner.co/wp-content/uploads/2022/09/Rome_Bold_Alphabet.jpg" }
       dallas-a-vintage-sans: { name: "Dallas", category: Sans, face: DallasRegular }
       calgary-an-essential-serif: { name: "Calgary", category: Serif, price: 15 USD }
       adelaide-a-bohemian-script: { name: "Adelaide", category: Script, price: 15 USD }
@@ -2452,5 +2444,5 @@ foundries:
       louisville-a-multi-weight-font: { name: "Louisville", category: Script }
       anchorage-a-modern-sans-serif: { name: "Anchorage", category: Sans }
       manhattan-a-high-class-serif: { name: "Manhattan", category: Serif, price: 15 USD }
-      seattle-multi-weight-font: { name: "Seattle", category: Script, cover: "https://i0.wp.com/jenwagner.co/wp-content/uploads/2022/09/seattle-ligatures.jpg" }
+      seattle-multi-weight-font: { name: "Seattle", category: Script, comma: false }
       dana-point-simple-handwritten-font: { name: "Dana Point", category: Script, price: 12 USD }

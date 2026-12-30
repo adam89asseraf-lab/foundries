@@ -224,11 +224,10 @@ async function discover(release = false) {
 const NOT_FONT = /\b(icons?|icon set|mockups?|templates?|presets?|brush(es)?|textures?|lightroom|procreate|stickers?|illustrations?|ui kit|wallpapers?|logos?|patterns?|luts?|app kit|ui kit|website|landing page)\b/i;
 const IMAGE_HOSTS = /(^|\.)gumroad\.com$/i;
 const ovOf = (font, f) => f.cfg?.fonts?.[font.id.split("--").slice(1).join("--")] || {};
-const wantsCover = (font, f) => !!ovOf(font, f).cover || f.cfg?.capture === "image" || (f.cfg?.capture !== "page" && IMAGE_HOSTS.test(new URL(font.url).hostname));
+const wantsCover = (font, f) => f.cfg?.capture === "image" || (f.cfg?.capture !== "page" && IMAGE_HOSTS.test(new URL(font.url).hostname));
 
-async function captureCover(page, font, f) {
-  const cover = ovOf(font, f).cover; // `cover` on a font in foundries.yaml: the picture to use
-  const c = cover ? { src: cover } : await page.evaluate(coverImage).catch(() => null);
+async function captureCover(page, font) {
+  const c = await page.evaluate(coverImage).catch(() => null);
   if (!c?.src) return false;
   const res = await page.request.get(c.src, { timeout: 30000 }).catch(() => null);
   if (!res?.ok() || !/^image\//.test(res.headers()["content-type"] || "")) return false;
@@ -264,7 +263,7 @@ async function captureOne(page, font, f) {
     await writeShot(await shoot(page), `fonts/${font.id}`);
     return finishFont(page, font, f, q);
   }
-  if (wantsCover(font, f) && await captureCover(page, font, f)) return finishFont(page, font, f, { ok: true, score: 9, reasons: [], cover: true });
+  if (wantsCover(font, f) && await captureCover(page, font)) return finishFont(page, font, f, { ok: true, score: 9, reasons: [], cover: true });
   await page.evaluate(typeSnippet);
   await sleep(900);
   await page.evaluate(finishAnimations).catch(() => {});
@@ -411,6 +410,11 @@ function backToHebrew(font) {
   for (const k of SET_FIELDS) delete font[k];
   Object.assign(font, set, { uniformScript: set.uniformBody === SAMPLE["hebrew-letters"].body ? "hebrew-letters" : "hebrew" }); delete font.hebrew;
 }
+/** The sample a font is drawn with. `comma: false` on a font in foundries.yaml: it has no comma, so its lines go without. */
+const sampleOf = (font, k) => {
+  const s = SAMPLE[k];
+  return s && ovOf(font, byId.get(font.foundryId) || {}).comma === false ? { ...s, body: s.body.replaceAll(",", "") } : s;
+};
 /** `face` on a font in foundries.yaml names the webfont to draw with (a type tester listing its Thin first, one half of a
  *  font duo). Waits for the page to offer it and loads it; [] when it doesn't. */
 async function pinnedFace(page, name) {
@@ -461,10 +465,10 @@ async function uniformOne(ctx, page, cdp, font, f) {
   // draws the sample on the page; true when every letter came from this face
   let placeholder = null;
   const draws = async (c, k) => {
-    await page.evaluate(renderUniform, { face: c, sample: SAMPLE[k], colors: UNIFORM_COLORS });
+    await page.evaluate(renderUniform, { face: c, sample: sampleOf(font, k), colors: UNIFORM_COLORS });
     if ((await fallbackGlyphs(cdp)) !== 0) return false;
-    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) { placeholder = c.fam; return false; }
-    if (await page.evaluate(repeatedShape, { stack: c.stack || [c.fam], text: SAMPLE[k].head + SAMPLE[k].body })) return false;
+    if (await page.evaluate(placeholderFace, { stack: c.stack || [c.fam], text: sampleOf(font, k).head + sampleOf(font, k).body })) { placeholder = c.fam; return false; }
+    if (await page.evaluate(repeatedShape, { stack: c.stack || [c.fam], text: sampleOf(font, k).head + sampleOf(font, k).body })) return false;
     await sleep(250);
     return true;
   };
@@ -486,7 +490,7 @@ async function uniformOne(ctx, page, cdp, font, f) {
     const stamp = toLatin ? font.hebrew : font, sameFace = font.uniformFace === c.fam;
     const same = font.shot === "uniform" && sameFace && (font.uniformScript === k || toLatin);
     const keepMood = same && font.moodAt && font.moodAt >= (stamp.shotAt || ""), keepScripts = same && font.scriptsAt && font.scriptsAt >= (stamp.uniformAt || "");
-    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: SAMPLE[k].body, uniformNamed: !!c.named, uniformFrame: 2, ...(axes ? { uniformAxes: axes } : {}) });
+    Object.assign(font, { shotId: `fonts/${font.id}`, shotAt: now(), uniformAt: now(), shot: "uniform", uniformFace: c.fam, uniformScript: k, uniformHead: SAMPLE[k].head, uniformBody: sampleOf(font, k).body, uniformNamed: !!c.named, uniformFrame: 2, ...(axes ? { uniformAxes: axes } : {}) });
     if (!axes) delete font.uniformAxes;
     if (keepMood) font.moodAt = now();
     if (keepScripts) font.scriptsAt = now();
@@ -508,7 +512,7 @@ async function uniform() {
   // a uniform specimen drawn with an older headline or paragraph for its script is redrawn; one that fails to redraw keeps
   // its picture (and its hover strip) and is tried again after UNIFORM_RETRY_DAYS (sampleTry)
   for (const x of data.fonts) if (x.hebrew && noLatin(x)) { backToHebrew(x); log(`  ↩ ${x.id} shows its Hebrew (latin: false)`); }
-  const outdated = (set, k) => !!SAMPLE[k] && (set.uniformHead !== SAMPLE[k].head || set.uniformBody !== SAMPLE[k].body);
+  const outdated = (set, k) => !!SAMPLE[k] && (set.uniformHead !== SAMPLE[k].head || set.uniformBody !== (set.foundryId ? sampleOf(set, k) : SAMPLE[k]).body);
   const sampleChanged = x => x.shot === "uniform" && (outdated(x, x.uniformScript) || !!x.hebrew && outdated(x.hebrew, "hebrew") && outdated(x.hebrew, "hebrew-letters"));
   const headChanged = x => sampleChanged(x) && olderThan(x.sampleTry, UNIFORM_RETRY_DAYS);
   const ids = new Set(foundries.map(f => f.id));
@@ -699,7 +703,7 @@ async function weightsOne(page, cdp, font, f, outDir, sets) {
   return out;
 }
 async function weightsSet(page, cdp, rep, { wf, regular, stacks, set, outDir, recut }) {
-  const t0 = Date.now(), sample = SAMPLE[set.script];
+  const t0 = Date.now(), sample = set.at.foundryId ? sampleOf(set.at, set.script) : SAMPLE[set.script];
   const text = sample.head + sample.body;
   await page.evaluate(renderUniform, { face: { fam: regular.fam, stack: stacks[regular.fam] }, sample, colors: UNIFORM_COLORS });
   const ups = wf.upright.length ? wf.upright : [regular];
