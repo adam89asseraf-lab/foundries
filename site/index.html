@@ -1731,9 +1731,28 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   const HL_GAPS = [3, 4]; // gaps between woven-in cards alternate, so they don't line up in one column of the grid
-  function weaveHL(arr){
+  // The opening view (Most popular, nothing filtered) is mixed, so the first screens show the library at its best. Votes
+  // still set the order; a card that doesn't fit yet only waits for a later place. In the first OPENING cards:
+  // loud fonts (Display, Script, very odd, very condensed or very wide) stay out of the first LOUD_FROM and then get one
+  // card in LOUD_EVERY, unless LOUD_VOTES people voted for the font; at most one free font in 4 cards; no foundry twice
+  // in 4 cards; never three sans or three serifs in a row. Any filter or search shows the plain order.
+  const OPENING = 60, LOUD_FROM = 12, LOUD_EVERY = 6, LOUD_VOTES = 3;
+  const loud = f => (f.category === "Display" || f.category === "Script" || f.rizz >= 78 || f.wide <= 6 || f.wide >= 94)
+    && (voteCount.get(f.id) || 0) + (tierScore.get(f.id)?.n || 0) < LOUD_VOTES;
+  const kindOf = f => /^(Serif|Slab)$/.test(f.category) ? "serif" : /^(Sans|Mono)$/.test(f.category) ? "sans" : "other";
+  function mixOpening(arr, isFree){
+    const pool = arr.slice(), out = [];
+    while (out.length < OPENING && pool.length) {
+      const near = out.slice(-3), two = out.slice(-2), noLoud = out.length < LOUD_FROM || out.slice(1 - LOUD_EVERY).some(loud);
+      const i = pool.findIndex(f => !(noLoud && loud(f)) && !(isFree(f) && near.some(isFree)) && !near.some(x => x.foundryId === f.foundryId)
+        && !(two.length === 2 && two.every(x => kindOf(x) === kindOf(f))));
+      out.push(...pool.splice(Math.max(0, i), 1));
+    }
+    return out;
+  }
+  function weaveHL(arr, skip = () => false){
     const q = new Map([...HL.keys()].map(id => [id, []])), rest = [];
-    for (const f of arr) (q.has(f.foundryId) ? q.get(f.foundryId) : rest).push(f);
+    for (const f of arr) (q.has(f.foundryId) && !skip(f) ? q.get(f.foundryId) : rest).push(f);
     const lanes = [...q.values()].filter(l => l.length); if (!lanes.length || !rest.length) return arr;
     const out = []; let turn = 0, r = 0, due = 0, g = 0;
     const nextHL = () => { while (lanes.length) { turn %= lanes.length; const f = lanes[turn].shift(); if (!lanes[turn].length) lanes.splice(turn, 1); else turn++; return f; } return null; };
@@ -1762,9 +1781,9 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
 
     const ch = $("#fChips"); ch.replaceChildren();
     const ftags = f => (byId.get(f.foundryId)||{}).tags || [];
+    const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
     const mkc = (label, n, pressed, on) => { const b = el("button","chip",label); b.type="button"; b.setAttribute("aria-pressed", pressed); if (n != null) b.append(el("span","n",String(n))); b.onclick = on; return b; };
     const CATS = ["Sans","Serif","Slab","Mono","Display","Script"];
-    const isFree = f => f.free === true || (f.price && f.price.amount === 0) || ftags(f).includes("Free");
     const PROPS = { Variable: f => !!f.variable, Free: isFree, Italics: f => f.italics === true, Adobe: f => !!f.adobe, Google: f => !!f.gf && f.gf.provider !== "fontshare" };
     // order as in the design: All, Free, the categories, Variable (Adobe, Google, and Italics in the last cell: 3 rows of 4)
     const prop = k => { const n = done.filter(PROPS[k]).length; if (n) { const b = mkc(k, n, fstate.props.has(k), () => { fstate.props.has(k) ? fstate.props.delete(k) : fstate.props.add(k); fstate.limit = PAGE; render(); });
@@ -1850,7 +1869,11 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     // "Most popular": fonts from highlighted foundries (admin.html → Foundries) are lifted by weaving them in as about every
     // third or fourth card (HL_GAPS), taking the highlighted foundries in turn (each in its own popularity order), until they run out.
     // Done inside the uniform and non-uniform groups so the uniform-first look holds; a wall of one foundry never forms.
+    const top = fstate.sort === "popular" && !fstate.best && list.length === done.length // the opening view: the first cards are mixed
+      ? mixOpening(weaveHL(list.filter(f => f.shot === "uniform"), loud), isFree) : [];
+    if (top.length) { const used = new Set(top); list = list.filter(f => !used.has(f)); } // the rest follow in their usual order
     if (fstate.sort === "popular" && !fstate.best && HL.size) { const u = list.filter(f => f.shot === "uniform"); list = [...weaveHL(u), ...weaveHL(list.filter(f => f.shot !== "uniform"))]; }
+    if (top.length) list = [...top, ...list];
 
     const out = $("#out"); out.replaceChildren();
     if (!$("#status").dataset.base) $("#status").dataset.base = $("#status").textContent.startsWith("Updated") ? $("#status").textContent : "";
