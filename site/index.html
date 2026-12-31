@@ -104,7 +104,7 @@ select.ctl{height:40px;border:1px solid var(--line);background:var(--tile);borde
 input[type=range]{accent-color:var(--accent);width:120px}
 
 /* Grid */
-.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));border-left:1px solid var(--line);margin:24px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));border-left:1px solid var(--line);margin:24px 0 64px}
 .card{position:relative;background:var(--tile);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin-top:-1px;display:flex;flex-direction:column;min-height:304px;text-decoration:none;transition:background .15s}
 .card:hover{background:var(--ink);color:var(--paper)}
 .card:hover .meta,.card:hover .by,.card:hover .note{color:var(--paper);opacity:.7}
@@ -143,7 +143,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .tabs-main a{font:600 15px/16px var(--body);text-decoration:none;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 .tabs-main a .n{font:400 12px/16px var(--mono);margin-left:8px;font-variant-numeric:tabular-nums}
 .tabs-main a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.fgrid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:16px;margin:24px 0 64px}
+.fgrid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:16px;margin:24px 0 64px}
 .fcard{position:relative;display:flex;flex-direction:column;background:var(--tile);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .fcard:hover{border-color:var(--ink)}
 .fcard a.hit{position:absolute;inset:0;z-index:1}
@@ -1661,7 +1661,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
     const nm = el("div","cname", it.name); if (isRTL(it.name)) nm.dir = "rtl";
     if (votesOn) { const hr = el("div","cheadrow"); hr.append(nm, voteBtn(it, fkey(it.id))); c.append(hr); } else c.append(nm);
     const sh = el("div","shot");
-    if (it.shotId) { const img = el("img"); onFail(img, () => { const fbk = el("div","fallback", it.name); if (isRTL(it.name)) fbk.dir = "rtl"; return fbk; }); setImg(img, it, 400); img.alt = "Screenshot of " + host(it.url); img.loading = "lazy"; img.decoding = "async"; sh.append(img); c.append(zoomBtn(it, it.name)); }
+    if (it.shotId) { const img = el("img"); onFail(img, () => { const fbk = el("div","fallback", it.name); if (isRTL(it.name)) fbk.dir = "rtl"; return fbk; }); setImg(img, it, fstate.card); img.alt = "Screenshot of " + host(it.url); img.loading = "lazy"; img.decoding = "async"; sh.append(img); c.append(zoomBtn(it, it.name)); }
     else if (it.scan === "failed") { const fb = el("div","fallback", it.name); if (isRTL(it.name)) fb.dir = "rtl"; sh.append(fb); }
     else sh.append(el("div","pending","Screenshot on the way"));
     c.append(sh);
@@ -2161,7 +2161,7 @@ body.intro .fgrid > .fcard:nth-child(-n+9) .fbody{animation:fdxFade .55s ease-ou
   readFoundryParam();
   // cards per row (2–5): one setting for every grid; also picks how big an image each card loads
   const COL_CARD = { 2: 560, 3: 400, 4: 300, 5: 240 };
-  let cols = 3;
+  let cols = 2; // the default (Adam, 2026-12-31); a size the visitor picked before is kept
   try { const c = +localStorage.getItem("fdx-cols"); if (COL_CARD[c]) cols = c; } catch(_){}
   function out_card(){
     fstate.card = COL_CARD[cols];
