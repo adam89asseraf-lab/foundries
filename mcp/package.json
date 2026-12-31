@@ -1,0 +1,19 @@
+{
+  "name": "foundrizz-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "index": "node build-index.mjs",
+    "dev": "node dev.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0"
+  }
+}

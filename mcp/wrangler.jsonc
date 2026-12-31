@@ -1,0 +1,8 @@
+{
+  "name": "foundrizz-mcp",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  // the address people would add to their AI tool: https://mcp.foundrizz.com/mcp. Switched on only at launch
+  // "routes": [{ "pattern": "mcp.foundrizz.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
